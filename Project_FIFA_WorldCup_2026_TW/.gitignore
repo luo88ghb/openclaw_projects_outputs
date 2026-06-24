@@ -27,3 +27,8 @@ node_modules/
 *.gif
 *.mp4
 *.mp3
+
+# Cleanup / log / historical archives (not tracked by git)
+archive/
+logs/
+data/歷史預測文檔/
