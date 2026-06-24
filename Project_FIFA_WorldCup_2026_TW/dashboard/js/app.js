@@ -855,6 +855,8 @@ function computeGroupPredictions() {
             team: t,
             flag: teamInfo.flag || '',
             rank: teamInfo.fifa_ranking || 999,
+            fifa_ranking: teamInfo.fifa_ranking || 999,
+            elo_rating: teamInfo.elo_rating || 1500,
             p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
           };
         }
@@ -971,6 +973,7 @@ function generateBracketPrediction(stage) {
   const groups = computeGroupPredictions();
   // 各組前 2 名直接晉級（24 隊）
   const top2 = groups.flatMap(g => g.rows.slice(0, 2).map((r, idx) => ({
+    ...getTeam(r.team),
     ...r,
     seed: idx === 0 ? `${g.group}1` : `${g.group}2`,
     modelRank: r[rankField] || 999,
@@ -983,6 +986,7 @@ function generateBracketPrediction(stage) {
       const r = g.rows[2];
       if (!r) return null;
       return {
+        ...getTeam(r.team),
         ...r,
         seed: `${g.group}3`,
         modelRank: r[rankField] || 999,

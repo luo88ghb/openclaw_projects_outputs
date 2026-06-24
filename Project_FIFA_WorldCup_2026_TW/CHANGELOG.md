@@ -1,5 +1,11 @@
-<!-- 下載時間: 2026-06-24 11:27:02 Asia/Taipei | 版本: v2.2.11 -->
+<!-- 下載時間: 2026-06-24 17:30:00 Asia/Taipei | 版本: v2.2.12 -->
 # Changelog
+
+## 2026-06-24 v2.2.12
+### Fixed
+- **冠亞季軍面板取錯隊伍**：`dashboard/js/app.js` 的 `generateBracketPrediction` 在挑選各組前 2 名 / 最佳第 3 名晉級隊伍時，沒有把 `fifa_ranking` / `elo_rating` 帶入晉級隊伍物件，導致 `modelRank` 全部 fallback 為 999。結果排序按小組字母順序取前 4，出現墨西哥、南韓等不應在 4 強的隊伍。
+- 修正 `computeGroupPredictions` 計算的小組積分物件，補上 `fifa_ranking` 與 `elo_rating` 欄位。
+- `generateBracketPrediction` 的晉級隊伍現在透過 `...getTeam(r.team)` 合併完整隊伍資料，確保 L1/L2 的 `modelRank` 與機率計算正確。
 
 ## 2026-06-24 v2.2.11
 ### Fixed
