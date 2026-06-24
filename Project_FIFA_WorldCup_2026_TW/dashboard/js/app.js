@@ -489,7 +489,9 @@ function setupPredictionHistoryModal() {
       if (res.ok && result.ok) {
         status.textContent = `已記錄 ${value > 0 ? '+' : ''}${value}`;
         status.className = 'feedback-status ok';
-        currentFeedbackMap[model] = value;
+        const prev = currentFeedbackMap[model] || {};
+        const systemScore = typeof prev === 'number' ? 0 : (prev.system || 0);
+        currentFeedbackMap[model] = { system: systemScore, user: value, total: systemScore + value };
       } else {
         status.textContent = `失敗：${result.error || 'unknown'}`;
         status.className = 'feedback-status err';
@@ -519,24 +521,76 @@ function renderFeedbackPanel(matchId, feedbackMap) {
   currentFeedbackMap = feedbackMap || {};
   const panel = document.getElementById('user-feedback-panel');
   if (!panel) return;
+  const match = matches.find(m => m.match_id === matchId);
+  const finished = match ? isMatchFinished(match) : false;
+  const notice = document.getElementById('feedback-disabled-notice');
+  if (notice) notice.classList.toggle('hidden', finished);
   panel.classList.remove('hidden');
   ['l1', 'l2'].forEach(model => {
     const row = panel.querySelector(`#feedback-row-${model}`);
     if (!row) return;
     const select = row.querySelector('.feedback-select');
     const status = row.querySelector('.feedback-status');
-    const existing = currentFeedbackMap[model];
-    if (select) select.value = existing !== undefined ? String(existing) : '';
+    const submit = row.querySelector('.feedback-submit');
+    const modelData = currentFeedbackMap[model] || {};
+    const existingUser = typeof modelData === 'number' ? modelData : (modelData.user || 0);
+    const system = typeof modelData === 'number' ? 0 : (modelData.system || 0);
+    const total = typeof modelData === 'number' ? modelData : (modelData.total || modelData.user || 0);
+    if (select) {
+      select.value = existingUser ? String(existingUser) : '';
+      select.disabled = !finished;
+    }
+    if (submit) submit.disabled = !finished;
     if (status) {
-      if (existing !== undefined) {
-        status.textContent = `已記錄 ${existing > 0 ? '+' : ''}${existing}`;
+      if (existingUser) {
+        status.textContent = `已記錄 ${existingUser > 0 ? '+' : ''}${existingUser} · 系統 ${system > 0 ? '+' : ''}${system} · 總計 ${total > 0 ? '+' : ''}${total}`;
         status.className = 'feedback-status ok';
       } else {
-        status.textContent = '';
+        status.textContent = finished ? '' : '等待賽後評分';
         status.className = 'feedback-status';
       }
     }
   });
+}
+
+async function loadModelTrust() {
+  try {
+    const res = await fetch('/api/model_trust');
+    if (!res.ok) return;
+    const data = await res.json();
+    renderModelTrust(data.trust_scores, data.blend_weights);
+  } catch (e) {
+    console.error('loadModelTrust failed', e);
+  }
+}
+
+function renderModelTrust(scores, weights) {
+  const panel = document.getElementById('model-trust-panel');
+  if (!panel) return;
+  const l1Pct = weights ? Math.round((weights.l1 || 0) * 100) : 50;
+  const l2Pct = weights ? Math.round((weights.l2 || 0) * 100) : 50;
+  panel.innerHTML = `
+    <h5>⚖️ 模型信任度（基於已結束場次命中率 + 用戶反饋）</h5>
+    <div class="model-trust-scores">
+      <div class="trust-score">
+        <div class="trust-score-label">L1 FIFA</div>
+        <div class="trust-score-value">${(scores?.l1 ?? 0).toFixed(1)}</div>
+        <div class="trust-score-detail">權重 ${l1Pct}%</div>
+      </div>
+      <div class="trust-score">
+        <div class="trust-score-label">L2 Elo</div>
+        <div class="trust-score-value">${(scores?.l2 ?? 0).toFixed(1)}</div>
+        <div class="trust-score-detail">權重 ${l2Pct}%</div>
+      </div>
+    </div>
+    <div class="model-trust-blend">
+      <div class="model-trust-blend-bar">
+        <div class="blend-segment-l1" style="width:${l1Pct}%;"></div>
+        <div class="blend-segment-l2" style="width:${l2Pct}%;"></div>
+      </div>
+      <div class="model-trust-blend-label">融合權重</div>
+    </div>
+  `;
 }
 
 async function loadData() {
@@ -572,6 +626,7 @@ async function loadData() {
   setupJumpToLatest();
   setupPredictionDetailButtons();
   setupPredictionHistoryModal();
+  loadModelTrust();
 }
 
 function setupPredictionDetailButtons() {

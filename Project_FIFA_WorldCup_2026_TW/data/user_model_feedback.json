@@ -1,33 +1,809 @@
 {
   "meta": {
-    "schema": "v1",
-    "description": "用戶對每場次 L1/L2 預測模型的反饋獎懲。+1 表現優秀、+0.5 略有幫助、-0.5 略有失準、-1 表現糟糕。將納入模型權重調整。",
-    "last_updated": "2026-06-24T11:54:20.574397+08:00"
+    "schema": "v2",
+    "description": "system=根據命中與否自動 ±1，user=羅哥手動評價，total=system+user。用於計算 L1/L2 融合權重。",
+    "last_updated": "2026-06-25T07:54:14.371480+08:00"
   },
   "feedback": [
     {
-      "match_id": 41,
+      "match_id": 1,
       "model": "l1",
-      "feedback": 1.0,
-      "timestamp": "2026-06-24T02:40:52.254742+08:00"
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
     },
     {
       "match_id": 1,
+      "model": "l2",
+      "system": 1.0,
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 2,
       "model": "l1",
+      "system": 1.0,
+      "user": 0.5,
       "feedback": 0.5,
-      "timestamp": "2026-06-24T11:30:16.304584+08:00"
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 2,
+      "model": "l2",
+      "system": 1.0,
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 3,
+      "model": "l1",
+      "system": -1.0,
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 3,
+      "model": "l2",
+      "system": -1.0,
+      "user": -1.0,
+      "feedback": -1.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 4,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 4,
+      "model": "l2",
+      "system": 1.0,
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 5,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 5,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 6,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 6,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 7,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 7,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 8,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 8,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 9,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 9,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 10,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 10,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 11,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 11,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 12,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.370478+08:00"
+    },
+    {
+      "match_id": 12,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 13,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 13,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 14,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 14,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 15,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 15,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 16,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 16,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 17,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 17,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 18,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 18,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 19,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 19,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 20,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 20,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 21,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 21,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 22,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 22,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 23,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 23,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 24,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 24,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 25,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 25,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 26,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 26,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 27,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 27,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 28,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 28,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 29,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 29,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 30,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 30,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 31,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 31,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 32,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 32,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 33,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 33,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 34,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 34,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 35,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 35,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 36,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 36,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 37,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 37,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 38,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 38,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 39,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 39,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 40,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 40,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 41,
+      "model": "l1",
+      "system": 1.0,
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 41,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 42,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 42,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 43,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 43,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 44,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 44,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 45,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 45,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
     },
     {
       "match_id": 46,
       "model": "l1",
+      "system": -1.0,
+      "user": -0.5,
       "feedback": -0.5,
-      "timestamp": "2026-06-24T11:54:19.065091+08:00"
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
     },
     {
       "match_id": 46,
       "model": "l2",
+      "system": -1.0,
+      "user": -1.0,
       "feedback": -1.0,
-      "timestamp": "2026-06-24T11:54:20.574397+08:00"
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 47,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 47,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 48,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 48,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 49,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 49,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 50,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
+    },
+    {
+      "match_id": 50,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-25T07:54:14.371480+08:00"
     }
   ]
 }

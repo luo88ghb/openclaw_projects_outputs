@@ -1,5 +1,6 @@
 """
-Extended API server for dashboard predictions and auto-update endpoints.
+Extended API server for dashboard predictions, feedback, and model-trust endpoints.
+v2.2.13: feedback now records system + user scores; supports model trust queries.
 """
 import http.server
 import json
@@ -7,6 +8,7 @@ import os
 import socketserver
 import subprocess
 import sys
+import traceback
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +17,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 PREDICTIONS_DIR = BASE_DIR / "predictions"
 PORT = 8766
+
+# Ensure engine module is importable regardless of how this file is launched
+ENGINE_DIR = str(BASE_DIR / "engine")
+if ENGINE_DIR not in sys.path:
+    sys.path.insert(0, ENGINE_DIR)
+from worldcup_engine import WorldCupEngine
+
+
+def _now_taiwan_iso():
+    return datetime.now(timezone(timedelta(hours=8))).isoformat()
 
 
 class APIHandler(http.server.BaseHTTPRequestHandler):
@@ -28,6 +40,10 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
     def _read_body(self):
         length = int(self.headers.get("Content-Length", 0))
         return self.rfile.read(length).decode("utf-8")
+
+    def log_message(self, format, *args):
+        # Suppress default logging noise
+        pass
 
     def do_GET(self):
         try:
@@ -52,15 +68,40 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
                 with open(DATA_DIR / "matches_104.json", "r", encoding="utf-8") as f:
                     self._send_json(json.load(f))
                 return
+            elif path == "/api/predictions_db":
+                pred_path = PREDICTIONS_DIR / "predictions_db.json"
+                if not pred_path.exists():
+                    self._send_json({"error": "no predictions db"}, 404)
+                    return
+                with open(pred_path, "r", encoding="utf-8") as f:
+                    self._send_json(json.load(f))
+                return
             elif path == "/api/feedback":
                 query = urllib.parse.parse_qs(parsed.query)
                 match_id = query.get("match_id", [None])[0]
                 data = load_feedback(match_id)
                 self._send_json(data)
                 return
+            elif path == "/api/model_trust":
+                data = get_model_trust()
+                self._send_json(data)
+                return
+            elif path == "/api/status":
+                engine = WorldCupEngine()
+                scores = engine.compute_model_trust_scores()
+                weights = engine.get_model_blend_weights(scores)
+                self._send_json({
+                    "ok": True,
+                    "version": "v2.2.13",
+                    "pid": os.getpid(),
+                    "timestamp": _now_taiwan_iso(),
+                    "trust_scores": scores,
+                    "blend_weights": weights,
+                })
+                return
             self._send_json({"error": "not found"}, 404)
         except Exception as e:
-            self._send_json({"error": str(e)}, 500)
+            self._send_json({"error": str(e), "traceback": traceback.format_exc()}, 500)
 
     def do_POST(self):
         try:
@@ -74,7 +115,6 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
                 return
             elif path.startswith("/api/predict_match/"):
                 match_id = int(path.split("/")[-1])
-                from worldcup_engine import WorldCupEngine
                 engine = WorldCupEngine()
                 pred = engine.predict_match(match_id)
                 self._send_json(pred)
@@ -85,11 +125,20 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
                 result = save_feedback(payload)
                 self._send_json(result, 200 if result.get("ok") else 400)
                 return
+            elif path == "/api/rebuild_predictions":
+                engine = WorldCupEngine()
+                preds = engine.rebuild_all_predictions()
+                self._send_json({"ok": True, "rebuilt": len(preds)})
+                return
+            elif path == "/api/shutdown":
+                self._send_json({"ok": True, "message": "shutting down"})
+                # Close connection then exit
+                self.connection.close()
+                os._exit(0)
+                return
             self._send_json({"error": "not found"}, 404)
         except Exception as e:
-            import traceback
-            tb = traceback.format_exc()
-            self._send_json({"error": str(e), "traceback": tb}, 500)
+            self._send_json({"error": str(e), "traceback": traceback.format_exc()}, 500)
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -99,24 +148,53 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
 
 
+def get_engine():
+    return WorldCupEngine()
+
+
 def load_feedback(match_id=None):
+    """
+    GET /api/feedback?match_id=N
+    回傳該場次 L1/L2 的 {system, user, total}；若未指定 match_id，回傳整份檔案。
+    """
     path = DATA_DIR / "user_model_feedback.json"
     if not path.exists():
-        return {} if match_id else {"meta": {"schema": "v1"}, "feedback": []}
+        return {} if match_id else {"meta": {"schema": "v2"}, "feedback": []}
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     if match_id is None:
         return data
-    # Return mapping model -> feedback for the given match
-    out = {}
+    out = {"l1": {"system": 0.0, "user": 0.0, "total": 0.0},
+           "l2": {"system": 0.0, "user": 0.0, "total": 0.0}}
     for entry in data.get("feedback", []):
         if str(entry.get("match_id")) == str(match_id):
-            out[entry.get("model")] = entry.get("feedback")
+            model = entry.get("model")
+            if model in out:
+                out[model]["system"] = float(entry.get("system", 0.0))
+                out[model]["user"] = float(entry.get("user", entry.get("feedback", 0.0)))
+                out[model]["total"] = out[model]["system"] + out[model]["user"]
     return out
 
 
+def get_model_trust():
+    """GET /api/model_trust 回傳 L1/L2 信任分數與融合權重。"""
+    engine = get_engine()
+    scores = engine.compute_model_trust_scores()
+    weights = engine.get_model_blend_weights(scores)
+    return {
+        "ok": True,
+        "trust_scores": scores,
+        "blend_weights": weights,
+        "feedback_count": len(engine.feedback_weights),
+    }
+
+
 def save_feedback(payload):
-    path = DATA_DIR / "user_model_feedback.json"
+    """
+    POST /api/feedback
+    payload: {match_id, model, feedback}
+    只允許對已結束比賽送出 user feedback；system feedback 由引擎自動計算。
+    """
     try:
         match_id = payload.get("match_id")
         model = str(payload.get("model", "")).lower()
@@ -129,28 +207,22 @@ def save_feedback(payload):
             return {"ok": False, "error": "feedback must be a number"}
         if feedback not in (1.0, 0.5, -0.5, -1.0):
             return {"ok": False, "error": "feedback must be one of 1, 0.5, -0.5, -1"}
-        if not path.exists():
-            data = {"meta": {"schema": "v1"}, "feedback": []}
-        else:
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-        entries = data.setdefault("feedback", [])
-        # remove old entry for same match/model
-        entries[:] = [
-            e for e in entries
-            if not (str(e.get("match_id")) == str(match_id) and str(e.get("model", "")).lower() == model)
-        ]
-        from datetime import datetime, timezone
-        entries.append({
+
+        engine = get_engine()
+        match = engine.get_match(int(match_id))
+        if match.get("status") != "finished":
+            return {"ok": False, "error": "feedback only allowed for finished matches"}
+
+        entry = engine.set_user_feedback(int(match_id), model, feedback)
+
+        return {
+            "ok": True,
             "match_id": int(match_id),
             "model": model,
-            "feedback": feedback,
-            "timestamp": datetime.now(timezone(timedelta(hours=8))).isoformat()
-        })
-        data["meta"]["last_updated"] = entries[-1]["timestamp"]
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        return {"ok": True, "match_id": int(match_id), "model": model, "feedback": feedback}
+            "system": entry.get("system", 0.0),
+            "user": entry.get("user", 0.0),
+            "total": entry.get("system", 0.0) + entry.get("user", 0.0),
+        }
     except Exception as e:
         return {"ok": False, "error": str(e)}
 

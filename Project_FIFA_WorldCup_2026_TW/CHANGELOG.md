@@ -1,5 +1,27 @@
-<!-- 下載時間: 2026-06-24 17:30:00 Asia/Taipei | 版本: v2.2.12 -->
+<!-- 下載時間: 2026-06-25 07:55:00 Asia/Taipei | 版本: v2.2.13 -->
 # Changelog
+
+## 2026-06-25 v2.2.13
+### 新增
+- **模型信任權重與融合預測**：
+  - `engine/worldcup_engine.py` 新增 `load_feedback_weights`、`save_feedback_weights`、`compute_model_trust_scores`、`get_model_blend_weights`、`set_user_feedback`、`compute_system_feedback`。
+  - 信任分數 = 系統自動評分（命中 +1 / 未命中 -1）+ 用戶手動反饋（+1 / +0.5 / -0.5 / -1）。
+  - 融合預測根據 L1 / L2 信任分數以 softmax 計算權重，動態調整 FIFA 與 Elo 模型比重。
+- **預測歷程記錄**：
+  - `set_prediction()` 現在會把每次融合預測追加到 `predictions_db.json` 的 `match_predictions`，保留 L1/L2 原始預測、信任分數、權重與時間戳。
+  - `predictions_history.html` 重製為「完整預測歷程」頁面：顯示 L1/L2/融合預測、命中狀態、模型信任分數、融合權重、用戶反饋，並可展開查看歷程記錄。
+- **模型信任度面板**：
+  - `dashboard/index.html` 新增 `model-trust-panel`，即時顯示 L1/L2 累積信任分數與當前融合權重。
+  - 用戶反饋面板現會依據比賽是否結束自動禁用，並顯示 system / user / total 分數。
+
+### Fixed
+- **前端反饋狀態顯示**：`dashboard/js/app.js` 現在正確解析 `GET /api/feedback` 回傳的 `{system, user, total}` 新格式，避免舊 `feedback` 數字格式誤判。
+- **預測歷程資料缺失**：`engine/worldcup_engine.py` 的 `set_prediction()` 現在會同步寫入 `predictions_db.match_predictions`，解決 `predictions_history.html` 無法取得 L1/L2 子預測的問題。
+- **API 端點缺失**：`engine/api_server.py` 新增 `GET /api/predictions_db`，提供完整 predictions_db.json 給預測歷程頁面使用。
+
+### Updated
+- 統一版本標記至 v2.2.13：`engine/server.py`、`README.md`、`CHANGELOG.md`、`dashboard/index.html`。
+- 啟動/停止腳本保持同步啟動 `api_server.py`（v2.2.10 已加入）。
 
 ## 2026-06-24 v2.2.12
 ### Fixed

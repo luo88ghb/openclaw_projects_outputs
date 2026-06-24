@@ -1,4 +1,4 @@
-<!-- 下載時間: 2026-06-24 17:30:00 Asia/Taipei | 版本: v2.2.12 -->
+<!-- 下載時間: 2026-06-25 07:50:00 Asia/Taipei | 版本: v2.2.13 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -12,7 +12,7 @@
   <header>
     <h1>🏆 2026 世界盃足球賽 台灣時間儀表板</h1>
     <p>Asia/Taipei UTC+8｜104 場完整賽程｜轉播：Hami Video / ELTA.tv</p>
-    <p id="version-info">版本: <span id="version">v2.2.12</span>｜最後更新: <span id="last-update">2026-06-24 17:30:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
+    <p id="version-info">版本: <span id="version">v2.2.13</span>｜最後更新: <span id="last-update">2026-06-25 07:50:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
   </header>
 
   <main>
@@ -36,6 +36,7 @@
           <button class="stage-tab" data-stage="冠亞季軍">冠亞季軍</button>
         </div>
         <div id="prediction-content">載入中...</div>
+        <div id="model-trust-panel" class="model-trust-panel">載入信任度...</div>
         <div id="prediction-actions">
           <button id="print-prediction">🖨️ 列印</button>
           <button id="download-prediction">⬇️ 下載</button>
@@ -108,7 +109,7 @@
     <p>資料來源：FIFA 官方賽程換算台灣時間｜轉播平台：Hami Video / ELTA.tv</p>
   </footer>
 
-  <script src="js/app.js?v=2.2.12"></script>
+  <script src="js/app.js?v=2.2.13"></script>
   <div id="prediction-history-modal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
@@ -120,7 +121,8 @@
       </div>
       <div id="user-feedback-panel" class="user-feedback-panel hidden">
         <h4>👤 用戶反饋預測獎懲</h4>
-        <p class="feedback-desc">請針對此場次 L1 / L2 預測的準確度給予獎懲，分數將納入模型權重調整。</p>
+        <p class="feedback-desc">請針對此場次 L1 / L2 預測的準確度給予獎懲，分數將納入模型信任權重調整。</p>
+        <p id="feedback-disabled-notice" class="feedback-disabled-notice hidden">⚠️ 此場比賽尚未結束，賽後才能給予反饋。</p>
         <div class="feedback-row" id="feedback-row-l1">
           <span class="feedback-label">L1 FIFA 排名</span>
           <select class="feedback-select" data-model="l1">

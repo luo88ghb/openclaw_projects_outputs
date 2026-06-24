@@ -1,4 +1,4 @@
-<!-- 下載時間: 2026-06-23 03:19:30 Asia/Taipei | 版本: v2.2.7 -->
+<!-- 下載時間: 2026-06-25 07:55:00 Asia/Taipei | 版本: v2.2.13 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -7,6 +7,13 @@
   <title>預測歷史紀錄 - 2026 世界盃</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
+    :root {
+      --accent: #fbbf24;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --l1: #4ade80;
+      --l2: #60a5fa;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
@@ -22,30 +29,38 @@
     h1 {
       text-align: center;
       color: #fff;
-      margin-bottom: 30px;
+      margin-bottom: 10px;
+    }
+    .version-info {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 25px;
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 15px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
     .stat-card {
       background: rgba(255,255,255,0.1);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 12px;
       text-align: center;
     }
     .stat-value {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: bold;
       color: #4fc3f7;
     }
     .stat-label {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: #aaa;
       margin-top: 5px;
     }
+    .stat-card.l1 { border-top: 3px solid var(--l1); }
+    .stat-card.l2 { border-top: 3px solid var(--l2); }
     .match-list {
       background: rgba(255,255,255,0.05);
       border-radius: 12px;
@@ -53,35 +68,92 @@
     }
     .match-row {
       display: grid;
-      grid-template-columns: 50px 110px 1fr 80px 120px 100px;
+      grid-template-columns: 55px 110px 1fr 90px 110px 100px;
       align-items: center;
       padding: 12px 15px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: background 0.15s;
     }
     .match-row:nth-child(odd) {
       background: rgba(255,255,255,0.03);
     }
     .match-row:hover {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.1);
     }
-    .hit-true {
-      color: #4caf50;
-      font-weight: 600;
-    }
-    .hit-false {
-      color: #f44336;
-      font-weight: 600;
-    }
-    .pred-pre {
-      color: #ffeb3b;
-    }
-    .pred-miss {
-      color: #f44336;
-    }
-    .header-row {
+    .match-row.header-row {
       background: rgba(255,255,255,0.15) !important;
       font-weight: bold;
       color: #fff;
+      cursor: default;
+    }
+    .match-row.expanded {
+      background: rgba(79, 195, 247, 0.12);
+    }
+    .hit-true { color: #4caf50; font-weight: 600; }
+    .hit-false { color: #f44336; font-weight: 600; }
+    .pred-blended { color: #ffeb3b; }
+    .expand-icon {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .match-details {
+      grid-column: 1 / -1;
+      padding: 15px;
+      background: rgba(15, 23, 42, 0.55);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: none;
+    }
+    .match-details.open {
+      display: block;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .detail-card {
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .detail-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+    }
+    .detail-card.l1 h4 { color: var(--l1); }
+    .detail-card.l2 h4 { color: var(--l2); }
+    .detail-card.fusion h4 { color: var(--accent); }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin: 4px 0;
+    }
+    .detail-row span:first-child { color: var(--muted); }
+    .feedback-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .feedback-row span { font-size: 0.85rem; }
+    .feedback-row .score {
+      font-weight: 600;
+    }
+    .feedback-row .score.pos { color: #4caf50; }
+    .feedback-row .score.neg { color: #f44336; }
+    .history-list {
+      margin-top: 12px;
+    }
+    .history-item {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .back-link {
       display: inline-block;
@@ -92,12 +164,18 @@
     .back-link:hover {
       text-decoration: underline;
     }
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <a href="index.html" class="back-link">← 返回儀表板</a>
     <h1>🔮 預測歷史紀錄</h1>
+    <p class="version-info">版本: v2.2.13｜完整預測歷程包含 L1 FIFA / L2 Elo / 融合預測 / 用戶反饋</p>
 
     <div class="stats-grid">
       <div class="stat-card">
@@ -112,13 +190,21 @@
         <div class="stat-value" id="stat-hit-rate">0%</div>
         <div class="stat-label">命中勝負方向率</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-direction">0</div>
-        <div class="stat-label">✅ 命中方向</div>
+      <div class="stat-card l1">
+        <div class="stat-value" id="stat-l1-trust">0</div>
+        <div class="stat-label">L1 信任分數</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-miss">0</div>
-        <div class="stat-label">❌ 未命中</div>
+      <div class="stat-card l2">
+        <div class="stat-value" id="stat-l2-trust">0</div>
+        <div class="stat-label">L2 信任分數</div>
+      </div>
+      <div class="stat-card l1">
+        <div class="stat-value" id="stat-l1-weight">0%</div>
+        <div class="stat-label">L1 融合權重</div>
+      </div>
+      <div class="stat-card l2">
+        <div class="stat-value" id="stat-l2-weight">0%</div>
+        <div class="stat-label">L2 融合權重</div>
       </div>
     </div>
 
@@ -128,20 +214,21 @@
         <div>日期</div>
         <div>對戰</div>
         <div>比分</div>
-        <div>命中狀態</div>
-        <div>預測比數</div>
+        <div>融合預測</div>
+        <div>方向命中</div>
       </div>
     </div>
   </div>
 
   <script>
+    const matchHistory = {};
+
     function formatDate(dateStr) {
       const m = dateStr.match(/\d{2}-(\d{2})-(\d{2})/);
       return m ? `${m[1]}-${m[2]}` : dateStr;
     }
 
-    function winnerFromPrediction(p) {
-      if (!p) return null;
+    function outcomeFromProbs(p) {
       const probs = {
         主勝: p.home_win_prob || 0,
         和局: p.draw_prob || 0,
@@ -150,72 +237,195 @@
       if (Object.values(probs).some(v => v > 0)) {
         return Object.entries(probs).sort((a, b) => b[1] - a[1])[0][0];
       }
-      const hs = p.home_score_pred !== undefined ? p.home_score_pred : p.predicted_home_score;
-      const aw = p.away_score_pred !== undefined ? p.away_score_pred : p.away_score_pred;
-      if (hs == null || aw == null) return null;
-      if (hs > aw) return '主勝';
-      if (aw > hs) return '客勝';
+      if (p.home_score_pred == null || p.away_score_pred == null) return null;
+      if (p.home_score_pred > p.away_score_pred) return '主勝';
+      if (p.home_score_pred < p.away_score_pred) return '客勝';
       return '和局';
     }
 
-    function scorePredictionHit(p, homeScore, awayScore) {
-      const predWinner = winnerFromPrediction(p);
+    function scoreHit(pred, homeScore, awayScore) {
+      const predOutcome = outcomeFromProbs(pred);
       let actual;
       if (homeScore > awayScore) actual = '主勝';
       else if (awayScore > homeScore) actual = '客勝';
       else actual = '和局';
-      if (predWinner === actual) {
-        return { hit: true, score: 1.0, label: '✅ 命中方向' };
-      }
-      return { hit: false, score: -1.0, label: '❌ 未命中' };
+      const hit = predOutcome === actual;
+      return { hit, score: hit ? 1.0 : -1.0, label: hit ? '✅ 命中' : '❌ 未命中', predOutcome, actual };
     }
 
+    function formatPred(p) {
+      if (!p) return '-';
+      return `${p.home_score_pred ?? '-'} - ${p.away_score_pred ?? '-'} (${outcomeFromProbs(p) ?? '?'})`;
+    }
+
+    function classForScore(v) {
+      return v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+    }
+
+    async function loadModelTrust() {
+      try {
+        const res = await fetch('/api/model_trust');
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById('stat-l1-trust').textContent = (data.trust_scores?.l1 ?? 0).toFixed(1);
+        document.getElementById('stat-l2-trust').textContent = (data.trust_scores?.l2 ?? 0).toFixed(1);
+        document.getElementById('stat-l1-weight').textContent = Math.round((data.blend_weights?.l1 ?? 0.5) * 100) + '%';
+        document.getElementById('stat-l2-weight').textContent = Math.round((data.blend_weights?.l2 ?? 0.5) * 100) + '%';
+      } catch (e) {
+        console.error('loadModelTrust failed', e);
+      }
+    }
 
     async function loadData() {
-      const res = await fetch('data/matches_104.json');
-      const data = await res.json();
-      const matches = data.matches || [];
-      const finished = matches.filter(m => m.status === 'finished' && m.prediction);
+      const [matchesRes, dbRes] = await Promise.all([
+        fetch('data/matches_104.json'),
+        fetch('/api/predictions_db')
+      ]);
+      const matchesData = await matchesRes.json();
+      const db = dbRes.ok ? await dbRes.json() : {};
+      const matches = matchesData.matches || [];
+      const predictions = db.match_predictions || [];
 
-      let totalScore = 0;
-      let direction = 0;
-      let miss = 0;
+      // group predictions by match_id, newest first
+      predictions.forEach(p => {
+        const mid = p.match_id;
+        if (!matchHistory[mid]) matchHistory[mid] = [];
+        matchHistory[mid].push(p);
+      });
+      Object.keys(matchHistory).forEach(mid => {
+        matchHistory[mid].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      });
+
+      const finished = matches.filter(m => m.status === 'finished' && matchHistory[m.match_id]);
+      let totalScore = 0, hitCount = 0, missCount = 0;
       const rows = [];
 
       finished.forEach(m => {
-        const p = m.prediction;
-        const result = scorePredictionHit(p, m.home_score, m.away_score);
+        const latest = matchHistory[m.match_id][0];
+        const result = scoreHit(latest, m.home_score, m.away_score);
         totalScore += result.score;
-        if (result.score === 1.0) direction++;
-        else miss++;
+        if (result.hit) hitCount++; else missCount++;
 
-        const hs = p.home_score_pred !== undefined ? p.home_score_pred : p.predicted_home_score;
-        const aw = p.away_score_pred !== undefined ? p.away_score_pred : p.predicted_away_score;
         rows.push(`
-          <div class="match-row">
+          <div class="match-row" data-id="${m.match_id}" onclick="toggleDetails(${m.match_id})">
             <div>#${m.match_id}</div>
             <div>${formatDate(m.date)}</div>
             <div>${m.home_team} vs ${m.away_team}</div>
             <div>${m.home_score} - ${m.away_score}</div>
-            <div class="${result.hit ? 'hit-true' : 'hit-false'}">${result.label} (${result.score > 0 ? '+' : ''}${result.score.toFixed(1)})</div>
-            <div>${hs ?? '-'} - ${aw ?? '-'}</div>
+            <div class="pred-blended">${formatPred(latest)}</div>
+            <div class="${result.hit ? 'hit-true' : 'hit-false'}">${result.label}</div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="match-details" id="details-${m.match_id}">
+            <div class="detail-grid">
+              <div class="detail-card l1">
+                <h4>🟢 L1 FIFA 預測</h4>
+                <div class="detail-row"><span>預測比數</span><span>${formatPred(latest.l1_pred)}</span></div>
+                <div class="detail-row"><span>主勝機率</span><span>${latest.l1_pred?.home_win_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>和局機率</span><span>${latest.l1_pred?.draw_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>客勝機率</span><span>${latest.l1_pred?.away_win_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>方向命中</span><span>${latest.l1_pred ? (scoreHit(latest.l1_pred, m.home_score, m.away_score).hit ? '✅' : '❌') : '-'}</span></div>
+              </div>
+              <div class="detail-card l2">
+                <h4>🔵 L2 Elo 預測</h4>
+                <div class="detail-row"><span>預測比數</span><span>${formatPred(latest.l2_pred)}</span></div>
+                <div class="detail-row"><span>主勝機率</span><span>${latest.l2_pred?.home_win_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>和局機率</span><span>${latest.l2_pred?.draw_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>客勝機率</span><span>${latest.l2_pred?.away_win_prob ?? '-'}%</span></div>
+                <div class="detail-row"><span>方向命中</span><span>${latest.l2_pred ? (scoreHit(latest.l2_pred, m.home_score, m.away_score).hit ? '✅' : '❌') : '-'}</span></div>
+              </div>
+              <div class="detail-card fusion">
+                <h4>⚡ 融合預測</h4>
+                <div class="detail-row"><span>預測比數</span><span>${formatPred(latest)}</span></div>
+                <div class="detail-row"><span>主勝機率</span><span>${latest.home_win_prob}%</span></div>
+                <div class="detail-row"><span>和局機率</span><span>${latest.draw_prob}%</span></div>
+                <div class="detail-row"><span>客勝機率</span><span>${latest.away_win_prob}%</span></div>
+                <div class="detail-row"><span>原因</span><span>${latest.reason || '-'}</span></div>
+              </div>
+              <div class="detail-card">
+                <h4>⚖️ 模型信任度</h4>
+                <div class="detail-row"><span>L1 信任分數</span><span class="score ${classForScore(latest.trust_scores?.l1)}">${latest.trust_scores?.l1?.toFixed(1) ?? '-'}</span></div>
+                <div class="detail-row"><span>L2 信任分數</span><span class="score ${classForScore(latest.trust_scores?.l2)}">${latest.trust_scores?.l2?.toFixed(1) ?? '-'}</span></div>
+                <div class="detail-row"><span>L1 融合權重</span><span>${Math.round((latest.weights?.l1 ?? 0) * 100)}%</span></div>
+                <div class="detail-row"><span>L2 融合權重</span><span>${Math.round((latest.weights?.l2 ?? 0) * 100)}%</span></div>
+                <div class="feedback-row" id="feedback-l1-${m.match_id}"><span>L1 用戶反饋</span><span class="score">-</span></div>
+                <div class="feedback-row" id="feedback-l2-${m.match_id}"><span>L2 用戶反饋</span><span class="score">-</span></div>
+              </div>
+            </div>
+            <div class="history-list" id="history-${m.match_id}"></div>
           </div>
         `);
       });
 
       document.getElementById('stat-finished').textContent = finished.length;
       document.getElementById('stat-total-score').textContent = (totalScore >= 0 ? '+' : '') + totalScore.toFixed(1);
-      document.getElementById('stat-hit-rate').textContent = finished.length ? (direction / finished.length * 100).toFixed(1) + '%' : '0%';
-      document.getElementById('stat-direction').textContent = direction;
-      document.getElementById('stat-miss').textContent = miss;
+      document.getElementById('stat-hit-rate').textContent = finished.length ? (hitCount / finished.length * 100).toFixed(1) + '%' : '0%';
 
       const list = document.getElementById('match-list');
-      list.insertAdjacentHTML('beforeend', rows.join(''));
+      if (!rows.length) {
+        list.insertAdjacentHTML('beforeend', '<div class="empty-state">尚無已結束場次的預測記錄</div>');
+      } else {
+        list.insertAdjacentHTML('beforeend', rows.join(''));
+      }
+
+      // load user feedback for visible finished matches
+      finished.forEach(m => loadFeedbackForMatch(m.match_id));
     }
 
-    loadData().catch(err => {
+    async function loadFeedbackForMatch(matchId) {
+      try {
+        const res = await fetch(`/api/feedback?match_id=${encodeURIComponent(matchId)}`);
+        if (!res.ok) return;
+        const map = await res.json();
+        ['l1', 'l2'].forEach(model => {
+          const el = document.getElementById(`feedback-${model}-${matchId}`);
+          if (!el) return;
+          const data = map[model] || {};
+          const user = data.user || (typeof data === 'number' ? data : 0);
+          const system = data.system || 0;
+          const total = data.total || (user + system);
+          const userStr = user ? `${user > 0 ? '+' : ''}${user}` : '未評分';
+          const systemStr = system ? `${system > 0 ? '+' : ''}${system}` : '0';
+          el.querySelector('.score').textContent = `user ${userStr} / system ${systemStr} / total ${total > 0 ? '+' : ''}${total}`;
+          el.querySelector('.score').className = `score ${classForScore(total)}`;
+        });
+      } catch (e) {
+        console.error('loadFeedbackForMatch failed', e);
+      }
+    }
+
+    function toggleDetails(matchId) {
+      const details = document.getElementById(`details-${matchId}`);
+      const row = document.querySelector(`.match-row[data-id="${matchId}"]`);
+      const open = details.classList.toggle('open');
+      row.classList.toggle('expanded', open);
+      row.querySelector('.expand-icon').textContent = open ? '▲' : '▼';
+
+      // render history if opened and not yet rendered
+      if (open && !details.dataset.rendered) {
+        const hist = matchHistory[matchId];
+        if (hist && hist.length > 1) {
+          const html = hist.slice(1).map((p, idx) => `
+            <div class="history-item">
+              #${idx + 2} (${new Date(p.created_at).toLocaleString('zh-TW')}) ·
+              融合 ${p.home_score_pred}-${p.away_score_pred} ·
+              L1 ${p.l1_pred?.home_score_pred ?? '-'}-${p.l1_pred?.away_score_pred ?? '-'} ·
+              L2 ${p.l2_pred?.home_score_pred ?? '-'}-${p.l2_pred?.away_score_pred ?? '-'} ·
+              L1權重 ${Math.round((p.weights?.l1 ?? 0) * 100)}%
+            </div>
+          `).join('');
+          document.getElementById(`history-${matchId}`).innerHTML = '<strong>歷程記錄</strong>' + html;
+        }
+        details.dataset.rendered = '1';
+      }
+    }
+
+    (async () => {
+      await loadModelTrust();
+      await loadData();
+    })().catch(err => {
       console.error(err);
-      document.getElementById('match-list').insertAdjacentHTML('beforeend', '<div class="match-row"><div colspan="6">載入失敗</div></div>');
+      document.getElementById('match-list').insertAdjacentHTML('beforeend', '<div class="empty-state">載入失敗，請檢查 API 服務是否啟動</div>');
     });
   </script>
 </body>

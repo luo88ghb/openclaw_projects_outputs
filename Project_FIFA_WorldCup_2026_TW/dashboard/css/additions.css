@@ -530,3 +530,95 @@
   0% { background-color: rgba(79, 195, 247, 0.45); }
   100% { background-color: transparent; }
 }
+
+/* 模型信任度面板 */
+.model-trust-panel {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.model-trust-panel h5 {
+  margin: 0 0 0.5rem 0;
+  color: var(--accent, #fbbf24);
+  font-size: 0.95rem;
+}
+
+.model-trust-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.trust-score {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.trust-score-label {
+  color: var(--muted, #94a3b8);
+  font-size: 0.78rem;
+}
+
+.trust-score-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text, #e2e8f0);
+}
+
+.trust-score-detail {
+  font-size: 0.72rem;
+  color: var(--muted, #94a3b8);
+  margin-top: 0.2rem;
+}
+
+.model-trust-blend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.model-trust-blend-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+}
+
+.blend-segment-l1 {
+  height: 100%;
+  background: #4ade80;
+}
+
+.blend-segment-l2 {
+  height: 100%;
+  background: #60a5fa;
+}
+
+.model-trust-blend-label {
+  font-size: 0.78rem;
+  color: var(--muted, #94a3b8);
+  white-space: nowrap;
+}
+
+.feedback-disabled-notice {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.feedback-disabled-notice.hidden {
+  display: none;
+}
