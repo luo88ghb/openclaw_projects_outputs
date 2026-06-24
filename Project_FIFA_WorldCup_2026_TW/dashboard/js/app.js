@@ -830,11 +830,13 @@ function computeGroupPredictions() {
   // 根據活躍模型計算球隊強度
   const strengthFor = (teamName) => {
     const team = getTeam(teamName);
-    const rankStrength = 100 - (team.fifa_ranking || 999);
-    if (activeModel !== 'l2') return rankStrength;
-    // L2: 混合 Elo 強度（透過 server endpoint 取得預測強度）
-    const rating = team.elo_rating || team.fifa_ranking || 999;
-    return Math.max(0, 2400 - rating) / 6; // normalize roughly 0-100
+    if (activeModel === 'l2') {
+      // L2: Elo rating，越高越強；映射 1200~2400 → 0~100
+      const rating = team.elo_rating || team.fifa_ranking || 999;
+      return Math.max(0, (rating - 1200) / 12);
+    }
+    // L1: FIFA ranking，越小越強；rank 1 → 99，rank 100 → 0
+    return Math.max(0, 100 - (team.fifa_ranking || 999));
   };
 
   const groups = {};
@@ -934,6 +936,26 @@ async function renderPredictions(stage) {
   }
 }
 
+function getModelRankField() {
+  return activeModel === 'l2' ? 'elo_rating' : 'fifa_ranking';
+}
+
+function getTeamStrengthScore(team) {
+  const field = getModelRankField();
+  if (activeModel === 'l2') {
+    // Elo rating: higher is stronger, typical range ~1200-2400
+    const elo = team[field] || 1500;
+    return Math.max(0, Math.min(1, (elo - 1200) / 1200));
+  }
+  // FIFA ranking: lower is stronger, assume range 1-200
+  const rank = team[field] || 200;
+  return Math.max(0, Math.min(1, 1 - (rank - 1) / 200));
+}
+
+function getBaseProbFromScore(team) {
+  return Math.max(5, Math.min(95, Math.round(getTeamStrengthScore(team) * 100)));
+}
+
 function generateBracketPrediction(stage) {
   const titles = {
     '32強': '32 強對戰預測',
@@ -943,17 +965,42 @@ function generateBracketPrediction(stage) {
     '冠亞季軍': '冠軍 / 亞軍 / 季軍預測'
   };
   const modelLabel = activeModel === 'l2' ? 'L2 Elo' : 'L1 FIFA';
-  const rankField = activeModel === 'l2' ? 'elo_rating' : 'fifa_ranking';
+  const rankField = getModelRankField();
 
-  // 簡單邏輯：取各組前兩名，依模型排名晉級
+  // 簡單邏輯：各組前 2 名 + 8 支最佳第 3 名晉級 32 強
   const groups = computeGroupPredictions();
-  const qualified = groups.flatMap(g => g.rows.slice(0, 2).map((r, idx) => ({
+  // 各組前 2 名直接晉級（24 隊）
+  const top2 = groups.flatMap(g => g.rows.slice(0, 2).map((r, idx) => ({
     ...r,
     seed: idx === 0 ? `${g.group}1` : `${g.group}2`,
-    modelRank: r[rankField] || 999
+    modelRank: r[rankField] || 999,
+    source: 'group_top2'
   })));
 
-  const pickByRank = (list, count) => list.sort((a, b) => a.modelRank - b.modelRank).slice(0, count);
+  // 最佳第 3 名取前 8 隊
+  const thirdPlaces = groups
+    .map(g => {
+      const r = g.rows[2];
+      if (!r) return null;
+      return {
+        ...r,
+        seed: `${g.group}3`,
+        modelRank: r[rankField] || 999,
+        source: 'best_third'
+      };
+    })
+    .filter(t => t && t.team)
+    .sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga))
+    .slice(0, 8);
+
+  const qualified = [...top2, ...thirdPlaces];
+
+  const pickByRank = (list, count) => {
+    const sorted = activeModel === 'l2'
+      ? list.slice().sort((a, b) => b.modelRank - a.modelRank) // Elo: higher is stronger
+      : list.slice().sort((a, b) => a.modelRank - b.modelRank); // FIFA: lower is stronger
+    return sorted.slice(0, count);
+  };
 
   let content = `<div class="prediction-stage-title">🔮 ${titles[stage]} <span style="color:var(--muted);font-size:0.85rem;">(${modelLabel})</span></div>`;
 
@@ -970,21 +1017,23 @@ function generateBracketPrediction(stage) {
     const champion = top4[0];
     const runnerUp = top4[1];
     const third = top4[2];
-    const rankField = activeModel === 'l2' ? 'elo_rating' : 'fifa_ranking';
-    const baseProb = activeModel === 'l2' ? 100 : 100;
+    const rankLabel = activeModel === 'l2' ? 'Elo' : 'FIFA';
+    const championProb = getBaseProbFromScore(champion);
+    const runnerUpProb = Math.max(5, Math.min(championProb - 5, getBaseProbFromScore(runnerUp)));
+    const thirdProb = Math.max(5, Math.min(runnerUpProb - 5, getBaseProbFromScore(third)));
     content += `
       <div class="prediction-bracket">
         <div class="prediction-row" style="border-left:4px solid gold;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: champion.flag, name_zh: champion.team})}🏆 冠軍：${champion.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankField === 'elo_rating' ? 'Elo' : 'FIFA'} ${champion[rankField] || champion.rank})</span></div>
-          <div class="prediction-prob">${Math.round(baseProb - (champion[rankField] || champion.rank) * 0.25)}%</div>
+          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: champion.flag, name_zh: champion.team})}🏆 冠軍：${champion.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${champion[rankField] || champion.rank})</span></div>
+          <div class="prediction-prob">${championProb}%</div>
         </div>
         <div class="prediction-row" style="border-left:4px solid silver;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: runnerUp.flag, name_zh: runnerUp.team})}🥈 亞軍：${runnerUp.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankField === 'elo_rating' ? 'Elo' : 'FIFA'} ${runnerUp[rankField] || runnerUp.rank})</span></div>
-          <div class="prediction-prob">${Math.round((baseProb - 10) - (runnerUp[rankField] || runnerUp.rank) * 0.25)}%</div>
+          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: runnerUp.flag, name_zh: runnerUp.team})}🥈 亞軍：${runnerUp.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${runnerUp[rankField] || runnerUp.rank})</span></div>
+          <div class="prediction-prob">${runnerUpProb}%</div>
         </div>
         <div class="prediction-row" style="border-left:4px solid #cd7f32;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: third.flag, name_zh: third.team})}🥉 季軍：${third.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankField === 'elo_rating' ? 'Elo' : 'FIFA'} ${third[rankField] || third.rank})</span></div>
-          <div class="prediction-prob">${Math.round((baseProb - 20) - (third[rankField] || third.rank) * 0.25)}%</div>
+          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: third.flag, name_zh: third.team})}🥉 季軍：${third.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${third[rankField] || third.rank})</span></div>
+          <div class="prediction-prob">${thirdProb}%</div>
         </div>
       </div>
     `;
@@ -1002,7 +1051,7 @@ function renderMatchList(teamsList) {
       ${teamsList.map((t, i) => `
         <div class="prediction-row">
           <div class="prediction-team">${getFlagHTML({flag_img: '', flag: t.flag, name_zh: t.team})}${i + 1}. ${t.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${t[rankField] || t.rank})</span></div>
-          <div class="prediction-prob">${Math.max(10, Math.round(100 - (t[rankField] || t.rank)))}%</div>
+          <div class="prediction-prob">${getBaseProbFromScore(t)}%</div>
         </div>
       `).join('')}
     </div>

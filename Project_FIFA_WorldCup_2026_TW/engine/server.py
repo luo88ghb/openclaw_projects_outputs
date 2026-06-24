@@ -235,7 +235,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         status = {
             "running": True,
             "port": PORT,
-            "version": "v2.2.10",
+            "version": "v2.2.11",
             "pid": os.getpid(),
             "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
         }

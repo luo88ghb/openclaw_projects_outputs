@@ -1,5 +1,16 @@
-<!-- 下載時間: 2026-06-24 11:27:02 Asia/Taipei | 版本: v2.2.10 -->
+<!-- 下載時間: 2026-06-24 11:27:02 Asia/Taipei | 版本: v2.2.11 -->
 # Changelog
+
+## 2026-06-24 v2.2.11
+### Fixed
+- 修正 L2 Elo 模型淘汰賽預測的排序方向（Elo 越高越強）與機率計算方向（分數越高機率越高）。
+- 修正 L2 在 32 強/16 強/8 強列表中的「實力指數」顯示。
+- 修正 `computeGroupPredictions` 中 L2 小組賽積分模擬的強度方向，讓 Elo 越高勝率越高。
+- 修正冠亞季軍面板中季軍標籤原本綁定錯誤變數的潛在問題，統一使用 helper 函式取得模型欄位。
+
+### Updated
+- 補齊 `data/elo_ratings.json` 原本缺失的 7 支參賽隊伍（迦納、剛果民主共和國、波赫、印尼、紐西蘭、北韓、突尼西亞），48 支參賽隊 Elo 資料完整。
+
 ## 2026-06-24 v2.2.10
 ### Fixed
 - **儀表板載入卡住**：`dashboard/js/app.js` 中 `let currentFeedbackMatchId` / `let currentFeedbackMap` 被重複宣告，導致 JS 語法錯誤、頁面卡在「載入中」。已移除重複宣告。
