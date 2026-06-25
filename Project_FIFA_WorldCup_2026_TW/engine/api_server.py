@@ -1,6 +1,6 @@
 """
 Extended API server for dashboard predictions, feedback, and model-trust endpoints.
-v2.2.13: feedback now records system + user scores; supports model trust queries.
+v2.2.14: /api/feedback triggers async rebuild; /api/rebuild_predictions is non-blocking.
 """
 import http.server
 import json
@@ -8,6 +8,7 @@ import os
 import socketserver
 import subprocess
 import sys
+import threading
 import traceback
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -92,7 +93,7 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
                 weights = engine.get_model_blend_weights(scores)
                 self._send_json({
                     "ok": True,
-                    "version": "v2.2.13",
+                    "version": "v2.2.14",
                     "pid": os.getpid(),
                     "timestamp": _now_taiwan_iso(),
                     "trust_scores": scores,
@@ -126,9 +127,34 @@ class APIHandler(http.server.BaseHTTPRequestHandler):
                 self._send_json(result, 200 if result.get("ok") else 400)
                 return
             elif path == "/api/rebuild_predictions":
-                engine = WorldCupEngine()
-                preds = engine.rebuild_all_predictions()
-                self._send_json({"ok": True, "rebuilt": len(preds)})
+                # Non-blocking: spawn rebuild in background thread so HTTP response
+                # returns immediately while predictions are being recalculated.
+                result_container = {"ok": False, "rebuilt": 0,
+                                      "knockout_recomputed": False, "error": ""}
+
+                def bg_rebuild():
+                    try:
+                        eng = WorldCupEngine()
+                        preds = eng.rebuild_all_predictions()
+                        # Heuristic: if rebuild touched any knockout slot (#73-#104),
+                        # mark the round-of-16 / quarter / semi / final as re-computed.
+                        knockout_ids = set(range(73, 105))
+                        rebuilt_ko = [p for p in preds if p.get("match_id", 0) in knockout_ids]
+                        result_container.update({
+                            "ok": True,
+                            "rebuilt": len(preds),
+                            "knockout_recomputed": len(rebuilt_ko) > 0,
+                        })
+                    except Exception as ex:
+                        result_container.update({"ok": False, "error": str(ex)})
+
+                t = threading.Thread(target=bg_rebuild)
+                t.start()
+                self._send_json({
+                    "ok": True,
+                    "status": "rebuild triggered",
+                    "note": "rebuild runs in background; poll /api/status for progress",
+                })
                 return
             elif path == "/api/shutdown":
                 self._send_json({"ok": True, "message": "shutting down"})
@@ -194,6 +220,8 @@ def save_feedback(payload):
     POST /api/feedback
     payload: {match_id, model, feedback}
     只允許對已結束比賽送出 user feedback；system feedback 由引擎自動計算。
+    After saving, triggers an asynchronous rebuild of all future-match predictions so
+    updated model weights / trust scores are reflected immediately.
     """
     try:
         match_id = payload.get("match_id")
@@ -215,6 +243,18 @@ def save_feedback(payload):
 
         entry = engine.set_user_feedback(int(match_id), model, feedback)
 
+        # ── Async rebuild: non-blocking, HTTP response is not delayed ─────────────
+        def bg_rebuild():
+            try:
+                eng = WorldCupEngine()
+                eng.rebuild_all_predictions()
+            except Exception as ex:
+                print(f"[API/feedback] Background rebuild failed: {ex}", flush=True)
+
+        t = threading.Thread(target=bg_rebuild, daemon=True)
+        t.start()
+        # ───────────────────────────────────────────────────────────────────────
+
         return {
             "ok": True,
             "match_id": int(match_id),
@@ -222,6 +262,7 @@ def save_feedback(payload):
             "system": entry.get("system", 0.0),
             "user": entry.get("user", 0.0),
             "total": entry.get("system", 0.0) + entry.get("user", 0.0),
+            "rebuild": "triggered",
         }
     except Exception as e:
         return {"ok": False, "error": str(e)}

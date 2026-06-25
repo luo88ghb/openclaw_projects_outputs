@@ -13,11 +13,95 @@ On trigger:
   6. Check prediction hit using probability-based outcome.
   7. Notify dashboard via SSE and Telegram.
   8. Compute next trigger from the next upcoming match + 120 minutes.
+  9. After each update cycle, trigger rebuild_all_predictions().
+     If group-stage results caused a knockout-field change (#73-#104),
+     rebuild_knockout_predictions() is called for round-of-16 / quarter / semi / final.
 
 On startup, an automatic backfill scans all matches whose trigger time has
 passed and that are not yet marked as checked/finished, then attempts to
 fetch their results from Wikipedia.
 """
+import json
+import os
+import sys
+import time
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+
+# Allow importing sibling engine modules
+BASE_DIR = Path(__file__).resolve().parent.parent
+ENGINE_DIR = BASE_DIR / "engine"
+sys.path.insert(0, str(ENGINE_DIR))
+
+from worldcup_engine import WorldCupEngine
+from telegram_notifier import (
+    notify_match_result,
+    notify_upcoming,
+    notify_daily_pre_match,
+    notify_daily_post_match,
+)
+from wiki_scraper import get_match_result
+
+DATA_DIR = BASE_DIR / "data"
+PREDICTIONS_DIR = BASE_DIR / "predictions"
+SSE_CLIENTS_FILE = PREDICTIONS_DIR / "sse_clients.json"
+
+# ── Knockout match IDs: Round-of-16 (73-80), Quarter (81-88), Semi (89-96), Final (97-104) ──
+KNOCKOUT_MATCH_IDS = set(range(73, 105))
+
+# ── Rebuild debounce ─────────────────────────────────────────────────────────────────────────
+# Minimum interval between automatic rebuild_all_predictions() calls (seconds).
+# Prevents rapid successive rebuilds when multiple matches update in quick succession.
+AUTO_REBUILD_INTERVAL_SECONDS = 300  # 5 minutes
+
+_last_auto_rebuild_time = 0.0  # module-level state survives across scheduler cycles
+
+
+def _load_previous_knockout_teams() -> set[str]:
+    """Load previously cached knockout teams to detect group-stage changes."""
+    cache_file = PREDICTIONS_DIR / "knockout_teams_cache.json"
+    try:
+        with open(cache_file, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return set(data.get("teams", []))
+    except Exception:
+        return set()
+
+
+def _save_knockout_teams(teams: set[str]):
+    """Persist current knockout teams for next-change detection."""
+    cache_file = PREDICTIONS_DIR / "knockout_teams_cache.json"
+    try:
+        with open(cache_file, "w", encoding="utf-8") as f:
+            json.dump({"teams": sorted(teams)}, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[Scheduler] Failed to save knockout teams cache: {e}", flush=True)
+
+
+def _get_knockout_teams_from_engine(engine: WorldCupEngine) -> set[str]:
+    """Derive the current set of teams that have qualified for the knockout stage."""
+    teams = set()
+    for m in engine.matches:
+        if m.get("match_id", 0) not in KNOCKOUT_MATCH_IDS:
+            continue
+        home = m.get("home_team", "")
+        away = m.get("away_team", "")
+        status = m.get("status")
+        home_score = m.get("home_score")
+        away_score = m.get("away_score")
+        if status == "finished" and home_score is not None:
+            # Winner advances
+            winner = home if home_score > away_score else (away if away_score > home_score else "")
+            if winner:
+                teams.add(winner)
+        else:
+            # Unfinished knockout match – both teams are still in contention
+            if home:
+                teams.add(home)
+            if away:
+                teams.add(away)
+    return teams
 import json
 import os
 import sys
@@ -446,6 +530,52 @@ def run_daily_notifier():
     return thread
 
 
+def _trigger_auto_rebuild_if_needed(engine: WorldCupEngine) -> None:
+    """
+    Called after each update cycle (match result scrape + score update).
+
+    Rebuild policy:
+    1. Debounce: only rebuild if at least AUTO_REBUILD_INTERVAL_SECONDS have
+       passed since the last rebuild.  Prevents rapid successive rebuilds when
+       multiple matches update in quick succession.
+    2. Knockout change detection: compare the current set of teams that appear
+       in unfinished knockout slots (#73-#104) against the cached set from the
+       last rebuild.  If any team differs, the round-of-16 / quarter / semi /
+       final brackets have shifted — trigger a targeted rebuild.
+
+    The debounce timer is module-global so it persists across scheduler cycles
+    but resets on scheduler restart.
+    """
+    global _last_auto_rebuild_time
+
+    now = taipei_now().timestamp()
+    if now - _last_auto_rebuild_time < AUTO_REBUILD_INTERVAL_SECONDS:
+        return  # recently rebuilt; skip
+
+    # Detect knockout-field changes by comparing current vs cached knockout teams
+    current_knockout_teams = _get_knockout_teams_from_engine(engine)
+    previous_knockout_teams = _load_previous_knockout_teams()
+    knockout_changed = current_knockout_teams != previous_knockout_teams
+
+    if knockout_changed:
+        print(
+            f"[Scheduler] Knockout field changed ({len(previous_knockout_teams)} → "
+            f"{len(current_knockout_teams)} teams); triggering full rebuild_all_predictions()...",
+            flush=True,
+        )
+        _save_knockout_teams(current_knockout_teams)
+    else:
+        print("[Scheduler] No significant change detected; skipping rebuild.", flush=True)
+        return
+
+    try:
+        engine.rebuild_all_predictions()
+        _last_auto_rebuild_time = now
+        print("[Scheduler] rebuild_all_predictions() completed.", flush=True)
+    except Exception as ex:
+        print(f"[Scheduler] rebuild_all_predictions() failed: {ex}", flush=True)
+
+
 def run_scheduler():
     print("[Scheduler] Time-correction scheduler started (Asia/Taipei UTC+8)", flush=True)
     engine = WorldCupEngine()
@@ -504,6 +634,12 @@ def run_scheduler():
         print(f"[Scheduler] Triggering update for match {next_match['match_id']} at Taipei {taipei_now().strftime('%Y-%m-%d %H:%M')}...", flush=True)
         summary = process_match(engine, next_match, retry_until_score=True)
         print(f"[Scheduler] {summary['message']}", flush=True)
+
+        # ── Step 9: Auto-rebuild after each update cycle ────────────────────────────
+        # Reload engine to pick up the latest match data, then trigger rebuild.
+        engine = WorldCupEngine()
+        _trigger_auto_rebuild_if_needed(engine)
+        # ──────────────────────────────────────────────────────────────────────────
 
 
 if __name__ == "__main__":

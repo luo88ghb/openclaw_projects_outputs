@@ -1,4 +1,4 @@
-<!-- 下載時間: 2026-06-25 07:50:00 Asia/Taipei | 版本: v2.2.13 -->
+<!-- 下載時間: 2026-06-25 19:40:00 Asia/Taipei | 版本: v2.2.14 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -12,7 +12,7 @@
   <header>
     <h1>🏆 2026 世界盃足球賽 台灣時間儀表板</h1>
     <p>Asia/Taipei UTC+8｜104 場完整賽程｜轉播：Hami Video / ELTA.tv</p>
-    <p id="version-info">版本: <span id="version">v2.2.13</span>｜最後更新: <span id="last-update">2026-06-25 07:50:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
+    <p id="version-info">版本: <span id="version">v2.2.14</span>｜最後更新: <span id="last-update">2026-06-25 19:40:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
   </header>
 
   <main>
@@ -40,6 +40,7 @@
         <div id="prediction-actions">
           <button id="print-prediction">🖨️ 列印</button>
           <button id="download-prediction">⬇️ 下載</button>
+          <button id="show-prediction-guide">📖 預測標準說明</button>
         </div>
       </div>
     </section>
@@ -109,7 +110,7 @@
     <p>資料來源：FIFA 官方賽程換算台灣時間｜轉播平台：Hami Video / ELTA.tv</p>
   </footer>
 
-  <script src="js/app.js?v=2.2.13"></script>
+  <script src="js/app.js?v=2.2.14"></script>
   <div id="prediction-history-modal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
@@ -147,6 +148,40 @@
           <button class="feedback-submit" data-model="l2">送出</button>
           <span class="feedback-status" data-model="l2"></span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prediction-guide-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="prediction-guide-title">📖 預測標準說明</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="prediction-guide-body" style="padding:1rem;line-height:1.6;">
+        <h4>模型說明</h4>
+        <ul>
+          <li><strong>L1 = FIFA 排名模型：</strong>以各國 FIFA 世界排名計算，排名越前實力越強，考慮主場優勢。</li>
+          <li><strong>L2 = Elo 評分模型：</strong>以 Elo 評分系統計算，評分越高代表近期實力越強，動態反映球隊狀態。</li>
+        </ul>
+        <h4>融合權重</h4>
+        <p>最終融合預測 = L1 權重 × L1機率 + L2 權重 × L2機率</p>
+        <p>權重比例來自兩個來源：</p>
+        <ul>
+          <li>歷史命中：根據兩模型在已結束賽事的實際命中表現自動調整</li>
+          <li>用戶反饋：您對各模型預測的獎懲評分會納入權重修正</li>
+        </ul>
+        <h4>命中判定</h4>
+        <p>融合預測最高機率的方向（即「主勝」「和局」「客勝」）與實際賽果比對，相同即為命中。</p>
+        <h4>預測修正機制</h4>
+        <p>每次賽事結束後，系統會：</p>
+        <ol>
+          <li>根據實際結果計算兩模型的新命中率</li>
+          <li>您的反饋獎懲也一併計入</li>
+          <li>動態調整 L1/L2 的融合權重</li>
+          <li>下一場預測將反映最新的權重配置</li>
+        </ol>
+        <p style="color:var(--muted);font-size:0.85rem;">融合預測僅供參考，不保證命中。足球充滿不確定性，請結合其他資訊自行判斷。</p>
       </div>
     </div>
   </div>

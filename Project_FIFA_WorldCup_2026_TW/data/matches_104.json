@@ -2845,9 +2845,9 @@
       "home_team": "蘇格蘭",
       "away_team": "巴西",
       "city": "邁阿密",
-      "home_score": null,
-      "away_score": null,
-      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 3,
+      "status": "finished",
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
@@ -2856,7 +2856,7 @@
         "away_win_prob": 47,
         "reason": "融合預測 L1=75.9% / L2=24.1%",
         "model": "blended",
-        "hit": null,
+        "hit": true,
         "l1_pred": {
           "match_id": 51,
           "home_team": "蘇格蘭",
@@ -2888,8 +2888,18 @@
         "weights": {
           "l1": 0.7592592592592593,
           "l2": 0.24074074074074073
-        }
-      }
+        },
+        "score": 1.0,
+        "predicted_outcome": "away",
+        "actual_outcome": "away",
+        "l1_hit": true,
+        "l1_score": 1.0,
+        "l2_hit": true,
+        "l2_score": 1.0
+      },
+      "scrape_checked": true,
+      "hit": true,
+      "score": 1.0
     },
     {
       "match_id": 52,
@@ -2900,9 +2910,9 @@
       "home_team": "摩洛哥",
       "away_team": "海地",
       "city": "亞特蘭大",
-      "home_score": null,
-      "away_score": null,
-      "status": "scheduled",
+      "home_score": 2,
+      "away_score": 2,
+      "status": "finished",
       "prediction": {
         "home_score_pred": 2,
         "away_score_pred": 0,
@@ -2911,7 +2921,7 @@
         "away_win_prob": 13,
         "reason": "融合預測 L1=75.9% / L2=24.1%",
         "model": "blended",
-        "hit": null,
+        "hit": false,
         "l1_pred": {
           "match_id": 52,
           "home_team": "摩洛哥",
@@ -2943,8 +2953,18 @@
         "weights": {
           "l1": 0.7592592592592593,
           "l2": 0.24074074074074073
-        }
-      }
+        },
+        "score": -1.0,
+        "predicted_outcome": "home",
+        "actual_outcome": "draw",
+        "l1_hit": false,
+        "l1_score": -1.0,
+        "l2_hit": false,
+        "l2_score": -1.0
+      },
+      "scrape_checked": true,
+      "hit": false,
+      "score": -1.0
     },
     {
       "match_id": 53,
@@ -2955,9 +2975,9 @@
       "home_team": "南非",
       "away_team": "南韓",
       "city": "瓜達盧佩",
-      "home_score": null,
-      "away_score": null,
-      "status": "scheduled",
+      "home_score": 1,
+      "away_score": 0,
+      "status": "finished",
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 2,
@@ -2966,7 +2986,7 @@
         "away_win_prob": 55,
         "reason": "融合預測 L1=75.9% / L2=24.1%",
         "model": "blended",
-        "hit": null,
+        "hit": false,
         "l1_pred": {
           "match_id": 53,
           "home_team": "南非",
@@ -2998,8 +3018,18 @@
         "weights": {
           "l1": 0.7592592592592593,
           "l2": 0.24074074074074073
-        }
-      }
+        },
+        "score": -1.0,
+        "predicted_outcome": "away",
+        "actual_outcome": "home",
+        "l1_hit": false,
+        "l1_score": -1.0,
+        "l2_hit": false,
+        "l2_score": -1.0
+      },
+      "scrape_checked": true,
+      "hit": false,
+      "score": -1.0
     },
     {
       "match_id": 54,
@@ -3010,9 +3040,9 @@
       "home_team": "捷克",
       "away_team": "墨西哥",
       "city": "墨西哥城",
-      "home_score": null,
-      "away_score": null,
-      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 3,
+      "status": "finished",
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 2,
@@ -3021,7 +3051,7 @@
         "away_win_prob": 56,
         "reason": "融合預測 L1=75.9% / L2=24.1%",
         "model": "blended",
-        "hit": null,
+        "hit": true,
         "l1_pred": {
           "match_id": 54,
           "home_team": "捷克",
@@ -3053,8 +3083,18 @@
         "weights": {
           "l1": 0.7592592592592593,
           "l2": 0.24074074074074073
-        }
-      }
+        },
+        "score": 1.0,
+        "predicted_outcome": "away",
+        "actual_outcome": "away",
+        "l1_hit": true,
+        "l1_score": 1.0,
+        "l2_hit": true,
+        "l2_score": 1.0
+      },
+      "scrape_checked": true,
+      "hit": true,
+      "score": 1.0
     },
     {
       "match_id": 55,
@@ -3074,7 +3114,7 @@
         "home_win_prob": 22,
         "draw_prob": 19,
         "away_win_prob": 59,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3102,12 +3142,12 @@
           "reason": "L2 Elo 模型 (庫拉索 vs 象牙海岸)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3124,12 +3164,12 @@
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 2,
         "home_win_prob": 30,
         "draw_prob": 20,
         "away_win_prob": 50,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3157,12 +3197,12 @@
           "reason": "L2 Elo 模型 (厄瓜多 vs 德國)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3181,10 +3221,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 2,
-        "home_win_prob": 20,
+        "home_win_prob": 19,
         "draw_prob": 19,
-        "away_win_prob": 61,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 62,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3212,12 +3252,12 @@
           "reason": "L2 Elo 模型 (突尼西亞 vs 荷蘭)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3234,12 +3274,12 @@
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 53,
+        "home_win_prob": 54,
         "draw_prob": 20,
-        "away_win_prob": 27,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 26,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3267,12 +3307,12 @@
           "reason": "L2 Elo 模型 (日本 vs 瑞典)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3289,12 +3329,12 @@
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 2,
-        "home_win_prob": 30,
+        "home_win_prob": 31,
         "draw_prob": 20,
-        "away_win_prob": 50,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 49,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3322,12 +3362,12 @@
           "reason": "L2 Elo 模型 (土耳其 vs 美國)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3346,10 +3386,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 2,
-        "home_win_prob": 34,
+        "home_win_prob": 35,
         "draw_prob": 20,
-        "away_win_prob": 46,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 45,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3377,12 +3417,12 @@
           "reason": "L2 Elo 模型 (巴拉圭 vs 澳洲)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3400,11 +3440,11 @@
       "status": "scheduled",
       "prediction": {
         "home_score_pred": 1,
-        "away_score_pred": 1,
+        "away_score_pred": 2,
         "home_win_prob": 32,
         "draw_prob": 20,
         "away_win_prob": 48,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3432,12 +3472,12 @@
           "reason": "L2 Elo 模型 (挪威 vs 法國)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3456,10 +3496,10 @@
       "prediction": {
         "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 62,
+        "home_win_prob": 63,
         "draw_prob": 20,
-        "away_win_prob": 18,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 17,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3487,12 +3527,12 @@
           "reason": "L2 Elo 模型 (塞內加爾 vs 伊拉克)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3510,11 +3550,11 @@
       "status": "scheduled",
       "prediction": {
         "home_score_pred": 1,
-        "away_score_pred": 1,
+        "away_score_pred": 2,
         "home_win_prob": 31,
         "draw_prob": 19,
         "away_win_prob": 50,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3542,12 +3582,12 @@
           "reason": "L2 Elo 模型 (烏拉圭 vs 西班牙)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3566,10 +3606,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 40,
+        "home_win_prob": 41,
         "draw_prob": 19,
-        "away_win_prob": 41,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 40,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3597,12 +3637,12 @@
           "reason": "L2 Elo 模型 (維德角 vs 沙烏地阿拉伯)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3624,7 +3664,7 @@
         "home_win_prob": 18,
         "draw_prob": 19,
         "away_win_prob": 63,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3652,12 +3692,12 @@
           "reason": "L2 Elo 模型 (紐西蘭 vs 比利時)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3676,10 +3716,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 40,
+        "home_win_prob": 39,
         "draw_prob": 20,
-        "away_win_prob": 40,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 41,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3707,12 +3747,12 @@
           "reason": "L2 Elo 模型 (埃及 vs 伊朗)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3734,7 +3774,7 @@
         "home_win_prob": 17,
         "draw_prob": 18,
         "away_win_prob": 65,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3762,12 +3802,12 @@
           "reason": "L2 Elo 模型 (巴拿馬 vs 英格蘭)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3789,7 +3829,7 @@
         "home_win_prob": 64,
         "draw_prob": 20,
         "away_win_prob": 16,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3817,12 +3857,12 @@
           "reason": "L2 Elo 模型 (克羅埃西亞 vs 迦納)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3839,12 +3879,12 @@
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
-        "away_score_pred": 1,
+        "home_score_pred": 2,
+        "away_score_pred": 2,
         "home_win_prob": 50,
         "draw_prob": 20,
         "away_win_prob": 30,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3872,12 +3912,12 @@
           "reason": "L2 Elo 模型 (哥倫比亞 vs 葡萄牙)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3896,10 +3936,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 45,
         "draw_prob": 20,
-        "away_win_prob": 34,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 35,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3927,12 +3967,12 @@
           "reason": "L2 Elo 模型 (剛果民主共和國 vs 烏茲別克)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -3951,10 +3991,10 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 34,
+        "home_win_prob": 35,
         "draw_prob": 20,
-        "away_win_prob": 46,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 45,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -3982,12 +4022,12 @@
           "reason": "L2 Elo 模型 (阿爾及利亞 vs 奧地利)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4006,10 +4046,10 @@
       "prediction": {
         "home_score_pred": 0,
         "away_score_pred": 2,
-        "home_win_prob": 15,
+        "home_win_prob": 14,
         "draw_prob": 18,
-        "away_win_prob": 67,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 68,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -4037,12 +4077,12 @@
           "reason": "L2 Elo 模型 (約旦 vs 阿根廷)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4052,8 +4092,8 @@
       "time_taiwan": "03:00",
       "stage": "32強",
       "group": null,
-      "home_team": "A組第二名",
-      "away_team": "B組第二名",
+      "home_team": "南非",
+      "away_team": "加拿大",
       "city": "洛杉磯",
       "home_score": null,
       "away_score": null,
@@ -4061,43 +4101,43 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 27,
+        "draw_prob": 20,
+        "away_win_prob": 53,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 73,
-          "home_team": "A組第二名",
-          "away_team": "B組第二名",
+          "home_team": "南非",
+          "away_team": "加拿大",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 29,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 53,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (58 vs 31)"
         },
         "l2_pred": {
           "match_id": 73,
-          "home_team": "A組第二名",
-          "away_team": "B組第二名",
+          "home_team": "南非",
+          "away_team": "加拿大",
           "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "away_score_pred": 2,
+          "home_win_prob": 20,
+          "draw_prob": 25,
+          "away_win_prob": 55,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (南非 vs 加拿大)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4107,52 +4147,52 @@
       "time_taiwan": "01:00",
       "stage": "32強",
       "group": null,
-      "home_team": "C組第一名",
-      "away_team": "F組第二名",
+      "home_team": "巴西",
+      "away_team": "荷蘭",
       "city": "休士頓",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 49,
+        "draw_prob": 20,
+        "away_win_prob": 31,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 74,
-          "home_team": "C組第一名",
-          "away_team": "F組第二名",
+          "home_team": "巴西",
+          "away_team": "荷蘭",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 49,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 33,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (5 vs 7)"
         },
         "l2_pred": {
           "match_id": 74,
-          "home_team": "C組第一名",
-          "away_team": "F組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "巴西",
+          "away_team": "荷蘭",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 50,
+          "draw_prob": 25,
+          "away_win_prob": 25,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (巴西 vs 荷蘭)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4162,52 +4202,52 @@
       "time_taiwan": "08:30",
       "stage": "32強",
       "group": null,
-      "home_team": "E組第一名",
-      "away_team": "A/B/C/D/F組第三名",
+      "home_team": "德國",
+      "away_team": "波赫",
       "city": "福克斯堡",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 69,
         "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 13,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 75,
-          "home_team": "E組第一名",
-          "away_team": "A/B/C/D/F組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
+          "home_team": "德國",
+          "away_team": "波赫",
+          "home_score_pred": 2,
+          "away_score_pred": 0,
+          "home_win_prob": 70,
+          "draw_prob": 15,
+          "away_win_prob": 15,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (16 vs 74)"
         },
         "l2_pred": {
           "match_id": 75,
-          "home_team": "E組第一名",
-          "away_team": "A/B/C/D/F組第三名",
-          "home_score_pred": 1,
+          "home_team": "德國",
+          "away_team": "波赫",
+          "home_score_pred": 3,
           "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_win_prob": 69,
+          "draw_prob": 25,
+          "away_win_prob": 6,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (德國 vs 波赫)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4217,52 +4257,52 @@
       "time_taiwan": "09:00",
       "stage": "32強",
       "group": null,
-      "home_team": "F組第一名",
-      "away_team": "C組第二名",
+      "home_team": "日本",
+      "away_team": "摩洛哥",
       "city": "瓜達盧佩",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 50,
+        "draw_prob": 20,
+        "away_win_prob": 30,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 76,
-          "home_team": "F組第一名",
-          "away_team": "C組第二名",
+          "home_team": "日本",
+          "away_team": "摩洛哥",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 49,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 33,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (18 vs 13)"
         },
         "l2_pred": {
           "match_id": 76,
-          "home_team": "F組第一名",
-          "away_team": "C組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "日本",
+          "away_team": "摩洛哥",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 55,
+          "draw_prob": 25,
+          "away_win_prob": 20,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (日本 vs 摩洛哥)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4272,8 +4312,8 @@
       "time_taiwan": "01:00",
       "stage": "32強",
       "group": null,
-      "home_team": "E組第二名",
-      "away_team": "I組第二名",
+      "home_team": "象牙海岸",
+      "away_team": "挪威",
       "city": "阿靈頓",
       "home_score": null,
       "away_score": null,
@@ -4281,43 +4321,43 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 35,
+        "draw_prob": 20,
+        "away_win_prob": 45,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 77,
-          "home_team": "E組第二名",
-          "away_team": "I組第二名",
+          "home_team": "象牙海岸",
+          "away_team": "挪威",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 40,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 42,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (50 vs 43)"
         },
         "l2_pred": {
           "match_id": 77,
-          "home_team": "E組第二名",
-          "away_team": "I組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "象牙海岸",
+          "away_team": "挪威",
+          "home_score_pred": 2,
+          "away_score_pred": 2,
+          "home_win_prob": 19,
+          "draw_prob": 25,
+          "away_win_prob": 56,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (象牙海岸 vs 挪威)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4327,52 +4367,52 @@
       "time_taiwan": "05:00",
       "stage": "32強",
       "group": null,
-      "home_team": "I組第一名",
-      "away_team": "C/D/F/G/H組第三名",
+      "home_team": "法國",
+      "away_team": "瑞典",
       "city": "新澤西",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 63,
+        "draw_prob": 20,
+        "away_win_prob": 17,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 78,
-          "home_team": "I組第一名",
-          "away_team": "C/D/F/G/H組第三名",
-          "home_score_pred": 1,
+          "home_team": "法國",
+          "away_team": "瑞典",
+          "home_score_pred": 2,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 61,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 21,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (2 vs 27)"
         },
         "l2_pred": {
           "match_id": 78,
-          "home_team": "I組第一名",
-          "away_team": "C/D/F/G/H組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "法國",
+          "away_team": "瑞典",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 71,
+          "draw_prob": 25,
+          "away_win_prob": 4,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (法國 vs 瑞典)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4382,52 +4422,52 @@
       "time_taiwan": "09:00",
       "stage": "32強",
       "group": null,
-      "home_team": "A組第一名",
-      "away_team": "C/E/F/H/I組第三名",
+      "home_team": "墨西哥",
+      "away_team": "瑞典",
       "city": "墨西哥城",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 60,
+        "draw_prob": 20,
+        "away_win_prob": 20,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 79,
-          "home_team": "A組第一名",
-          "away_team": "C/E/F/H/I組第三名",
-          "home_score_pred": 1,
+          "home_team": "墨西哥",
+          "away_team": "瑞典",
+          "home_score_pred": 2,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 60,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 22,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (15 vs 27)"
         },
         "l2_pred": {
           "match_id": 79,
-          "home_team": "A組第一名",
-          "away_team": "C/E/F/H/I組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "墨西哥",
+          "away_team": "瑞典",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 62,
+          "draw_prob": 25,
+          "away_win_prob": 13,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (墨西哥 vs 瑞典)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4437,52 +4477,52 @@
       "time_taiwan": "00:00",
       "stage": "32強",
       "group": null,
-      "home_team": "L組第一名",
-      "away_team": "E/H/I/J/K組第三名",
+      "home_team": "英格蘭",
+      "away_team": "阿爾及利亞",
       "city": "亞特蘭大",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 67,
+        "draw_prob": 19,
+        "away_win_prob": 14,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 80,
-          "home_team": "L組第一名",
-          "away_team": "E/H/I/J/K組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
+          "home_team": "英格蘭",
+          "away_team": "阿爾及利亞",
+          "home_score_pred": 2,
+          "away_score_pred": 0,
+          "home_win_prob": 66,
+          "draw_prob": 17,
+          "away_win_prob": 17,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (4 vs 57)"
         },
         "l2_pred": {
           "match_id": 80,
-          "home_team": "L組第一名",
-          "away_team": "E/H/I/J/K組第三名",
-          "home_score_pred": 1,
+          "home_team": "英格蘭",
+          "away_team": "阿爾及利亞",
+          "home_score_pred": 3,
           "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_win_prob": 69,
+          "draw_prob": 25,
+          "away_win_prob": 6,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (英格蘭 vs 阿爾及利亞)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4492,8 +4532,8 @@
       "time_taiwan": "04:00",
       "stage": "32強",
       "group": null,
-      "home_team": "G組第一名",
-      "away_team": "A/E/H/I/J組第三名",
+      "home_team": "埃及",
+      "away_team": "南韓",
       "city": "西雅圖",
       "home_score": null,
       "away_score": null,
@@ -4501,43 +4541,43 @@
       "prediction": {
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 39,
+        "draw_prob": 20,
+        "away_win_prob": 41,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 81,
-          "home_team": "G組第一名",
-          "away_team": "A/E/H/I/J組第三名",
+          "home_team": "埃及",
+          "away_team": "南韓",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 40,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 42,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (36 vs 23)"
         },
         "l2_pred": {
           "match_id": 81,
-          "home_team": "G組第一名",
-          "away_team": "A/E/H/I/J組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "埃及",
+          "away_team": "南韓",
+          "home_score_pred": 2,
+          "away_score_pred": 2,
+          "home_win_prob": 35,
+          "draw_prob": 25,
+          "away_win_prob": 40,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (埃及 vs 南韓)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4547,52 +4587,52 @@
       "time_taiwan": "08:00",
       "stage": "32強",
       "group": null,
-      "home_team": "D組第一名",
-      "away_team": "B/E/F/I/J組第三名",
+      "home_team": "美國",
+      "away_team": "波赫",
       "city": "聖塔克拉拉",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 68,
         "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "away_win_prob": 14,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 82,
-          "home_team": "D組第一名",
-          "away_team": "B/E/F/I/J組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
+          "home_team": "美國",
+          "away_team": "波赫",
+          "home_score_pred": 2,
+          "away_score_pred": 0,
+          "home_win_prob": 70,
+          "draw_prob": 15,
+          "away_win_prob": 15,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (11 vs 74)"
         },
         "l2_pred": {
           "match_id": 82,
-          "home_team": "D組第一名",
-          "away_team": "B/E/F/I/J組第三名",
-          "home_score_pred": 1,
+          "home_team": "美國",
+          "away_team": "波赫",
+          "home_score_pred": 3,
           "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_win_prob": 62,
+          "draw_prob": 25,
+          "away_win_prob": 13,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (美國 vs 波赫)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4602,52 +4642,52 @@
       "time_taiwan": "03:00",
       "stage": "32強",
       "group": null,
-      "home_team": "H組第一名",
-      "away_team": "J組第二名",
+      "home_team": "西班牙",
+      "away_team": "奧地利",
       "city": "洛杉磯",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 59,
+        "draw_prob": 20,
+        "away_win_prob": 21,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 83,
-          "home_team": "H組第一名",
-          "away_team": "J組第二名",
-          "home_score_pred": 1,
+          "home_team": "西班牙",
+          "away_team": "奧地利",
+          "home_score_pred": 2,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 55,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 27,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (1 vs 22)"
         },
         "l2_pred": {
           "match_id": 83,
-          "home_team": "H組第一名",
-          "away_team": "J組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "西班牙",
+          "away_team": "奧地利",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 70,
+          "draw_prob": 25,
+          "away_win_prob": 5,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (西班牙 vs 奧地利)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4657,52 +4697,52 @@
       "time_taiwan": "07:00",
       "stage": "32強",
       "group": null,
-      "home_team": "K組第二名",
-      "away_team": "L組第二名",
+      "home_team": "葡萄牙",
+      "away_team": "迦納",
       "city": "多倫多",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 68,
+        "draw_prob": 19,
+        "away_win_prob": 13,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 84,
-          "home_team": "K組第二名",
-          "away_team": "L組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
+          "home_team": "葡萄牙",
+          "away_team": "迦納",
+          "home_score_pred": 2,
+          "away_score_pred": 0,
+          "home_win_prob": 66,
+          "draw_prob": 17,
+          "away_win_prob": 17,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (6 vs 68)"
         },
         "l2_pred": {
           "match_id": 84,
-          "home_team": "K組第二名",
-          "away_team": "L組第二名",
-          "home_score_pred": 1,
+          "home_team": "葡萄牙",
+          "away_team": "迦納",
+          "home_score_pred": 3,
           "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_win_prob": 72,
+          "draw_prob": 25,
+          "away_win_prob": 3,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (葡萄牙 vs 迦納)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4712,52 +4752,52 @@
       "time_taiwan": "11:00",
       "stage": "32強",
       "group": null,
-      "home_team": "B組第一名",
-      "away_team": "E/F/G/I/J組第三名",
+      "home_team": "瑞士",
+      "away_team": "瑞典",
       "city": "溫哥華",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 53,
+        "draw_prob": 20,
+        "away_win_prob": 27,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 85,
-          "home_team": "B組第一名",
-          "away_team": "E/F/G/I/J組第三名",
+          "home_team": "瑞士",
+          "away_team": "瑞典",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 49,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 33,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (19 vs 27)"
         },
         "l2_pred": {
           "match_id": 85,
-          "home_team": "B組第一名",
-          "away_team": "E/F/G/I/J組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "瑞士",
+          "away_team": "瑞典",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 66,
+          "draw_prob": 25,
+          "away_win_prob": 9,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (瑞士 vs 瑞典)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4767,52 +4807,52 @@
       "time_taiwan": "02:00",
       "stage": "32強",
       "group": null,
-      "home_team": "D組第二名",
-      "away_team": "G組第二名",
+      "home_team": "澳洲",
+      "away_team": "伊朗",
       "city": "阿靈頓",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 51,
+        "draw_prob": 20,
+        "away_win_prob": 29,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 86,
-          "home_team": "D組第二名",
-          "away_team": "G組第二名",
+          "home_team": "澳洲",
+          "away_team": "伊朗",
           "home_score_pred": 1,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 51,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 31,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (24 vs 20)"
         },
         "l2_pred": {
           "match_id": 86,
-          "home_team": "D組第二名",
-          "away_team": "G組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "澳洲",
+          "away_team": "伊朗",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 50,
+          "draw_prob": 25,
+          "away_win_prob": 25,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (澳洲 vs 伊朗)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4822,52 +4862,52 @@
       "time_taiwan": "06:00",
       "stage": "32強",
       "group": null,
-      "home_team": "J組第一名",
-      "away_team": "H組第二名",
+      "home_team": "阿根廷",
+      "away_team": "烏拉圭",
       "city": "邁阿密",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 65,
+        "draw_prob": 19,
+        "away_win_prob": 16,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 87,
-          "home_team": "J組第一名",
-          "away_team": "H組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
+          "home_team": "阿根廷",
+          "away_team": "烏拉圭",
+          "home_score_pred": 2,
+          "away_score_pred": 0,
+          "home_win_prob": 65,
+          "draw_prob": 17,
+          "away_win_prob": 18,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (1 vs 14)"
         },
         "l2_pred": {
           "match_id": 87,
-          "home_team": "J組第一名",
-          "away_team": "H組第二名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "阿根廷",
+          "away_team": "烏拉圭",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 65,
+          "draw_prob": 25,
+          "away_win_prob": 10,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (阿根廷 vs 烏拉圭)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4877,52 +4917,52 @@
       "time_taiwan": "09:30",
       "stage": "32強",
       "group": null,
-      "home_team": "K組第一名",
-      "away_team": "D/E/I/J/L組第三名",
+      "home_team": "哥倫比亞",
+      "away_team": "克羅埃西亞",
       "city": "堪薩斯城",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
       "prediction": {
-        "home_score_pred": 1,
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "home_win_prob": 56,
+        "draw_prob": 20,
+        "away_win_prob": 24,
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
           "match_id": 88,
-          "home_team": "K組第一名",
-          "away_team": "D/E/I/J/L組第三名",
-          "home_score_pred": 1,
+          "home_team": "哥倫比亞",
+          "away_team": "克羅埃西亞",
+          "home_score_pred": 2,
           "away_score_pred": 1,
-          "home_win_prob": 46,
+          "home_win_prob": 57,
           "draw_prob": 18,
-          "away_win_prob": 36,
+          "away_win_prob": 25,
           "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "reason": "L1 FIFA 排名模型 (9 vs 10)"
         },
         "l2_pred": {
           "match_id": 88,
-          "home_team": "K組第一名",
-          "away_team": "D/E/I/J/L組第三名",
-          "home_score_pred": 1,
-          "away_score_pred": 1,
-          "home_win_prob": 46,
-          "draw_prob": 18,
-          "away_win_prob": 36,
-          "model": "l1",
-          "reason": "L1 FIFA 排名模型 (100 vs 100)"
+          "home_team": "哥倫比亞",
+          "away_team": "克羅埃西亞",
+          "home_score_pred": 3,
+          "away_score_pred": 2,
+          "home_win_prob": 54,
+          "draw_prob": 25,
+          "away_win_prob": 21,
+          "model": "l2",
+          "reason": "L2 Elo 模型 (哥倫比亞 vs 克羅埃西亞)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4944,7 +4984,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -4972,12 +5012,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -4999,7 +5039,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5027,12 +5067,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5054,7 +5094,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5082,12 +5122,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5109,7 +5149,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5137,12 +5177,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5164,7 +5204,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5192,12 +5232,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5219,7 +5259,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5247,12 +5287,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5274,7 +5314,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5302,12 +5342,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5329,7 +5369,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5357,12 +5397,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5384,7 +5424,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5412,12 +5452,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5439,7 +5479,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5467,12 +5507,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5494,7 +5534,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5522,12 +5562,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5549,7 +5589,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5577,12 +5617,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5604,7 +5644,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5632,12 +5672,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5659,7 +5699,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5687,12 +5727,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5714,7 +5754,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5742,12 +5782,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     },
@@ -5769,7 +5809,7 @@
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
-        "reason": "融合預測 L1=75.9% / L2=24.1%",
+        "reason": "融合預測 L1=74.1% / L2=25.9%",
         "model": "blended",
         "hit": null,
         "l1_pred": {
@@ -5797,12 +5837,12 @@
           "reason": "L1 FIFA 排名模型 (100 vs 100)"
         },
         "trust_scores": {
-          "l1": 19.5,
-          "l2": 5.5
+          "l1": 20.5,
+          "l2": 6.5
         },
         "weights": {
-          "l1": 0.7592592592592593,
-          "l2": 0.24074074074074073
+          "l1": 0.7413793103448276,
+          "l2": 0.25862068965517243
         }
       }
     }

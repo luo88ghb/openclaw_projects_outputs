@@ -1,5 +1,21 @@
-<!-- 下載時間: 2026-06-25 07:55:00 Asia/Taipei | 版本: v2.2.13 -->
+<!-- 下載時間: 2026-06-25 19:40:00 Asia/Taipei | 版本: v2.2.14 -->
 # Changelog
+
+## 2026-06-25 v2.2.14
+### 新增
+- **自動滾動修正與淘汰賽重算**：
+  - `engine/worldcup_engine.py` 新增 `rebuild_all_predictions()`、`rebuild_knockout_predictions()`、`prediction_is_stale()`、`should_rebuild()`、`auto_rebuild_if_needed()`。
+  - 用戶反饋儲存後自動觸發未來場次預測重建。
+  - 淘汰賽 (#73-#104) 根據實際小組賽結果確定晉級隊伍並重新配對預測，不再使用預先寫死的佔位符。
+- **用戶視角預測審查評語**：
+  - 移除 A/B/C/D 等級，改為清晰展示 L1 方向與機率、L2 方向與機率、L1/L2 信任權重、融合公式與結果。
+  - 已結束比賽顯示 L1/L2/融合 各自是否命中與錯誤方向分析。
+  - 未結束比賽顯示融合預測傾向、兩模型方向是否一致、高/中/低信心建議。
+- **預測標準說明彈窗**：
+  - `dashboard/index.html` 的 Predictions Card 區塊新增「📖 預測標準說明」按鈕，點擊彈出 modal 說明 L1/L2、融合權重、命中判定與滾動修正機制。
+
+### Changed
+- `set_user_feedback()` 新增 `auto_rebuild` 參數，預設儲存反饋後自動重建所有未來場次預測。
 
 ## 2026-06-25 v2.2.13
 ### 新增
@@ -20,7 +36,7 @@
 - **API 端點缺失**：`engine/api_server.py` 新增 `GET /api/predictions_db`，提供完整 predictions_db.json 給預測歷程頁面使用。
 
 ### Updated
-- 統一版本標記至 v2.2.13：`engine/server.py`、`README.md`、`CHANGELOG.md`、`dashboard/index.html`。
+- 統一版本標記至 v2.2.14：`engine/server.py`、`README.md`、`CHANGELOG.md`、`dashboard/index.html`。
 - 啟動/停止腳本保持同步啟動 `api_server.py`（v2.2.10 已加入）。
 
 ## 2026-06-24 v2.2.12

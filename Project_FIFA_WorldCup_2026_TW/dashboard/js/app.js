@@ -124,87 +124,21 @@ function getModelPrediction(match, model = 'l1') {
 function evaluateModel(model, pred, match) {
   const label = { home: '主勝', draw: '和局', away: '客勝' };
   const probs = pred.probs;
-  const maxProb = Math.max(probs.home, probs.draw, probs.away);
-  const runnerUp = Math.max(...Object.values(probs).filter(v => v !== maxProb));
-  const margin = maxProb - runnerUp;
   const predictedOutcome = pred.predicted;
-
-  // stability score 0-100: penalize extreme (>80), very low confidence (<40), or weird draw suppression
-  let stability = 70;
-  const drawProb = probs.draw;
-
-  if (maxProb > 85) stability -= 20; // overconfident
-  else if (maxProb > 75) stability -= 10;
-  else if (maxProb < 40) stability -= 15; // too weak
-
-  if (margin < 10) stability -= 15; // tossup
-  else if (margin > 40) stability -= 10; // overconfident gap
-
-  if (drawProb < 10) stability -= 15; // unrealistic draw suppression
-  else if (drawProb > 40) stability -= 5; // too draw-heavy
-
-  // score prediction sanity
-  if (pred.score && (pred.score.home > 4 || pred.score.away > 4)) stability -= 10;
-
-  stability = Math.max(0, Math.min(100, stability));
-
-  // coach comments
-  let praise = [];
-  let critique = [];
-
-  if (model === 'l1') {
-    if (maxProb >= 50 && maxProb <= 75) praise.push('機率區間務實，沒有過度膨脹。');
-    if (drawProb >= 15 && drawProb <= 30) praise.push('和局機率給得合理，尊重足球比賽的不確定性。');
-    if (margin >= 15) praise.push('預測立場清楚，不會讓人模稜兩可。');
-
-    if (maxProb < 40) critique.push('信心偏弱，像是在猜硬幣。');
-    if (margin < 10) critique.push('勝負機率太接近，幾乎沒有判斷力。');
-    if (drawProb < 12) critique.push('和局機率壓太低，容易忽略勢均力敵的比賽。');
-  } else if (model === 'l2') {
-    if (maxProb >= 55 && maxProb <= 80) praise.push('Elo 評分轉換成機率後，判斷果斷但不狂妄。');
-    if (drawProb >= 20) praise.push('和局機率有保持，沒有過度傾向單邊。');
-    if (margin >= 20 && margin <= 45) praise.push('勝負差異適度，模型差異化明顯。');
-
-    if (maxProb > 85) critique.push('機率過高，可能過度相信 Elo 評分而忽略場上狀態。');
-    if (drawProb < 15) critique.push('和局機率被壓縮，這是 Elo 常見的過擬合徵兆。');
-    if (margin > 50) critique.push('勝負差距拉太大，現實足球很難這麼單純。');
-  }
-
-  // actual result feedback (if finished)
   const actual = isMatchFinished(match)
     ? (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away')
     : null;
-  let resultComment = '';
-  if (actual !== null) {
-    if (predictedOutcome === actual) {
-      resultComment = `✅ 結果驗證：預測「${label[predictedOutcome]}」命中實際結果。`;
-      if (maxProb < 45) resultComment += ' 雖然命中，但信心偏低，帶點運氣成分。';
-    } else {
-      resultComment = `❌ 結果驗證：預測「${label[predictedOutcome]}」與實際「${label[actual]}」不符。`;
-      if (maxProb > 75) resultComment += ' 這次太過自信，反而錯得離譜。';
-    }
-  }
-
-  // grade
-  let grade = 'B';
-  if (stability >= 80) grade = 'A';
-  else if (stability >= 65) grade = 'B';
-  else if (stability >= 50) grade = 'C';
-  else grade = 'D';
+  const hit = actual !== null ? (predictedOutcome === actual) : null;
 
   return {
     name: model === 'l1' ? 'L1 FIFA 排名' : 'L2 Elo 評分',
-    outcome: label[predictedOutcome],
+    predicted: predictedOutcome,
+    outcomeLabel: label[predictedOutcome],
     probs,
     reason: pred.reason,
     score: pred.score,
-    stability,
-    grade,
-    praise,
-    critique,
-    resultComment,
-    maxProb,
-    margin
+    actual: actual !== null ? label[actual] : null,
+    hit
   };
 }
 
@@ -212,53 +146,29 @@ function generateCoachVerdict(l1Eval, l2Eval, match) {
   const lines = [];
   const finished = isMatchFinished(match);
 
-  // opening: who is better today
-  if (l1Eval.grade > l2Eval.grade) {
-    lines.push(`今天 L1 表現更穩，給出 ${l1Eval.grade}；L2 只有 ${l2Eval.grade}，需要檢討。`);
-  } else if (l2Eval.grade > l1Eval.grade) {
-    lines.push(`這場 L2 更值得期待，評分 ${l2Eval.grade}；L1 只有 ${l1Eval.grade}，略顯保守。`);
-  } else {
-    lines.push(`兩個模型今天都拿到 ${l1Eval.grade}，水準接近。`);
-  }
-
-  // specific model comments
-  [l1Eval, l2Eval].forEach(ev => {
-    const parts = [];
-    if (ev.praise.length) parts.push(...ev.praise.slice(0, 2));
-    if (ev.critique.length) parts.push(...ev.critique.slice(0, 2));
-    if (parts.length) {
-      lines.push(`▸ ${ev.name}：${parts.join(' ')}`);
-    }
-  });
-
-  // result comparison if finished
   if (finished) {
-    const l1Hit = l1Eval.resultComment.startsWith('✅');
-    const l2Hit = l2Eval.resultComment.startsWith('✅');
+    const l1Hit = l1Eval.hit;
+    const l2Hit = l2Eval.hit;
+    lines.push(`📊 結果分析：L1 預測「${l1Eval.outcomeLabel}」${l1Hit ? '✅ 命中' : '❌ 未命中（實際 ' + l1Eval.actual + '）'}；L2 預測「${l2Eval.outcomeLabel}」${l2Hit ? '✅ 命中' : '❌ 未命中（實際 ' + l2Eval.actual + '）'}。`);
     if (l1Hit && l2Hit) {
-      lines.push('兩人都命中結果，但今天勝負差距誰估得更準，還要看機率分布。');
+      lines.push('💡 兩模型方向一致且皆命中，融合預測自然也是相同方向，置信度高。');
     } else if (l1Hit && !l2Hit) {
-      lines.push('L1 命中、L2 失準：有時候簡單模型反而比複雜模型可靠，這就是過擬合的教訓。');
+      lines.push('💡 L1 命中、L2 未命中：FIFA 排名在這場發揮了作用，融合預測參考了 L1 的方向。');
     } else if (!l1Hit && l2Hit) {
-      lines.push('L2 命中、L1 失準：進階參數在這場發揮了價值。');
+      lines.push('💡 L2 命中、L1 未命中：Elo 評分捕捉到了 FIFA 排名忽略的近期狀態差異。');
     } else {
-      lines.push('兩人都沒命中，這場賽果確實難料，別急著全盤否定模型。');
-    }
-  }
-
-  // final coaching note
-  if (l1Eval.outcome === l2Eval.outcome) {
-    if (l1Eval.grade === 'A' || l2Eval.grade === 'A') {
-      lines.push('教練總評：兩人意見一致且品質不錯，這個預測可以拿出手。');
-    } else if (l1Eval.grade === 'D' || l2Eval.grade === 'D') {
-      lines.push('教練總評：雖然意見一致，但雙方品質都偏低，建議當參考就好。');
-    } else {
-      lines.push('教練總評：意見一致，中規中矩，可以信任但不值得重注。');
+      lines.push('💡 兩模型皆未命中：該場為意外賽果或資料無法反映的變數（傷停、戰術等），非模型問題。');
     }
   } else {
-    lines.push('教練總評：兩人意見分歧，代表這場比賽本質難判，建議交叉比對近期狀態與傷停資訊。');
+    const agree = l1Eval.predicted === l2Eval.predicted;
+    if (agree) {
+      lines.push(`🔮 兩模型方向一致：L1 看好「${l1Eval.outcomeLabel}」（${l1Eval.probs[l1Eval.predicted]}%），L2 也看好「${l2Eval.outcomeLabel}」（${l2Eval.probs[l2Eval.predicted]}%），融合預測傾向明確。`);
+      lines.push('💡 建議：高信心，兩模型皆指向同一結果，可作為主要參考。');
+    } else {
+      lines.push(`⚠️ 兩模型方向分歧：L1 看好「${l1Eval.outcomeLabel}」（${l1Eval.probs[l1Eval.predicted]}%），L2 看好「${l2Eval.outcomeLabel}」（${l2Eval.probs[l2Eval.predicted]}%）。`);
+      lines.push('💡 建議：中低信心，請參考雙方機率分布並結合其他資訊（近況、傷停）自行判斷。');
+    }
   }
-
   return lines;
 }
 
@@ -274,42 +184,75 @@ function computePredictionReview(match) {
   const l2Eval = evaluateModel('l2', l2, match);
   const coachVerdict = generateCoachVerdict(l1Eval, l2Eval, match);
 
-  // Overall confidence = average of stability weighted by max probability
-  const confidence = Math.round((l1Eval.maxProb + l2Eval.maxProb) / 2);
+  const weights = window._lastBlendWeights || { l1: 0.5, l2: 0.5 };
+  const w1 = weights.l1 || 0.5;
+  const w2 = weights.l2 || 0.5;
 
-  let verdict = '審查中';
+  // 融合公式
+  const fusionProbs = {};
+  ['home', 'draw', 'away'].forEach(k => {
+    fusionProbs[k] = Math.round((w1 * (l1Eval.probs[k] || 0) + w2 * (l2Eval.probs[k] || 0)));
+  });
+  const fusionTotal = fusionProbs.home + fusionProbs.draw + fusionProbs.away;
+  if (fusionTotal !== 100) {
+    const diff = 100 - fusionTotal;
+    const maxKey = Object.keys(fusionProbs).reduce((a, b) => fusionProbs[a] > fusionProbs[b] ? a : b);
+    fusionProbs[maxKey] += diff;
+  }
+  const fusionPredicted = Object.keys(fusionProbs).reduce((a, b) => fusionProbs[a] > fusionProbs[b] ? a : b);
+
+  const finished = isMatchFinished(match);
+  let verdict = '🔮 融合預測中';
   let verdictClass = 'review-neutral';
-  if (!agreement) {
-    verdict = '⚠️ 模型分歧';
-    verdictClass = 'review-warning';
-  } else if (l1Eval.grade === 'D' || l2Eval.grade === 'D') {
-    verdict = '⚠️ 品質堪慮';
-    verdictClass = 'review-warning';
-  } else if (l1Eval.grade === 'A' || l2Eval.grade === 'A') {
-    verdict = '✅ 品質優良';
+  if (finished) {
+    const actual = match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away';
+    const hit = fusionPredicted === actual;
+    verdict = hit ? '✅ 融合預測命中' : `❌ 融合預測未命中（實際 ${activeLabel[actual]}）`;
+    verdictClass = hit ? 'review-ok' : 'review-warning';
+  } else if (agreement) {
+    verdict = '✅ L1/L2 方向一致';
     verdictClass = 'review-ok';
   } else {
-    verdict = agreement ? '✅ 意見一致' : '⚠️ 意見分歧';
-    verdictClass = agreement ? 'review-ok' : 'review-warning';
+    verdict = '⚠️ L1/L2 方向分歧';
+    verdictClass = 'review-warning';
   }
 
-  // backtest current saved prediction if finished
-  const actual = isMatchFinished(match)
-    ? (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away')
-    : null;
+  const fusionEval = {
+    name: '融合預測',
+    predicted: fusionPredicted,
+    outcomeLabel: activeLabel[fusionPredicted],
+    probs: fusionProbs,
+    reason: `融合權重 L1:${Math.round(w1*100)}% / L2:${Math.round(w2*100)}%`,
+    score: null,
+    actual: finished ? activeLabel[match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'] : null,
+    hit: finished ? (fusionPredicted === (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away')) : null,
+    weights: { w1, w2 }
+  };
+
   let backtest = null;
-  if (actual && p.home_win_prob !== undefined) {
+  if (finished && p.home_win_prob !== undefined) {
     const savedProbs = { home: p.home_win_prob || 0, draw: p.draw_prob || 0, away: p.away_win_prob || 0 };
     const savedPred = Object.keys(savedProbs).reduce((a, b) => savedProbs[a] > savedProbs[b] ? a : b);
     backtest = {
       predicted: activeLabel[savedPred],
-      actual: activeLabel[actual],
-      hit: savedPred === actual,
-      prob: savedProbs[savedPred]
+      actual: activeLabel[match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'],
+      hit: savedPred === (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'),
+      probs: savedProbs
     };
   }
 
-  return { l1Eval, l2Eval, agreement, confidence, verdict, verdictClass, coachVerdict, backtest, actual };
+  return {
+    l1Eval,
+    l2Eval,
+    fusionEval,
+    agreement,
+    weights: { w1, w2 },
+    verdict,
+    verdictClass,
+    coachVerdict,
+    backtest,
+    actual: finished ? (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away') : null
+  };
 }
 
 function renderPredictionBar(probs, activeLabel) {
@@ -327,26 +270,42 @@ function renderPredictionBar(probs, activeLabel) {
   `;
 }
 
+// 個別模型評估卡片（用戶視角）
 function renderModelEvalCard(ev, activeLabel) {
-  const gradeClass = ev.grade === 'A' ? 'grade-a' : ev.grade === 'B' ? 'grade-b' : ev.grade === 'C' ? 'grade-c' : 'grade-d';
-  const comments = [...ev.praise, ...ev.critique].slice(0, 3);
+  const hitMark = ev.hit === true ? '✅' : ev.hit === false ? '❌' : '';
+  const hitClass = ev.hit === true ? 'hit' : ev.hit === false ? 'miss' : '';
   return `
     <div class="review-model-card">
       <div class="review-model-header">
         <strong>${ev.name}</strong>
-        <span class="review-grade ${gradeClass}">${ev.grade}</span>
+        ${ev.hit !== null ? `<span class="review-grade ${hitClass}">${hitMark} ${ev.hit ? '命中' : '未命中'}</span>` : ''}
       </div>
-      <div class="review-outcome">${ev.outcome}</div>
+      <div class="review-outcome">預測：${ev.outcomeLabel}</div>
       ${renderPredictionBar(ev.probs, activeLabel)}
       <div class="review-note">${ev.reason}</div>
       ${ev.score && (ev.score.home || ev.score.away) ? `<div class="review-note">比數預測 ${ev.score.home}-${ev.score.away}</div>` : ''}
-      <div class="review-stability">穩定度 ${ev.stability}/100 · 領先幅度 ${ev.margin}%</div>
-      ${comments.length ? `<ul class="model-comments">${comments.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
-      ${ev.resultComment ? `<div class="model-result ${ev.resultComment.startsWith('✅') ? 'hit' : 'miss'}">${ev.resultComment}</div>` : ''}
+      ${ev.actual ? `<div class="review-note">實際結果：${ev.actual}</div>` : '<div class="review-note">尚未結束</div>'}
     </div>
   `;
 }
 
+// 融合預測卡片
+function renderFusionCard(fusionEval, activeLabel) {
+  const hitMark = fusionEval.hit === true ? '✅' : fusionEval.hit === false ? '❌' : '';
+  const hitClass = fusionEval.hit === true ? 'hit' : fusionEval.hit === false ? 'miss' : '';
+  const { w1, w2 } = fusionEval.weights;
+  return `
+    <div class="review-model-card" style="border:2px solid var(--accent2);">
+      <div class="review-model-header">
+        <strong>⚖️ 融合預測</strong>
+        ${fusionEval.hit !== null ? `<span class="review-grade ${hitClass}">${hitMark} ${fusionEval.hit ? '命中' : '未命中'}</span>` : ''}
+      </div>
+      <div class="review-outcome">最終預測：${fusionEval.outcomeLabel}</div>
+      ${renderPredictionBar(fusionEval.probs, activeLabel)}
+      <div class="review-note">融合公式：L1 ${Math.round(w1*100)}% × L1機率 + L2 ${Math.round(w2*100)}% × L2機率</div>
+    </div>
+  `;
+}
 async function showPredictionHistory(matchId) {
   const modal = document.getElementById('prediction-history-modal');
   const title = document.getElementById('prediction-history-title');
@@ -398,23 +357,39 @@ async function showPredictionHistory(matchId) {
 
   let html = '';
 
-  // Reviewer panel
+  // Reviewer panel: L1 / L2 / 融合三欄 + 融合計算過程
+  const w1 = review.weights.w1;
+  const w2 = review.weights.w2;
   html += `
     <div class="prediction-review-panel">
-      <h4>🔍 預測審查評語（L1 FIFA vs L2 Elo）</h4>
+      <h4>🔍 預測審查評語</h4>
       <div class="review-verdict ${review.verdictClass}">${review.verdict}</div>
       <div class="review-coach-box">
         ${review.coachVerdict.map(line => `<p>${line}</p>`).join('')}
       </div>
-      <div class="review-summary">
+      <div class="review-summary" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
         ${renderModelEvalCard(review.l1Eval, activeLabel)}
         ${renderModelEvalCard(review.l2Eval, activeLabel)}
+        ${renderFusionCard(review.fusionEval, activeLabel)}
       </div>
+      <details style="margin-top:0.5rem;">
+        <summary style="cursor:pointer;color:var(--muted);font-size:0.85rem;">📐 融合計算過程</summary>
+        <div style="padding:0.5rem;background:var(--bg2);border-radius:4px;font-size:0.85rem;margin-top:0.25rem;">
+          <div><strong>權重：</strong>L1 ${Math.round(w1*100)}% · L2 ${Math.round(w2*100)}%</div>
+          <div style="margin-top:0.25rem;"><strong>融合公式：</strong></div>
+          ${['home','draw','away'].map(k => {
+            const l1p = review.l1Eval.probs[k];
+            const l2p = review.l2Eval.probs[k];
+            const fused = Math.round(w1 * l1p + w2 * l2p);
+            return `<div>${activeLabel[k]}：${Math.round(w1*100)}%×${l1p}% + ${Math.round(w2*100)}%×${l2p}% = ${fused}%</div>`;
+          }).join('')}
+          <div style="margin-top:0.25rem;"><strong>融合結果：</strong>${review.fusionEval.outcomeLabel}（${review.fusionEval.probs[review.fusionEval.predicted]}%）</div>
+        </div>
+      </details>
       ${review.backtest ? `
         <div class="review-backtest ${review.backtest.hit ? 'hit' : 'miss'}">
-          <strong>實際結果驗證：</strong>
-          預測 ${review.backtest.predicted}（${review.backtest.prob}%）
-          vs 實際 ${review.backtest.actual} → ${review.backtest.hit ? '✅ 命中' : '❌ 未命中'}
+          <strong>實際結果驗證（已儲存預測）：</strong>
+          預測 ${review.backtest.predicted} vs 實際 ${review.backtest.actual} → ${review.backtest.hit ? '✅ 命中' : '❌ 未命中'}
         </div>
       ` : (isMatchFinished(match) ? '<div class="review-note">此場已結束但沒有機率預測資料，無法驗證。</div>' : '<div class="review-note">比賽尚未結束，賽後將顯示實際結果驗證。</div>')}
     </div>
@@ -565,6 +540,8 @@ async function loadModelTrust() {
 }
 
 function renderModelTrust(scores, weights) {
+  // 儲存融合權重供 computePredictionReview 使用
+  window._lastBlendWeights = { l1: weights?.l1 ?? 0.5, l2: weights?.l2 ?? 0.5 };
   const panel = document.getElementById('model-trust-panel');
   if (!panel) return;
   const l1Pct = weights ? Math.round((weights.l1 || 0) * 100) : 50;
@@ -879,6 +856,23 @@ function setupPredictionActions() {
       URL.revokeObjectURL(url);
     }, 0);
   });
+
+  // 預測標準說明按鈕
+  const guideBtn = document.getElementById('show-prediction-guide');
+  if (guideBtn) {
+    guideBtn.addEventListener('click', () => {
+      const modal = document.getElementById('prediction-guide-modal');
+      if (modal) modal.classList.remove('hidden');
+    });
+  }
+  const guideModal = document.getElementById('prediction-guide-modal');
+  if (guideModal) {
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal || e.target.closest('.modal-close')) {
+        guideModal.classList.add('hidden');
+      }
+    });
+  }
 }
 
 function computeGroupPredictions() {

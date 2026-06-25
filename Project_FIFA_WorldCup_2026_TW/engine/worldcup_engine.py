@@ -110,6 +110,11 @@ def save_predictions_db(db: dict) -> None:
 
 
 class WorldCupEngine:
+    # 類別級別的常量
+    REBUILD_THRESHOLD_HOURS = 6  # 預測超過6小時視為過期
+    KNOCKOUT_START_ID = 73  # 淘汰賽起始場次ID
+    KNOCKOUT_END_ID = 104  # 淘汰賽結束場次ID
+
     def __init__(self):
         self.matches_data = load_json("matches_104.json")
         self.teams_data = load_json("teams.json")
@@ -117,6 +122,9 @@ class WorldCupEngine:
         self.teams = {t["name_zh"]: t for t in self.teams_data["teams"]}
         self.predictions_db = load_predictions_db()
         self.feedback_weights = load_feedback_weights()
+        # 記錄上次重建的權重，用於檢測變化
+        self._last_blend_weights = self.get_model_blend_weights()
+        self._last_rebuild_time = None
 
     def get_match(self, match_id: int) -> dict:
         for m in self.matches:
@@ -209,14 +217,22 @@ class WorldCupEngine:
             self.feedback_weights[match_id][model] = {"system": 0.0, "user": 0.0}
         return self.feedback_weights[match_id][model]
 
-    def set_user_feedback(self, match_id: int, model: str, value: float) -> dict:
-        """設定羅哥手動反饋（只針對已結束比賽）。"""
+    def set_user_feedback(self, match_id: int, model: str, value: float, auto_rebuild: bool = True) -> dict:
+        """
+        設定羅哥手動反饋（只針對已結束比賽）。
+        預設會自動觸發所有未來場次的預測重建。
+        """
         match = self.get_match(match_id)
         if match.get("status") != "finished":
             raise ValueError(f"Match {match_id} is not finished; feedback is only allowed for finished matches")
         entry = self._get_feedback_entry(match_id, model)
         entry["user"] = float(value)
         self._save_feedback_weights()
+        
+        # 自動觸發重建（僅限未來場次）
+        if auto_rebuild:
+            self.rebuild_all_predictions()
+        
         return entry
 
     def _set_system_feedback(self, match_id: int, model: str, value: float) -> dict:
@@ -702,15 +718,397 @@ class WorldCupEngine:
             predictions.append(pred)
         return predictions
 
-    def rebuild_all_predictions(self) -> list[dict]:
-        """重新計算所有未結束場次的融合預測（覆蓋舊預測）。"""
+    def prediction_is_stale(self, match_id: int, threshold_hours: int = None) -> bool:
+        """
+        檢查指定場次的預測是否過期。
+        檢查條件：
+        1. 預測時間超過閾值（預設6小時）
+        2. 信任權重有顯著變化
+        """
+        if threshold_hours is None:
+            threshold_hours = self.REBUILD_THRESHOLD_HOURS
+        
+        match = self.get_match(match_id)
+        pred = match.get("prediction")
+        
+        if not pred:
+            return True  # 沒有預測視為需要重建
+        
+        # 檢查最後預測時間
+        last_pred_time = None
+        # 嘗試從預測歷程中找最後一次該場次的預測時間
+        for rec in self.predictions_db.get("match_predictions", []):
+            if rec.get("match_id") == match_id and rec.get("model") == "blended":
+                created_at = rec.get("created_at")
+                if created_at:
+                    try:
+                        rec_time = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
+                        if last_pred_time is None or rec_time > last_pred_time:
+                            last_pred_time = rec_time
+                    except:
+                        pass
+        
+        # 如果沒有找到歷程記錄，視為過期
+        if last_pred_time is None:
+            return True
+        
+        # 檢查時間閾值
+        time_diff = datetime.now().astimezone() - last_pred_time
+        if time_diff > timedelta(hours=threshold_hours):
+            return True
+        
+        # 檢查信任權重是否變化
+        current_weights = self.get_model_blend_weights()
+        if self._last_blend_weights:
+            l1_diff = abs(current_weights.get("l1", 0.5) - self._last_blend_weights.get("l1", 0.5))
+            l2_diff = abs(current_weights.get("l2", 0.5) - self._last_blend_weights.get("l2", 0.5))
+            if l1_diff > 0.05 or l2_diff > 0.05:  # 權重變化超過5%視為顯著
+                return True
+        
+        return False
+
+    def should_rebuild(self, match_id: int = None) -> dict:
+        """
+        綜合判斷是否需要自動重建預測。
+        回傳包含判斷結果與原因的 dict。
+        """
+        reasons = []
+        should_rebuild_flag = False
+        
+        # 檢查信任權重變化
+        current_weights = self.get_model_blend_weights()
+        if self._last_blend_weights:
+            l1_diff = abs(current_weights.get("l1", 0.5) - self._last_blend_weights.get("l1", 0.5))
+            l2_diff = abs(current_weights.get("l2", 0.5) - self._last_blend_weights.get("l2", 0.5))
+            if l1_diff > 0.05 or l2_diff > 0.05:
+                reasons.append(f"模型權重變化顯著 (L1: {l1_diff:.1%}, L2: {l2_diff:.1%})")
+                should_rebuild_flag = True
+        
+        # 檢查時間閾值
+        if match_id:
+            if self.prediction_is_stale(match_id):
+                reasons.append(f"場次 {match_id} 預測超過 {self.REBUILD_THRESHOLD_HOURS} 小時")
+                should_rebuild_flag = True
+        else:
+            # 檢查是否有任何未結束場次過期
+            stale_count = 0
+            for m in self.matches:
+                if m.get("status") != "finished" and self.prediction_is_stale(m["match_id"]):
+                    stale_count += 1
+            if stale_count > 0:
+                reasons.append(f"{stale_count} 場未結束比賽預測過期")
+                should_rebuild_flag = True
+        
+        # 檢查上次重建時間
+        if self._last_rebuild_time:
+            time_since_rebuild = datetime.now().astimezone() - self._last_rebuild_time
+            if time_since_rebuild > timedelta(hours=self.REBUILD_THRESHOLD_HOURS):
+                reasons.append(f"距上次重建已超過 {self.REBUILD_THRESHOLD_HOURS} 小時")
+                should_rebuild_flag = True
+        
+        return {
+            "should_rebuild": should_rebuild_flag,
+            "reasons": reasons,
+            "current_weights": current_weights,
+            "last_rebuild_time": self._last_rebuild_time.isoformat() if self._last_rebuild_time else None
+        }
+
+    def rebuild_all_predictions(self, force: bool = False) -> list[dict]:
+        """
+        重新計算所有未結束場次的融合預測（覆蓋舊預測）。
+        
+        Args:
+            force: 是否強制重建，忽略過期檢查
+        """
         predictions = []
+        rebuilt_count = 0
+        
         for m in self.matches:
             if m.get("status") == "finished":
                 continue
-            pred = self.set_prediction(m["match_id"])
-            predictions.append(pred)
-        return predictions
+            
+            match_id = m["match_id"]
+            
+            # 若非強制模式，檢查是否真正需要重建
+            if not force and not self.prediction_is_stale(match_id):
+                continue
+            
+            # 執行預測
+            pred = self.set_prediction(match_id)
+            predictions.append({
+                "match_id": match_id,
+                "home_team": m.get("home_team"),
+                "away_team": m.get("away_team"),
+                "prediction": pred
+            })
+            rebuilt_count += 1
+        
+        # 更新重建記錄
+        self._last_rebuild_time = datetime.now().astimezone()
+        self._last_blend_weights = self.get_model_blend_weights()
+        
+        # 保存更新後的資料
+        self._save_matches()
+        
+        return {
+            "rebuilt_count": rebuilt_count,
+            "predictions": predictions,
+            "timestamp": self._last_rebuild_time.isoformat(),
+            "current_weights": self._last_blend_weights
+        }
+
+    def _get_group_standings_with_third_place(self) -> dict:
+        """
+        計算所有小組的積分榜，包含第三名資訊。
+        回傳格式: {"A": [{team, pts, gd, gf}, ...], "third_place": [...]}
+        """
+        groups = {}
+        third_place_teams = []
+        
+        # 收集所有小組賽結果
+        for m in self.matches:
+            if m.get("stage") == "小組賽" and m.get("group"):
+                group = m["group"]
+                if group not in groups:
+                    groups[group] = []
+                groups[group].append(m)
+        
+        standings_by_group = {}
+        for group, matches in groups.items():
+            standings = self.group_standings(group)
+            standings_by_group[group] = standings
+            
+            # 收集第三名球隊（如果已完成足夠場次）
+            if len(standings) >= 3:
+                third = standings[2]
+                # 檢查該組是否已完成所有比賽
+                played_matches = sum(1 for m in matches if m.get("status") == "finished")
+                if played_matches >= 3:  # 每組3場比賽
+                    third_place_teams.append({
+                        "team": third["team"],
+                        "group": group,
+                        "pts": third["pts"],
+                        "gd": third["gf"] - third["ga"],
+                        "gf": third["gf"],
+                        "rank_in_group": 3
+                    })
+        
+        # 按積分、淨勝球、進球數排序第三名
+        third_place_teams.sort(key=lambda x: (-x["pts"], -x["gd"], -x["gf"]))
+        
+        return {
+            "group_standings": standings_by_group,
+            "third_place": third_place_teams
+        }
+
+    def _determine_knockout_teams(self) -> dict:
+        """
+        根據小組賽結果確定淘汰賽晉級隊伍。
+        回傳格式包含各組前2名和8支最佳第三名。
+        """
+        standings_data = self._get_group_standings_with_third_place()
+        group_standings = standings_data["group_standings"]
+        all_third_place = standings_data["third_place"]
+        
+        result = {
+            "group_winners": {},  # 各組第一名
+            "group_runners": {},  # 各組第二名
+            "best_third": [],     # 8支最佳第三名
+            "is_complete": False   # 小組賽是否全部完成
+        }
+        
+        # 檢查小組賽完成狀況
+        total_finished = 0
+        total_matches = 0
+        
+        for group, standings in group_standings.items():
+            # 獲取該組所有比賽
+            group_matches = [m for m in self.matches if m.get("group") == group]
+            total_matches += len(group_matches)
+            total_finished += sum(1 for m in group_matches if m.get("status") == "finished")
+            
+            if len(standings) >= 2:
+                result["group_winners"][group] = standings[0]["team"]
+                result["group_runners"][group] = standings[1]["team"]
+        
+        # 取前8名最佳第三名
+        result["best_third"] = all_third_place[:8]
+        
+        # 檢查是否所有小組賽完成（12組，每組3場）
+        result["is_complete"] = total_finished >= total_matches and total_matches > 0
+        result["completion_ratio"] = f"{total_finished}/{total_matches}"
+        
+        return result
+
+    def _map_team_placeholder(self, placeholder: str, knockout_teams: dict) -> str | None:
+        """
+        將佔位符（如 "A組第一名"）映射到實際隊伍名稱。
+        若無法映射則回傳 None。
+        """
+        placeholder = placeholder.strip()
+        
+        # 直接對應組別排名
+        group_rank_map = {
+            "第一名": "group_winners",
+            "第二名": "group_runners"
+        }
+        
+        for rank_suffix, key in group_rank_map.items():
+            if rank_suffix in placeholder:
+                group = placeholder.split("組")[0]
+                teams_dict = knockout_teams.get(key, {})
+                return teams_dict.get(group)
+        
+        # 處理最佳第三名佔位符（如 "A/B/C/D組第三名"）
+        if "組第三名" in placeholder:
+            # 解析可能的組別
+            possible_groups = placeholder.replace("組第三名", "").split("/")
+            best_third = knockout_teams.get("best_third", [])
+            
+            # 按優先順序找符合組別的第三名
+            for third_team_info in best_third:
+                team_group = third_team_info.get("group")
+                if team_group in possible_groups:
+                    return third_team_info.get("team")
+            
+            # 若沒找到完全符合的，回傳最佳第三名中的第一個
+            if best_third:
+                return best_third[0].get("team")
+        
+        return None
+
+    def rebuild_knockout_predictions(self, force: bool = False) -> dict:
+        """
+        專門處理 #73-#104 淘汰賽的預測重建。
+        根據小組賽實際結果確定晉級隊伍，更新對戰組合並重算預測。
+        
+        Args:
+            force: 是否強制重建，即使小組賽未完成
+        """
+        # 確定晉級隊伍
+        knockout_teams = self._determine_knockout_teams()
+        
+        if not force and not knockout_teams["is_complete"]:
+            return {
+                "status": "skipped",
+                "reason": "小組賽尚未全部完成",
+                "completion": knockout_teams["completion_ratio"],
+                "knockout_teams": knockout_teams
+            }
+        
+        # 收集需要更新的淘汰賽場次
+        knockout_matches = [
+            m for m in self.matches 
+            if self.KNOCKOUT_START_ID <= m["match_id"] <= self.KNOCKOUT_END_ID
+            and m.get("status") != "finished"
+        ]
+        
+        updated_matches = []
+        skipped_matches = []
+        
+        for match in knockout_matches:
+            match_id = match["match_id"]
+            home_placeholder = match.get("home_team", "")
+            away_placeholder = match.get("away_team", "")
+            
+            # 解析佔位符
+            home_team = self._map_team_placeholder(home_placeholder, knockout_teams)
+            away_team = self._map_team_placeholder(away_placeholder, knockout_teams)
+            
+            # 檢查是否成功解析
+            if home_team and away_team:
+                # 更新隊伍名稱
+                old_home = match["home_team"]
+                old_away = match["away_team"]
+                
+                if old_home != home_team or old_away != away_team:
+                    match["home_team"] = home_team
+                    match["away_team"] = away_team
+                    
+                    # 清除舊預測（強制重新計算）
+                    if "prediction" in match:
+                        del match["prediction"]
+                    
+                    updated_matches.append({
+                        "match_id": match_id,
+                        "old": {"home": old_home, "away": old_away},
+                        "new": {"home": home_team, "away": away_team}
+                    })
+                
+                # 重新計算預測
+                if not match.get("prediction") or force or self.prediction_is_stale(match_id):
+                    try:
+                        pred = self.set_prediction(match_id)
+                        # 找到對應的更新記錄並添加預測
+                        for rec in updated_matches:
+                            if rec["match_id"] == match_id:
+                                rec["prediction"] = pred
+                    except Exception as e:
+                        skipped_matches.append({
+                            "match_id": match_id,
+                            "reason": f"預測計算失敗: {str(e)}"
+                        })
+            else:
+                # 無法解析佔位符，記錄但不清除現有預測
+                missing = []
+                if not home_team:
+                    missing.append(f"主隊: {home_placeholder}")
+                if not away_team:
+                    missing.append(f"客隊: {away_placeholder}")
+                skipped_matches.append({
+                    "match_id": match_id,
+                    "reason": f"無法確定晉級隊伍 ({', '.join(missing)})"
+                })
+        
+        # 保存更新
+        if updated_matches:
+            self._save_matches()
+        
+        # 更新重建時間
+        self._last_rebuild_time = datetime.now().astimezone()
+        self._last_blend_weights = self.get_model_blend_weights()
+        
+        return {
+            "status": "success",
+            "timestamp": self._last_rebuild_time.isoformat(),
+            "knockout_teams": knockout_teams,
+            "updated_matches": updated_matches,
+            "updated_count": len(updated_matches),
+            "skipped_matches": skipped_matches,
+            "skipped_count": len(skipped_matches),
+            "current_weights": self._last_blend_weights
+        }
+
+    def auto_rebuild_if_needed(self) -> dict:
+        """
+        自動檢查並執行必要的預測重建。
+        整合小組賽和淘汰賽的重建邏輯。
+        """
+        result = {
+            "rebuilt_group_stage": False,
+            "rebuilt_knockout": False,
+            "group_result": None,
+            "knockout_result": None
+        }
+        
+        # 檢查是否需要重建
+        should_check = self.should_rebuild()
+        
+        if should_check["should_rebuild"]:
+            # 1. 先重建小組賽預測
+            group_result = self.rebuild_all_predictions()
+            if group_result["rebuilt_count"] > 0:
+                result["rebuilt_group_stage"] = True
+                result["group_result"] = group_result
+            
+            # 2. 重建淘汰賽（根據小組賽結果）
+            knockout_result = self.rebuild_knockout_predictions()
+            if knockout_result.get("status") == "success" and knockout_result.get("updated_count", 0) > 0:
+                result["rebuilt_knockout"] = True
+                result["knockout_result"] = knockout_result
+        
+        result["should_rebuild_check"] = should_check
+        return result
 
 
 if __name__ == "__main__":
