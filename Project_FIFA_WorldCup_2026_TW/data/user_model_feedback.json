@@ -2,7 +2,7 @@
   "meta": {
     "schema": "v2",
     "description": "system=根據命中與否自動 ±1，user=羅哥手動評價，total=system+user。用於計算 L1/L2 融合權重。",
-    "last_updated": "2026-06-26T02:53:35.054421+08:00"
+    "last_updated": "2026-06-28T16:17:07.508666+08:00"
   },
   "feedback": [
     {
@@ -11,7 +11,7 @@
       "system": 1.0,
       "user": 2.0,
       "feedback": 2.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 1,
@@ -19,7 +19,7 @@
       "system": 1.0,
       "user": 1.0,
       "feedback": 1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 2,
@@ -27,7 +27,7 @@
       "system": 1.0,
       "user": 0.5,
       "feedback": 0.5,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 2,
@@ -35,7 +35,7 @@
       "system": 1.0,
       "user": 1.0,
       "feedback": 1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 3,
@@ -43,15 +43,15 @@
       "system": -1.0,
       "user": -0.5,
       "feedback": -0.5,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 3,
       "model": "l2",
       "system": -1.0,
-      "user": -1.0,
-      "feedback": -1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 4,
@@ -59,7 +59,7 @@
       "system": 1.0,
       "user": 0.5,
       "feedback": 0.5,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 4,
@@ -67,7 +67,7 @@
       "system": 1.0,
       "user": -0.5,
       "feedback": -0.5,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 5,
@@ -75,47 +75,47 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 5,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 6,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 6,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 7,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 7,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 8,
@@ -123,7 +123,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 8,
@@ -131,39 +131,39 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 9,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 9,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 10,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 10,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 11,
@@ -171,7 +171,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 11,
@@ -179,7 +179,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 12,
@@ -187,15 +187,15 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 12,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 13,
@@ -203,7 +203,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 13,
@@ -211,7 +211,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 14,
@@ -219,7 +219,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 14,
@@ -227,7 +227,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 15,
@@ -235,7 +235,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 15,
@@ -243,7 +243,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 16,
@@ -251,7 +251,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 16,
@@ -259,23 +259,23 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 17,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 17,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 18,
@@ -283,111 +283,111 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 18,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 19,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 19,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 20,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 20,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 21,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 21,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 22,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 22,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 23,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 23,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 24,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 24,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 25,
@@ -395,175 +395,175 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 25,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 26,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 26,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 27,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 27,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 28,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 28,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 29,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 29,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 30,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 30,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 31,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.507632+08:00"
     },
     {
       "match_id": 31,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 32,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 32,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 33,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 33,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 34,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 34,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 35,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 35,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 36,
@@ -571,79 +571,79 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 36,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 37,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 37,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 38,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 38,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 39,
       "model": "l1",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 39,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 40,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 40,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 41,
@@ -651,39 +651,39 @@
       "system": 1.0,
       "user": 1.0,
       "feedback": 1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 41,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 42,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 42,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 43,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 43,
@@ -691,39 +691,39 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 44,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 44,
       "model": "l2",
       "system": -1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 45,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 45,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 1.0,
+      "feedback": 1.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 46,
@@ -731,15 +731,15 @@
       "system": -1.0,
       "user": -0.5,
       "feedback": -0.5,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 46,
       "model": "l2",
       "system": -1.0,
-      "user": -1.0,
-      "feedback": -1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 47,
@@ -747,7 +747,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 47,
@@ -755,7 +755,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 48,
@@ -763,7 +763,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 48,
@@ -771,7 +771,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 49,
@@ -779,7 +779,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 49,
@@ -787,23 +787,23 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 50,
       "model": "l1",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 50,
       "model": "l2",
       "system": 1.0,
-      "user": 0.0,
-      "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 51,
@@ -811,7 +811,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 51,
@@ -819,23 +819,23 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 52,
       "model": "l1",
       "system": -1.0,
-      "user": -1.0,
-      "feedback": -1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 52,
       "model": "l2",
       "system": -1.0,
-      "user": -1.0,
-      "feedback": -1.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 53,
@@ -843,7 +843,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 53,
@@ -851,7 +851,7 @@
       "system": -1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 54,
@@ -859,7 +859,7 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     },
     {
       "match_id": 54,
@@ -867,7 +867,295 @@
       "system": 1.0,
       "user": 0.0,
       "feedback": 0.0,
-      "timestamp": "2026-06-26T02:53:35.053421+08:00"
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 55,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 55,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 56,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 56,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 57,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 57,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 58,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 58,
+      "model": "l2",
+      "system": -1.0,
+      "user": -0.5,
+      "feedback": -0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 59,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 59,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 60,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 60,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 61,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 61,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 62,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 62,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 63,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 63,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 64,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 64,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 65,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 65,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 66,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 66,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 67,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 67,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 68,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 68,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 69,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 69,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 70,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 70,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 71,
+      "model": "l1",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 71,
+      "model": "l2",
+      "system": -1.0,
+      "user": 0.0,
+      "feedback": 0.0,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 72,
+      "model": "l1",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
+    },
+    {
+      "match_id": 72,
+      "model": "l2",
+      "system": 1.0,
+      "user": 0.5,
+      "feedback": 0.5,
+      "timestamp": "2026-06-28T16:17:07.508666+08:00"
     }
   ]
 }

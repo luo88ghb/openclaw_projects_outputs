@@ -947,6 +947,10 @@ class WorldCupEngine:
         """
         placeholder = placeholder.strip()
         
+        # 若已經是具體隊伍名稱（非佔位符），直接回傳
+        if "組" not in placeholder and "第" not in placeholder:
+            return placeholder
+        
         # 直接對應組別排名
         group_rank_map = {
             "第一名": "group_winners",
@@ -1049,7 +1053,7 @@ class WorldCupEngine:
                             "reason": f"預測計算失敗: {str(e)}"
                         })
             else:
-                # 無法解析佔位符，記錄但不清除現有預測
+                # 無法解析佔位符：對 #89 以後使用勝方/敗方佔位符，可保留現有預測不處理
                 missing = []
                 if not home_team:
                     missing.append(f"主隊: {home_placeholder}")
@@ -1057,7 +1061,7 @@ class WorldCupEngine:
                     missing.append(f"客隊: {away_placeholder}")
                 skipped_matches.append({
                     "match_id": match_id,
-                    "reason": f"無法確定晉級隊伍 ({', '.join(missing)})"
+                    "reason": f"尚無法確定晉級隊伍 ({', '.join(missing)})"
                 })
         
         # 保存更新
