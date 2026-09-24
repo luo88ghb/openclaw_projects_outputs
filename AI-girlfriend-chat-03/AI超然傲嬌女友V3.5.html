@@ -1503,14 +1503,15 @@ const LLMService = {
             throw new Error('未設定 Gemini API Key！請到設定 → LLM 分頁貼上 AI Studio 金鑰。');
         }
         const model = APP_CONFIG.geminiModel || 'gemini-3.6-flash';
+        const lenLimit = '\n\n【輸出長度硬性限制】每次回覆總長度嚴格控制在 300 個字以內（含標點），精煉傲嬌語氣，絕不冗長拖沓。';
         const contents = [];
         for (const item of CHAT_HISTORY) {
             contents.push({ role: item.role === 'model' ? 'model' : 'user', parts: [{ text: item.content }] });
         }
         const body = {
             contents: contents,
-            systemInstruction: { parts: [{ text: APP_CONFIG.systemPrompt }] },
-            generationConfig: { temperature: 0.9, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+            systemInstruction: { parts: [{ text: APP_CONFIG.systemPrompt + lenLimit }] },
+            generationConfig: { temperature: 0.9, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } }
         };
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         let lastErr = null;
@@ -1562,11 +1563,12 @@ const LLMService = {
         const endpoint = APP_CONFIG.ollamaEndpoint.replace(/\/$/, '');
         const model = APP_CONFIG.ollamaModel;
         const url = `${endpoint}/api/chat`;
+        const lenLimit = '\n\n【輸出長度硬性限制】每次回覆總長度嚴格控制在 300 個字以內（含標點），精煉傲嬌語氣，絕不冗長拖沓。';
 
         console.log(`[LLM 請求] 發送至本地 Ollama (${model}) @ ${url}...`);
 
         const messages = [
-            { role: 'system', content: APP_CONFIG.systemPrompt },
+            { role: 'system', content: APP_CONFIG.systemPrompt + lenLimit },
             ...CHAT_HISTORY.map(h => ({ role: h.role, content: h.content }))
         ];
 
@@ -1579,7 +1581,8 @@ const LLMService = {
                 body: JSON.stringify({
                     model: model,
                     messages: messages,
-                    stream: false
+                    stream: false,
+                    options: { num_predict: 500 }
                 })
             });
         } catch (netErr) {
