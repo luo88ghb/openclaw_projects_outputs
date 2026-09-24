@@ -1,0 +1,10 @@
+TTS_audio/
+__pycache__/
+
+test-tools/token.txt
+test-tools/results/
+test-tools/replicate_token.txt
+test-tools/results_replicate/
+test-tools/aistudio_token.txt
+test-tools/results_gemini/
+generated_images/

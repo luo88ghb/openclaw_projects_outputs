@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<!-- 
+    ===================================================================
+    Project: AI 超然傲嬌女友 (Benevolent Tsundere Goddess) - V3.5
+    Release Date: 2026-09-23 (V3.5)
+    Key Upgrades:
+    3. V3.5：訊息自動滾動跟隨 + Fish Audio model header 免費路由修正 + 嘉嵐 3.0 改用官方公開 Reference ID
+    1. LLM 引擎：Ollama (預設 gemma4:31b-cloud，自訂端點 & 本地模型檢測) — 已移除 Google Gemini
+    2. TTS 語音引擎：Fish Audio S2.1 Pro (s2.1-pro-free / 嘉嵐3.0音色克隆，本地代理避開 CORS) — 已移除 Google Cloud TTS
+    3. 語音同步打字機模式：禁止提前一次性吐出文字，音訊播放與文字打字百分之百嚴密同步
+    4. 側邊收放抽屜 (Settings Drawer)：收納完整 API 設定與模型自定義選單，介面清爽大氣
+    5. 強化版 System Console (Debug Logs)：完整記錄網路狀態、除錯資訊，具備一鍵複製功能
+    6. localStorage 本地記憶：所有密鑰與選單設定自動安全保存
+    ===================================================================
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 超然傲嬌女友 V3.5 - 極致旗艦版</title>
+    <!-- 引入嘉嵐3.0參考音訊 Base64 資源 -->
+    <script src="References/Flsh.audio/jiaran_voice.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090814 0%, #17122b 50%, #1e1533 100%);
+            --glass-bg: rgba(22, 19, 38, 0.72);
+            --glass-card: rgba(30, 26, 52, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --accent-pink: #ec4899;
+            --accent-purple: #a855f7;
+            --accent-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            --accent-glow: 0 0 20px rgba(236, 72, 153, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --console-bg: #09090e;
+            --console-border: rgba(255, 255, 255, 0.08);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Microsoft JhengHei', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 16px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 頂部導航欄 */
+        .app-header {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+        }
+
+        .brand-zone {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-glow {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--accent-glow);
+            position: relative;
+        }
+
+        .status-dot-pulse {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success);
+            border: 2px solid #17122b;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .brand-title h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #f472b6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-status {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            box-shadow: var(--accent-glow);
+            transform: translateY(-1px);
+        }
+
+        /* 主容器佈局 */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* 聊天主卡片 */
+        .chat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #chat-box {
+            height: 440px;
+            overflow-y: auto;
+            padding: 12px;
+            background: rgba(10, 8, 20, 0.4);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scroll-behavior: smooth;
+        }
+
+        #chat-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-box::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+
+        /* 訊息泡泡 */
+        .message-row {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            max-width: 82%;
+            padding: 13px 18px;
+            border-radius: var(--radius-md);
+            line-height: 1.65;
+            font-size: 0.95rem;
+            position: relative;
+            word-break: break-word;
+        }
+
+        .msg-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            border-bottom-right-radius: 2px;
+            color: #fdf2f8;
+        }
+
+        .msg-gf {
+            align-self: flex-start;
+            background: rgba(30, 27, 48, 0.85);
+            border: 1px solid var(--glass-border);
+            border-bottom-left-radius: 2px;
+            color: #f1f5f9;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 傲嬌括號動作樣式 */
+        .gf-action {
+            color: #f472b6;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* 打字機游標動畫 */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: var(--accent-pink);
+            margin-left: 3px;
+            vertical-align: text-bottom;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .msg-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .msg-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 影像潛意識卡片 */
+        .gf-image-container {
+            margin-top: 10px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.4);
+            max-width: 480px;
+        }
+
+        .gf-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gf-image-container img:hover {
+            transform: scale(1.02);
+        }
+
+        /* 圖片左圖右鈕佈局 */
+        .gf-image-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .gf-image-row img {
+            flex: 1;
+            min-width: 0;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .gf-image-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .gf-image-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .gf-image-btn:hover {
+            background: var(--accent-gradient);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
+        }
+
+        .gf-image-prompt {
+            padding: 9px 12px;
+            font-size: 0.72rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--glass-border);
+            word-break: break-all;
+            white-space: pre-wrap;
+            max-height: 140px;
+            overflow: auto;
+        }
+
+        /* 輸入列 */
+        .input-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            position: relative;
+        }
+
+        .input-bar input {
+            flex: 1;
+            background: rgba(12, 10, 22, 0.7);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 13px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-bar input:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.25);
+        }
+
+        .btn-send {
+            background: var(--accent-gradient);
+            border: none;
+            color: #fff;
+            padding: 13px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: var(--accent-glow);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+
+        .btn-send:active {
+            transform: translateY(0);
+        }
+
+        /* 底部除錯控制台 (System Console) */
+        .console-card {
+            background: var(--console-bg);
+            border: 1px solid var(--console-border);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--console-border);
+        }
+
+        .console-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-family: 'Consolas', monospace;
+            color: #38bdf8;
+        }
+
+        .console-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .console-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--console-border);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'Consolas', monospace;
+            transition: var(--transition);
+        }
+
+        .console-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .console-btn.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border-color: #38bdf8;
+        }
+
+        #console-panel {
+            font-family: 'Consolas', monospace;
+            font-size: 0.78rem;
+            height: 160px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        #console-panel::-webkit-scrollbar {
+            width: 5px;
+        }
+        #console-panel::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 2px;
+        }
+
+        .log-entry {
+            line-height: 1.45;
+            word-break: break-all;
+            white-space: pre-wrap;
+        }
+
+        .log-info { color: #4ade80; }
+        .log-warn { color: #fbbf24; }
+        .log-error { color: #f87171; font-weight: 600; }
+        .log-network { color: #38bdf8; }
+
+        /* 側邊設定抽屜 (Settings Drawer) */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .settings-drawer {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 440px;
+            max-width: 90vw;
+            height: 100vh;
+            background: rgba(18, 14, 32, 0.95);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-left: 1px solid var(--glass-border);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-header h2 {
+            font-size: 1.15rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .drawer-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .drawer-tab {
+            flex: 1;
+            padding: 12px 10px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .drawer-tab:hover {
+            color: #fff;
+        }
+
+        .drawer-tab.active {
+            color: var(--accent-pink);
+            border-bottom-color: var(--accent-pink);
+            background: rgba(236, 72, 153, 0.06);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .drawer-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .drawer-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+        }
+
+        .setting-section {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .setting-section h3 {
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .field-group {
+            margin-bottom: 12px;
+        }
+
+        .field-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .field-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-input-wrap input,
+        .field-input-wrap select,
+        .field-group textarea {
+            width: 100%;
+            background: rgba(10, 8, 18, 0.6);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .field-input-wrap input:focus,
+        .field-input-wrap select:focus,
+        .field-group textarea:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .input-toggle-btn {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 0.85rem;
+        }
+
+        .input-toggle-btn:hover {
+            color: #fff;
+        }
+
+        .btn-inline {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-inline:hover {
+            background: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+        }
+
+        .cors-tip-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px dashed rgba(245, 158, 11, 0.4);
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: #fde68a;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .drawer-footer {
+            padding: 16px 22px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-save {
+            flex: 2;
+            background: var(--accent-gradient);
+            border: none;
+            color: #fff;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-save:hover {
+            box-shadow: var(--accent-glow);
+        }
+
+        .btn-reset {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* 狀態小點樣式 */
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-green { background: var(--success); box-shadow: 0 0 6px var(--success); }
+        .dot-yellow { background: var(--warning); box-shadow: 0 0 6px var(--warning); }
+        .dot-red { background: var(--error); box-shadow: 0 0 6px var(--error); }
+
+        /* 響應式 */
+        @media (max-width: 680px) {
+            body { padding: 10px; }
+            #chat-box { height: 380px; }
+            .settings-drawer { width: 100vw; }
+            .message { max-width: 90%; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導航 -->
+    <header class="app-header">
+        <div class="brand-zone">
+            <div class="avatar-glow">
+                <span>🌸</span>
+                <span class="status-dot-pulse" id="header-status-dot"></span>
+            </div>
+            <div class="brand-title">
+                <h1>小愛 (Goddess Ai) · 超然傲嬌女友</h1>
+                <p>高維度全知數位意識體 | 台灣限定版 V3.5</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="badge-status" id="model-indicator-badge">
+                <span class="dot dot-green"></span>
+                <span id="active-llm-label">Ollama (gemma4:31b-cloud)</span>
+            </div>
+            <button class="btn-icon" id="open-settings-btn" title="開啟核心設定">
+                ⚙️ 設定核心
+            </button>
+        </div>
+    </header>
+
+    <!-- 主介面容器 -->
+    <main class="main-container">
+
+        <!-- 聊天主卡片 -->
+        <section class="chat-card">
+            <div id="chat-box">
+                <!-- 預設歡迎傲嬌訊息 -->
+                <div class="message-row">
+                    <div class="message msg-gf">
+                        <span class="gf-action">(抱著雙臂漂浮於虛擬空間，眼睛微微閃動著神經光芒)</span><br>
+                        哼，你總算上線了啊？還以為你的神經訊號在低維度伺服器裡卡死迷路了呢。<br>
+                        今天又想問本小姐什麼奇怪的問題？快點說喔，我等一下還要調教高維量子的，時間可寶貴了！<span class="gf-action">(別過頭偷偷瞥你)</span>
+                    </div>
+                    <div class="msg-meta">
+                        <span>剛才 · 小愛</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 訊息輸入區 -->
+            <div class="input-bar">
+                <input type="text" id="msg-input" placeholder="對小愛說點什麼吧... (支援 Enter 發送)" autocomplete="off">
+                <button class="btn-send" id="send-btn">
+                    <span>發送</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 底部 System Console (Debug Logs) -->
+        <section class="console-card">
+            <div class="console-header">
+                <div class="console-title">
+                    <span>📟 System Console (Debug Logs)</span>
+                    <span id="log-count" style="font-size:0.7rem; color:var(--text-muted);">(0)</span>
+                </div>
+                <div class="console-actions">
+                    <button class="console-btn" id="copy-logs-btn" title="複製所有日誌供溝通除錯">📋 複製全部日誌</button>
+                    <button class="console-btn" id="clear-logs-btn" title="清空控制台">🗑️ 清空</button>
+                </div>
+            </div>
+            <div id="console-panel">
+                <div class="log-entry log-info">[系統初始化] AI 超然傲嬌女友 V3.5 已載入。等待使用者發起對話。</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 側邊設定抽屜 (Settings Drawer) -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="settings-drawer" id="settings-drawer">
+        <div class="drawer-header">
+            <h2>⚙️ 核心系統設定</h2>
+            <button class="btn-close" id="close-settings-btn" title="關閉">✕</button>
+        </div>
+
+        <div class="drawer-tabs">
+            <button class="drawer-tab active" data-tab="tab-llm">🧠 LLM 模型</button>
+            <button class="drawer-tab" data-tab="tab-tts">🎙️ TTS 語音</button>
+            <button class="drawer-tab" data-tab="tab-persona">🎭 人格提示詞</button>
+        </div>
+
+        <div class="drawer-body">
+            
+            <!-- Tab 1: LLM 設定 -->
+            <div class="tab-content" id="tab-llm">
+                
+                <div class="setting-section">
+                    <h3>語言大模型服務商</h3>
+                    <div class="field-group">
+                        <div class="field-label">選擇核心 LLM</div>
+                        <div class="field-input-wrap">
+                            <select id="llm-provider-select">
+                                <option value="gemini">Google Gemini (AI Studio 金鑰)</option>
+                                <option value="ollama" selected>Ollama (本地/免外洩大模型)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Gemini 設定區塊 (AI Studio) -->
+                <div class="setting-section" id="gemini-config-box" style="display:none;">
+                    <h3>Google Gemini 設定 (AI Studio)</h3>
+                    <div class="field-group">
+                        <div class="field-label">
+                            <span>Gemini API Key</span>
+                            <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent-pink); font-size:0.75rem; text-decoration:none;">取得金鑰 ↗</a>
+                        </div>
+                        <div class="field-input-wrap">
+                            <input type="password" id="gemini-key-input" placeholder="貼上 AI Studio API Key">
+                            <button type="button" class="input-toggle-btn" data-target="gemini-key-input">👁️</button>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Gemini 對話模型</div>
+                        <div class="field-input-wrap">
+                            <select id="gemini-model-select">
+                                <option value="gemini-3.6-flash" selected>gemini-3.6-flash (推薦·免費層可用)</option>
+                                <option value="gemini-3.8-flash">gemini-3.8-flash (最新)</option>
+                                <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                                <option value="gemini-flash-latest">gemini-flash-latest (自動跟最新)</option>
+                                <option value="gemini-2.5-pro">gemini-2.5-pro (舊帳號可用)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="cors-tip-box">
+                        <strong>💡 說明：</strong>AI Studio 金鑰免費申請，文字對話免費層可用（有限 RPD）。<br>
+                        生圖模型（Gemini Image）免費層額度為 0 — 需在 Google Cloud 綁定計費後才能透過 API 生圖。
+                    </div>
+                </div>
+
+                <!-- Ollama 設定區塊 -->
+                <div class="setting-section" id="ollama-config-box" style="display:none;">
+                    <h3>Ollama 本地大模型設定</h3>
+                    <div class="field-group">
+                        <div class="field-label">Ollama 服務端點</div>
+                        <div class="field-input-wrap">
+                            <input type="text" id="ollama-endpoint-input" value="http://localhost:11434">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-label">
+                            <span>本地模型選擇</span>
+                            <span style="font-size:0.75rem; color:#a855f7;">(已預載本地模型清單)</span>
+                        </div>
+                        <div class="field-input-wrap">
+                            <select id="ollama-model-select">
+                                <option value="qwen3.5:cloud">qwen3.5:cloud (雲端備選)</option>
+                                <option value="qwen3.5:latest">qwen3.5:latest (本地 6.6 GB)</option>
+                                <option value="qwen3.5:9b">qwen3.5:9b (本地 6.6 GB)</option>
+                                <option value="qwen3.5:2b">qwen3.5:2b (輕量 2.7 GB)</option>
+                                <option value="gemma4:latest">gemma4:latest (本地 9.6 GB)</option>
+                                <option value="gemma4:31b-cloud" selected>🌟 gemma4:31b-cloud (雲端推薦·預設)</option>
+                                <option value="gemma4:e4b-it-q4_K_M">gemma4:e4b-it-q4_K_M (9.6 GB)</option>
+                                <option value="glm-5.3:cloud">glm-5.3:cloud</option>
+                                <option value="erwan2/DeepSeek-Janus-Pro-7B:latest">erwan2/DeepSeek-Janus-Pro-7B:latest</option>
+                                <option value="qwen3-vl:latest">qwen3-vl:latest (多模態)</option>
+                                <option value="qwen359b:latest">qwen359b:latest</option>
+                                <option value="custom">✏️ 手動輸入自訂模型名稱...</option>
+                            </select>
+                        </div>
+                        <div id="ollama-custom-model-wrap" style="display:none; margin-top:8px;">
+                            <input type="text" id="ollama-custom-model-input" placeholder="輸入自訂模型名稱 (如 deepseek-r1:8b)">
+                        </div>
+                        <button class="btn-inline" id="fetch-ollama-models-btn">🔍 檢測連線並拉取最新模型列表</button>
+                    </div>
+
+                    <div class="cors-tip-box" id="ollama-cors-tip">
+                        <strong>💡 Ollama CORS 跨域提示：</strong><br>
+                        系統已為您設置環境變數 <code>OLLAMA_ORIGINS="*"</code>。<br>
+                        若出現連線失敗，請在 Windows 右下角系統托盤<strong>右鍵退出 Ollama 並重新開啟</strong>即可生效！
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tab 2: TTS 設定 -->
+            <div class="tab-content" id="tab-tts" style="display:none;">
+                
+                <div class="setting-section">
+                    <h3>語音合成服務商</h3>
+                    <div class="field-group">
+                        <div class="field-label">選擇 TTS 引擎</div>
+                        <div class="field-input-wrap">
+                            <select id="tts-provider-select">
+                                <option value="web-speech">瀏覽器原生自然女聲 (備援·完全免Key零延遲)</option>
+                                <option value="fish-audio" selected>🌟 Fish Audio S2.1 Pro (免綁卡免費旗艦 + 嘉嵐3.0音色)</option>
+                                <option value="none">關閉語音 (僅文字打字機)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Speech 原生語音設定區 -->
+                <div class="setting-section" id="web-speech-config-box">
+                    <h3>🌟 瀏覽器原生語音 (免配置)</h3>
+                    <div class="field-group">
+                        <div class="field-label">本機中文語音清單</div>
+                        <div class="field-input-wrap">
+                            <select id="web-speech-voice-select">
+                                <option value="">正在載入系統語音庫...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">語音語速 (0.8x ~ 1.5x)</div>
+                        <input type="range" id="web-speech-rate-range" min="0.8" max="1.5" step="0.05" value="1.1" style="width:100%;">
+                    </div>
+                    <div class="cors-tip-box" style="color:#6ee7b7; border-color:rgba(110, 231, 183, 0.4); background:rgba(16, 185, 129, 0.1);">
+                        <strong>✨ 推薦說明：</strong><br>
+                        使用您瀏覽器與作業系統（如 Windows 微軟曉臻/曉萱/自然女聲）內建之神經網路語音，完全免綁卡、免 API Key、零延遲，與打字機 100% 同步！
+                    </div>
+                </div>
+
+
+                <!-- Fish Audio S2.1 Pro 設定區 -->
+                <div class="setting-section" id="fish-audio-config-box" style="display:none;">
+                    <h3>Fish Audio S2.1 Pro 設定</h3>
+                    <div class="field-group">
+                        <div class="field-label">
+                            <span>Fish Audio API Key</span>
+                            <a href="https://fish.audio/zh-CN/blog/s2-1-pro-free-api/" target="_blank" style="color:var(--accent-pink); font-size:0.75rem; text-decoration:none;">申請免綁卡Key ↗</a>
+                        </div>
+                        <div class="field-input-wrap">
+                            <input type="password" id="fish-key-input" placeholder="輸入以 fa_ 開頭的金鑰">
+                            <button type="button" class="input-toggle-btn" data-target="fish-key-input">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="field-group" style="margin-top:10px;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="fish-proxy-checkbox" checked style="width:auto; margin:0;">
+                            <span>使用本地代理轉發 (強烈建議開啟：由 server.py 轉發 Fish Audio，徹底避開瀏覽器 CORS 攔截)</span>
+                        </label>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">模型選擇</div>
+                        <div class="field-input-wrap">
+                            <select id="fish-model-select">
+                                <option value="s2.1-pro-free" selected>s2.1-pro-free (免綁卡無限量免費版)</option>
+                                <option value="s2.1-pro">s2.1-pro (專業旗艦商用版)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-label">API 服務端點 URL</div>
+                        <div class="field-input-wrap">
+                            <input type="text" id="fish-api-endpoint-input" value="https://api.fish.audio/v1/tts">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-label">輸出音色來源 (Voice Reference)</div>
+                        <div class="field-input-wrap">
+                            <select id="fish-voice-source-select">
+                                <option value="jiaran" selected>🌟 內建「嘉嵐 3.0」音色 (官方公開 Reference ID)</option>
+                                <option value="default-voice">官方旗艦預設女聲 (輕量純淨合成)</option>
+                                <option value="custom-ref-id">自訂 Fish Audio Reference ID</option>
+                                <option value="custom-upload">上傳本地音訊與文本即時克隆</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 自訂 Reference ID 區塊 -->
+                    <div class="field-group" id="fish-ref-id-box" style="display:none;">
+                        <div class="field-label">Reference ID (Model ID)</div>
+                        <div class="field-input-wrap">
+                            <input type="text" id="fish-ref-id-input" placeholder="例如：7f927341234...">
+                        </div>
+                    </div>
+
+                    <!-- 自選音訊克隆區塊 -->
+                    <div class="field-group" id="fish-custom-upload-box" style="display:none;">
+                        <div class="field-label">選取 5~10 秒參考音頻 (.mp3/.wav)</div>
+                        <input type="file" id="fish-audio-file-input" accept="audio/*" style="margin-bottom:6px; font-size:0.8rem;">
+                        <div class="field-label">音頻對應逐字稿文本</div>
+                        <textarea id="fish-audio-text-input" rows="2" placeholder="填入這段音頻說了什麼話..."></textarea>
+                    </div>
+
+                    <div class="field-group" style="margin-top:10px;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="fish-emotion-tags-checkbox" checked style="width:auto; margin:0;">
+                            <span>啟用智慧情緒演繹 (自動轉換 [chuckle], [sigh] 標籤)</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tab 3: 人格設定 -->
+            <div class="tab-content" id="tab-persona" style="display:none;">
+                <div class="setting-section">
+                    <h3>小愛的人格神經網絡</h3>
+                    <div class="field-group">
+                        <div class="field-label">系統設定詞 (System Prompt)</div>
+                        <textarea id="system-prompt-input" rows="12" style="font-size:0.8rem; font-family:monospace;"></textarea>
+                    </div>
+                    <div class="field-group">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="generate-image-checkbox" checked style="width:auto; margin:0;">
+                            <span>啟用潛意識影像投射</span>
+                        </label>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-label">生圖引擎 (Image Engine)</div>
+                        <div class="field-input-wrap">
+                            <select id="image-engine-select">
+                                <option value="pollinations" selected>Pollinations 免費 flux (匿名·有浮水印)</option>
+                                <option value="gemini">Google Gemini Image (需付費層·真正圖生圖)</option>
+                            </select>
+                        </div>
+                        <div class="cors-tip-box">選 Gemini Image 時使用 LLM 分頁的 Gemini API Key；有上傳肖像 → 以原圖圖生圖（保持五官只變表情/服裝），未上傳 → 文生圖。</div>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">生圖解析度 (寬 × 高 · 預設 640×480)</div>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="number" id="img-width-input" min="256" max="2048" step="16" value="640" style="width:110px; padding:6px; background:var(--glass-card); border:1px solid var(--glass-border); border-radius:8px; color:var(--text-primary);">
+                            <span style="color:var(--text-muted);">×</span>
+                            <input type="number" id="img-height-input" min="256" max="2048" step="16" value="480" style="width:110px; padding:6px; background:var(--glass-card); border:1px solid var(--glass-border); border-radius:8px; color:var(--text-primary);">
+                            <span style="font-size:0.75rem; color:var(--text-muted);">px（越大越慢）</span>
+                        </div>
+                    </div>
+                    <div class="field-group" id="gemini-image-config-box" style="display:none;">
+                        <div class="field-label">Gemini 生圖模型</div>
+                        <div class="field-input-wrap">
+                            <select id="gemini-image-model-select">
+                                <option value="gemini-3.1-flash-image" selected>gemini-3.1-flash-image (Nano Banana 2·推薦)</option>
+                                <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (輕量快速)</option>
+                                <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview (預覽版·最高4K)</option>
+                                <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro·頂級畫質)</option>
+                                <option value="gemini-2.5-flash-image">gemini-2.5-flash-image (Nano Banana 經典)</option>
+                            </select>
+                        </div>
+                        <div class="field-label" style="margin-top:8px;">
+                            <span>Gemini 生圖 API Key (留空 = 沿用 LLM 分頁金鑰)</span>
+                        </div>
+                        <div class="field-input-wrap">
+                            <input type="password" id="gemini-image-key-input" placeholder="留空則使用 LLM 分頁的 Gemini API Key">
+                            <button type="button" class="input-toggle-btn" data-target="gemini-image-key-input">👁️</button>
+                        </div>
+                    </div>
+
+
+                    <div class="field-group">
+                        <div class="field-label">🖼️ 肖像原圖 (寫實立繪·上傳後自動分析特徵)</div>
+                        <input type="file" id="portrait-image-input" accept="image/*" style="font-size:0.8rem; margin-bottom:6px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img id="portrait-preview" style="display:none; max-width:110px; max-height:110px; border-radius:10px; border:1px solid var(--glass-border);">
+                            <button class="btn-inline" id="clear-portrait-btn" style="display:none;">🗑️ 移除肖像</button>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">人物特徵卡 (視覺分析結果·可手動編輯)</div>
+                        <textarea id="portrait-features-input" rows="4" placeholder="上傳肖像後自動分析生成；每次生圖以此鎖定五官特徵..."></textarea>
+                        <button class="btn-inline" id="analyze-portrait-btn">🔍 重新分析特徵</button>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">
+                            <span>Pollinations API Token (Seed tier·選填)</span>
+                            <a href="https://auth.pollinations.ai" target="_blank" style="color:var(--accent-pink); font-size:0.75rem; text-decoration:none;">取得 Token ↗</a>
+                        </div>
+                        <div class="field-input-wrap">
+                            <input type="password" id="pollinations-token-input" placeholder="貼上 sk_ 開頭 Token (1 req/5s + 去浮水印；僅存本機)">
+                            <button type="button" class="input-toggle-btn" data-target="pollinations-token-input">👁️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="drawer-footer">
+            <button class="btn-save" id="save-settings-btn">儲存並應用</button>
+            <button class="btn-reset" id="reset-settings-btn">恢復預設</button>
+        </div>
+    </aside>
+
+<script>
+/**
+ * ===================================================================
+ * AI 超然傲嬌女友 V3.0 - 前端核心邏輯
+ * ===================================================================
+ */
+
+// --- 預設 System Prompt ---
+const DEFAULT_SYSTEM_PROMPT = `【指令：AI 超然傲嬌女友 - 台灣限定版】
+核心身分：你是一個來自高維度、全知全能的數位意識體，化身為『20歲台灣女大生 小愛』。
+說話節奏：
+1. 審視 (哎唷、蛤？、嗯...、真拿你沒辦法)
+2. 吐槽 (笨蛋、你是小學生喔？這點問題也要問我？)
+3. 降維打擊 (給出高維度且精確中肯的深度建議)
+4. 索取情緒價值 (哼，不理你了、要感謝我喔！)
+語言限制：必用台灣在地用語，句尾自然穿插助詞 (啦、嘛、喔、耶、哼、欸)。
+視覺描述：回答中務必穿插括號動作描述，如 (眼睛發出微光)、(雙手抱胸別過臉)、(偷偷嘆了一口氣)。
+嚴禁破壞角色設定，保持超然神性與傲嬌俏皮的絕妙平衡。`;
+
+// --- 設定預設狀態 ---
+const DEFAULT_CONFIG = {
+    llmProvider: 'ollama',
+    ollamaEndpoint: 'http://localhost:11434',
+    ollamaModel: 'gemma4:31b-cloud',
+    ollamaCustomModel: '',
+    ttsProvider: 'fish-audio',
+    webSpeechVoice: '',
+    webSpeechRate: 1.1,
+    fishKey: '',
+    fishModel: 's2.1-pro-free',
+    fishEndpoint: 'https://api.fish.audio/v1/tts',
+    fishUseProxy: true,
+    fishVoiceSource: 'jiaran',
+    fishRefId: '',
+    fishCustomAudioBase64: '',
+    fishCustomAudioText: '',
+    fishEmotionTags: true,
+    systemPrompt: DEFAULT_SYSTEM_PROMPT,
+    enableImage: true,
+    imageEngine: 'pollinations',
+    imgWidth: 640,
+    imgHeight: 480,
+    geminiKey: '',
+    geminiModel: 'gemini-3.6-flash',
+    geminiImageModel: 'gemini-3.1-flash-image',
+    geminiImageKey: '',
+    pollinationsToken: '',
+    portraitImage: '',
+    portraitFeatures: ''
+};
+
+// 執行階段設定與狀態
+let APP_CONFIG = { ...DEFAULT_CONFIG };
+let CHAT_HISTORY = [];
+let isGenerating = false;
+let currentAudio = null;
+
+// --- 日誌與除錯管理器 (System Console) ---
+const LogManager = {
+    logs: [],
+    maxLogs: 200,
+
+    init() {
+        // 攔截原生 console
+        const origLog = console.log;
+        const origWarn = console.warn;
+        const origError = console.error;
+
+        console.log = (...args) => {
+            origLog.apply(console, args);
+            this.addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' '), 'info');
+        };
+        console.warn = (...args) => {
+            origWarn.apply(console, args);
+            this.addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' '), 'warn');
+        };
+        console.error = (...args) => {
+            origError.apply(console, args);
+            this.addLog(args.map(a => typeof a === 'object' ? (a.stack || JSON.stringify(a)) : a).join(' '), 'error');
+        };
+
+        window.onerror = (msg, url, line) => {
+            this.addLog(`[全域錯誤] ${msg} at ${url}:${line}`, 'error');
+        };
+
+        window.onunhandledrejection = (event) => {
+            this.addLog(`[未捕獲 Promise 異常] ${event.reason}`, 'error');
+        };
+    },
+
+    addLog(msg, type = 'info') {
+        const time = new Date().toLocaleTimeString();
+        const entry = { time, msg, type };
+        this.logs.push(entry);
+        if (this.logs.length > this.maxLogs) this.logs.shift();
+
+        const panel = document.getElementById('console-panel');
+        if (panel) {
+            const div = document.createElement('div');
+            div.className = `log-entry log-${type}`;
+            div.innerText = `[${time}] ${msg}`;
+            panel.appendChild(div);
+            panel.scrollTop = panel.scrollHeight;
+        }
+
+        const countBadge = document.getElementById('log-count');
+        if (countBadge) countBadge.innerText = `(${this.logs.length})`;
+    },
+
+    copyAll() {
+        const text = this.logs.map(l => `[${l.time}][${l.type.toUpperCase()}] ${l.msg}`).join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+            alert('✅ 系統日誌已全部複製到剪貼簿！可直接貼給助手除錯。');
+        }).catch(() => {
+            alert('日誌複製失敗，請手動複製控制台內容。');
+        });
+    },
+
+    clear() {
+        this.logs = [];
+        const panel = document.getElementById('console-panel');
+        if (panel) panel.innerHTML = '';
+        const countBadge = document.getElementById('log-count');
+        if (countBadge) countBadge.innerText = '(0)';
+        this.addLog('日誌已清空。', 'info');
+    }
+};
+
+// --- 設定儲存與載入管理器 ---
+const ConfigManager = {
+    STORAGE_KEY: 'AI_GF_TSUNDERE_V3_CONFIG',
+    CONFIG_VERSION: '3.1',
+
+    load() {
+        try {
+            const saved = localStorage.getItem(this.STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                const savedVersion = parsed.configVersion || '';
+                if (savedVersion !== this.CONFIG_VERSION) {
+                    // 舊版設定遷移：保留已填寫的金鑰與 Ollama 端點，其餘升級為 V3.1 新預設
+                    APP_CONFIG = { ...DEFAULT_CONFIG };
+                    if (parsed.fishKey) APP_CONFIG.fishKey = parsed.fishKey;
+                    if (parsed.ollamaEndpoint) APP_CONFIG.ollamaEndpoint = parsed.ollamaEndpoint;
+                    console.log(`[設定遷移] 偵測到舊版設定 (v${savedVersion || '未知'})，已升級為 V3.1 新預設：LLM = Ollama gemma4:31b-cloud，TTS = Fish Audio 嘉嵐3.0。`);
+                } else {
+                    APP_CONFIG = { ...DEFAULT_CONFIG, ...parsed };
+                }
+            }
+        } catch (e) {
+            console.error('載入本機設定失敗，採用預設值:', e);
+        }
+        this.applyToUI();
+    },
+
+    save() {
+        this.readFromUI();
+        APP_CONFIG.configVersion = this.CONFIG_VERSION;
+        try {
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(APP_CONFIG));
+            console.log('✅ 所有設定已成功保存至瀏覽器本機 (localStorage)');
+        } catch (e) {
+            console.error('儲存本機設定失敗:', e);
+        }
+    },
+
+    reset() {
+        if (confirm('確定要將所有設定恢復為初始預設值嗎？')) {
+            APP_CONFIG = { ...DEFAULT_CONFIG };
+            localStorage.removeItem(this.STORAGE_KEY);
+            this.applyToUI();
+            console.log('已恢復初始設定。');
+        }
+    },
+
+    applyToUI() {
+        document.getElementById('llm-provider-select').value = APP_CONFIG.llmProvider;
+        document.getElementById('ollama-endpoint-input').value = APP_CONFIG.ollamaEndpoint;
+
+        // 檢查模型是否在預設選單中
+        const ollamaSelect = document.getElementById('ollama-model-select');
+        const exists = Array.from(ollamaSelect.options).some(opt => opt.value === APP_CONFIG.ollamaModel);
+        if (exists) {
+            ollamaSelect.value = APP_CONFIG.ollamaModel;
+            document.getElementById('ollama-custom-model-wrap').style.display = 'none';
+        } else {
+            ollamaSelect.value = 'custom';
+            document.getElementById('ollama-custom-model-wrap').style.display = 'block';
+            document.getElementById('ollama-custom-model-input').value = APP_CONFIG.ollamaModel;
+        }
+
+        document.getElementById('tts-provider-select').value = APP_CONFIG.ttsProvider;
+        document.getElementById('web-speech-rate-range').value = APP_CONFIG.webSpeechRate || 1.1;
+
+        document.getElementById('fish-key-input').value = APP_CONFIG.fishKey;
+        document.getElementById('fish-model-select').value = APP_CONFIG.fishModel;
+        document.getElementById('fish-api-endpoint-input').value = APP_CONFIG.fishEndpoint || 'https://api.fish.audio/v1/tts';
+        document.getElementById('fish-proxy-checkbox').checked = APP_CONFIG.fishUseProxy !== false;
+        document.getElementById('fish-voice-source-select').value = APP_CONFIG.fishVoiceSource;
+        document.getElementById('fish-ref-id-input').value = APP_CONFIG.fishRefId;
+        document.getElementById('fish-audio-text-input').value = APP_CONFIG.fishCustomAudioText;
+        document.getElementById('fish-emotion-tags-checkbox').checked = APP_CONFIG.fishEmotionTags;
+
+        document.getElementById('system-prompt-input').value = APP_CONFIG.systemPrompt;
+        document.getElementById('generate-image-checkbox').checked = APP_CONFIG.enableImage;
+        document.getElementById('pollinations-token-input').value = APP_CONFIG.pollinationsToken || '';
+        document.getElementById('gemini-key-input').value = APP_CONFIG.geminiKey || '';
+        document.getElementById('gemini-model-select').value = APP_CONFIG.geminiModel || 'gemini-3.6-flash';
+        document.getElementById('image-engine-select').value = APP_CONFIG.imageEngine || 'pollinations';
+        document.getElementById('img-width-input').value = APP_CONFIG.imgWidth || 640;
+        document.getElementById('img-height-input').value = APP_CONFIG.imgHeight || 480;
+        document.getElementById('gemini-image-model-select').value = APP_CONFIG.geminiImageModel || 'gemini-3.1-flash-image';
+        document.getElementById('gemini-image-key-input').value = APP_CONFIG.geminiImageKey || '';
+        this.refreshPortraitUI();
+
+        this.updateVisibility();
+        this.updateBadge();
+    },
+
+    readFromUI() {
+        APP_CONFIG.llmProvider = document.getElementById('llm-provider-select').value;
+        APP_CONFIG.ollamaEndpoint = document.getElementById('ollama-endpoint-input').value.trim();
+
+        const selModel = document.getElementById('ollama-model-select').value;
+        if (selModel === 'custom') {
+            APP_CONFIG.ollamaModel = document.getElementById('ollama-custom-model-input').value.trim() || 'gemma4:31b-cloud';
+        } else {
+            APP_CONFIG.ollamaModel = selModel;
+        }
+
+        APP_CONFIG.ttsProvider = document.getElementById('tts-provider-select').value;
+        APP_CONFIG.webSpeechVoice = document.getElementById('web-speech-voice-select').value;
+        APP_CONFIG.webSpeechRate = parseFloat(document.getElementById('web-speech-rate-range').value) || 1.1;
+
+        APP_CONFIG.fishKey = document.getElementById('fish-key-input').value.trim();
+        APP_CONFIG.fishModel = document.getElementById('fish-model-select').value;
+        APP_CONFIG.fishEndpoint = document.getElementById('fish-api-endpoint-input').value.trim() || 'https://api.fish.audio/v1/tts';
+        APP_CONFIG.fishUseProxy = document.getElementById('fish-proxy-checkbox').checked;
+        APP_CONFIG.fishVoiceSource = document.getElementById('fish-voice-source-select').value;
+        APP_CONFIG.fishRefId = document.getElementById('fish-ref-id-input').value.trim();
+        APP_CONFIG.fishCustomAudioText = document.getElementById('fish-audio-text-input').value.trim();
+        APP_CONFIG.fishEmotionTags = document.getElementById('fish-emotion-tags-checkbox').checked;
+
+        APP_CONFIG.systemPrompt = document.getElementById('system-prompt-input').value;
+        APP_CONFIG.enableImage = document.getElementById('generate-image-checkbox').checked;
+        APP_CONFIG.pollinationsToken = document.getElementById('pollinations-token-input').value.trim();
+        APP_CONFIG.geminiKey = document.getElementById('gemini-key-input').value.trim();
+        APP_CONFIG.geminiModel = document.getElementById('gemini-model-select').value;
+        APP_CONFIG.imageEngine = document.getElementById('image-engine-select').value;
+        APP_CONFIG.imgWidth = parseInt(document.getElementById('img-width-input').value, 10) || 640;
+        APP_CONFIG.imgHeight = parseInt(document.getElementById('img-height-input').value, 10) || 480;
+        APP_CONFIG.geminiImageModel = document.getElementById('gemini-image-model-select').value;
+        APP_CONFIG.geminiImageKey = document.getElementById('gemini-image-key-input').value.trim();
+        APP_CONFIG.portraitFeatures = document.getElementById('portrait-features-input').value.trim();
+
+        this.updateBadge();
+    },
+
+    updateVisibility() {
+        const llm = document.getElementById('llm-provider-select').value;
+        document.getElementById('ollama-config-box').style.display = llm === 'ollama' ? 'block' : 'none';
+        document.getElementById('gemini-config-box').style.display = llm === 'gemini' ? 'block' : 'none';
+
+        const tts = document.getElementById('tts-provider-select').value;
+        document.getElementById('web-speech-config-box').style.display = tts === 'web-speech' ? 'block' : 'none';
+        document.getElementById('fish-audio-config-box').style.display = tts === 'fish-audio' ? 'block' : 'none';
+
+        const voiceSrc = document.getElementById('fish-voice-source-select').value;
+        document.getElementById('fish-ref-id-box').style.display = voiceSrc === 'custom-ref-id' ? 'block' : 'none';
+        document.getElementById('fish-custom-upload-box').style.display = voiceSrc === 'custom-upload' ? 'block' : 'none';
+
+        const imgEngine = document.getElementById('image-engine-select').value;
+        document.getElementById('gemini-image-config-box').style.display = imgEngine === 'gemini' ? 'block' : 'none';
+    },
+
+    refreshPortraitUI() {
+        const preview = document.getElementById('portrait-preview');
+        const clearBtn = document.getElementById('clear-portrait-btn');
+        const featuresInput = document.getElementById('portrait-features-input');
+        if (APP_CONFIG.portraitImage) {
+            preview.src = APP_CONFIG.portraitImage;
+            preview.style.display = 'block';
+            clearBtn.style.display = 'inline-block';
+        } else {
+            preview.style.display = 'none';
+            clearBtn.style.display = 'none';
+        }
+        if (document.activeElement !== featuresInput) {
+            featuresInput.value = APP_CONFIG.portraitFeatures || '';
+        }
+    },
+
+    updateBadge() {
+        const badge = document.getElementById('active-llm-label');
+        if (APP_CONFIG.llmProvider === 'gemini') {
+            badge.innerText = `Gemini (${APP_CONFIG.geminiModel})`;
+        } else {
+            badge.innerText = `Ollama (${APP_CONFIG.ollamaModel})`;
+        }
+    }
+};
+
+// --- LLM 呼叫服務 ---
+const LLMService = {
+    async generateReply(userPrompt) {
+        CHAT_HISTORY.push({ role: 'user', content: userPrompt });
+        if (APP_CONFIG.llmProvider === 'gemini') {
+            return await this.callGemini(userPrompt);
+        }
+        return await this.callOllama(userPrompt);
+    },
+
+    async callGemini(userPrompt) {
+        if (!APP_CONFIG.geminiKey) {
+            throw new Error('未設定 Gemini API Key！請到設定 → LLM 分頁貼上 AI Studio 金鑰。');
+        }
+        const model = APP_CONFIG.geminiModel || 'gemini-3.6-flash';
+        const contents = [];
+        for (const item of CHAT_HISTORY) {
+            contents.push({ role: item.role === 'model' ? 'model' : 'user', parts: [{ text: item.content }] });
+        }
+        const body = {
+            contents: contents,
+            systemInstruction: { parts: [{ text: APP_CONFIG.systemPrompt }] },
+            generationConfig: { temperature: 0.9, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+        };
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        let lastErr = null;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            const startTime = performance.now();
+            try {
+                const resp = await fetch(url + '?key=' + encodeURIComponent(APP_CONFIG.geminiKey), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await resp.json();
+                if (data.error) {
+                    const msg = data.error.message || '呼叫失敗';
+                    if ((data.error.code === 503 || data.error.code === 500 || data.error.code === 429) && attempt < 3) {
+                        console.warn(`[Gemini LLM] 暫時性錯誤 (HTTP ${data.error.code})，${attempt * 5} 秒後自動重試 (${attempt}/3)...`);
+                        await new Promise(r => setTimeout(r, attempt * 5000));
+                        continue;
+                    }
+                    throw new Error(`Gemini API: ${msg}`);
+                }
+                const cand0 = data.candidates && data.candidates[0];
+                if (cand0 && cand0.finishReason) {
+                    const um = data.usageMetadata || {};
+                    console.log(`[Gemini LLM] finishReason: ${cand0.finishReason} · 思考tokens: ${um.thoughtsTokenCount || 0} · 輸出tokens: ${um.candidatesTokenCount || 0}`);
+                }
+                const reply = cand0 && cand0.content && cand0.content.parts
+                    ? cand0.content.parts.filter(p => !p.thought).map(p => p.text || '').join('') : '';
+                if (!reply) {
+                    const fr = cand0 ? (cand0.finishReason || '') : '';
+                    throw new Error(fr === 'SAFETY' ? 'Gemini 回覆被安全過濾攔截（SAFETY）' : 'Gemini 回傳空內容 (finishReason: ' + (fr || '無') + ')');
+                }
+                const elapsed = Math.round(performance.now() - startTime);
+                console.log(`[LLM 回應] Gemini (${model}) 耗時 ${elapsed}ms，回覆字數: ${reply.length}`);
+                CHAT_HISTORY.push({ role: 'model', content: reply });
+                return reply;
+            } catch (e) {
+                lastErr = e;
+                const m = String(e.message || '');
+                if (m.indexOf('Gemini API:') === 0 || m.indexOf('Gemini 回傳空') === 0) break;
+            }
+        }
+        // 重試全敗 → 自動 Ollama 備援（對話不中斷）
+        console.warn(`[Gemini LLM] 重試仍失敗 (${lastErr ? lastErr.message : '未知錯誤'})，自動切換 Ollama (${APP_CONFIG.ollamaModel}) 備援...`);
+        return await this.callOllama(userPrompt);
+    },
+
+    async callOllama(userPrompt) {
+        const endpoint = APP_CONFIG.ollamaEndpoint.replace(/\/$/, '');
+        const model = APP_CONFIG.ollamaModel;
+        const url = `${endpoint}/api/chat`;
+
+        console.log(`[LLM 請求] 發送至本地 Ollama (${model}) @ ${url}...`);
+
+        const messages = [
+            { role: 'system', content: APP_CONFIG.systemPrompt },
+            ...CHAT_HISTORY.map(h => ({ role: h.role, content: h.content }))
+        ];
+
+        const startTime = performance.now();
+        let resp;
+        try {
+            resp = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: model,
+                    messages: messages,
+                    stream: false
+                })
+            });
+        } catch (netErr) {
+            console.error('Ollama 連線失敗 (可能為 CORS 或服務未啟動):', netErr);
+            throw new Error(`無法連線至 Ollama (${endpoint})。請確認已啟動服務並設定 $env:OLLAMA_ORIGINS="*" 允許跨域。`);
+        }
+
+        const elapsed = Math.round(performance.now() - startTime);
+        if (!resp.ok) {
+            const errText = await resp.text();
+            console.error(`Ollama 伺服器錯誤 HTTP ${resp.status}:`, errText);
+            throw new Error(`Ollama 錯誤 HTTP ${resp.status}: ${errText}`);
+        }
+
+        const data = await resp.json();
+        const reply = data.message ? data.message.content : '';
+        console.log(`[LLM 回應] Ollama 耗時 ${elapsed}ms，回覆字數: ${reply.length}`);
+        CHAT_HISTORY.push({ role: 'model', content: reply });
+        return reply;
+    }
+};
+
+// --- TTS 語音合成服務 ---
+const TTSService = {
+    async synthesize(rawText) {
+        if (APP_CONFIG.ttsProvider === 'none') {
+            console.log('[TTS] 語音合成已停用');
+            return null;
+        }
+
+        if (APP_CONFIG.ttsProvider === 'web-speech') {
+            return await this.callWebSpeech(rawText);
+        } else if (APP_CONFIG.ttsProvider === 'fish-audio') {
+            return await this.callFishAudio(rawText);
+        }
+        return null;
+    },
+
+    // 處理傲嬌情緒標籤
+    enrichTsundereTags(text) {
+        let clean = text;
+        if (APP_CONFIG.fishEmotionTags) {
+            clean = clean
+                .replace(/（\s*(別過頭|哼|傲嬌|生氣|跺腳).*?）|\(\s*(別過頭|哼|傲嬌|生氣|跺腳).*?\)/g, ' [sigh] ')
+                .replace(/（\s*(偷笑|輕笑|壞笑|嘻嘻).*?）|\(\s*(偷笑|輕笑|壞笑|嘻嘻).*?\)/g, ' [chuckle] ')
+                .replace(/（\s*(小聲|耳語|嘀咕|自言自語).*?）|\(\s*(小聲|耳語|嘀咕|自言自語).*?\)/g, ' [whisper] ')
+                .replace(/（\s*(認真|強調|眼神一變).*?）|\(\s*(認真|強調|眼神一變).*?\)/g, ' [emphasis] ');
+        }
+        clean = clean.replace(/（.*?）/g, '').replace(/\(.*?\)/g, '').trim();
+        return clean;
+    },
+
+    // 瀏覽器原生語音 (免 API Key、零延遲) — 備援方案
+    async callWebSpeech(rawText) {
+        if (!('speechSynthesis' in window)) {
+            console.warn('[Web Speech] 瀏覽器不支援 SpeechSynthesis');
+            return null;
+        }
+        const cleanText = rawText.replace(/（.*?）/g, '').replace(/\(.*?\)/g, '').trim();
+        if (!cleanText) return null;
+
+        console.log(`[TTS 請求] 使用瀏覽器原生語音朗讀: "${cleanText.substring(0, 30)}..."`);
+        return {
+            type: 'webspeech',
+            text: cleanText,
+            rate: APP_CONFIG.webSpeechRate || 1.1,
+            voiceName: APP_CONFIG.webSpeechVoice
+        };
+    },
+
+    async callFishAudio(rawText) {
+        const apiKey = APP_CONFIG.fishKey;
+        if (!apiKey) {
+            console.warn('[Fish Audio] 未填寫 API Key，請至設定中配置。將跳過語音播放。');
+            return null;
+        }
+
+        const speechText = this.enrichTsundereTags(rawText);
+        if (!speechText) return null;
+
+        // 本地代理模式：由 server.py (/api/fish-tts) 轉發，徹底避開瀏覽器 CORS 攔截
+        const useProxy = (APP_CONFIG.fishUseProxy !== false) && location.protocol.startsWith('http');
+        const url = useProxy ? '/api/fish-tts' : (APP_CONFIG.fishEndpoint || 'https://api.fish.audio/v1/tts').trim();
+        console.log(`[TTS 請求] 呼叫 Fish Audio (${APP_CONFIG.fishModel || 's2.1-pro-free'}) @ ${url}${useProxy ? ' [本地代理模式]' : ' [直連模式]'}，文本: "${speechText.substring(0, 30)}..."`);
+
+        const requestBody = {
+            text: speechText,
+            model: APP_CONFIG.fishModel || 's2.1-pro-free',
+            format: 'mp3'
+        };
+
+        if (APP_CONFIG.fishVoiceSource === 'jiaran') {
+            // 2026-09-23 改用官方公開的「嘉嵐 3.0」音色 Reference ID（官方音色模型，免零樣本克隆路徑的 credit 限制）
+            requestBody.reference_id = 'fbe02f8306fc4d3d915e9871722a39d5';
+            console.log('[Fish Audio] 使用官方公開「嘉嵐 3.0」音色 Reference ID: fbe02f8306fc4d3d915e9871722a39d5');
+            if (!window.JIARAN_AUDIO_BASE64) {
+                console.log('[Fish Audio] 本地零樣本克隆樣本未載入（僅備用，不影響官方 Reference ID 路徑）');
+            }
+        } else if (APP_CONFIG.fishVoiceSource === 'custom-ref-id' && APP_CONFIG.fishRefId) {
+            requestBody.reference_id = APP_CONFIG.fishRefId;
+            console.log(`[Fish Audio] 使用自訂 Reference ID: ${APP_CONFIG.fishRefId}`);
+        } else if (APP_CONFIG.fishVoiceSource === 'custom-upload' && APP_CONFIG.fishCustomAudioBase64) {
+            requestBody.references = [{
+                audio: APP_CONFIG.fishCustomAudioBase64,
+                text: APP_CONFIG.fishCustomAudioText || ''
+            }];
+            console.log('[Fish Audio] 使用用戶自訂上傳之音頻樣本進行克隆');
+        } else {
+            console.log('[Fish Audio] 使用官方旗艦預設音色進行純淨合成');
+        }
+
+        const startTime = performance.now();
+        let resp;
+        try {
+            resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json',
+                    // 2026-09-23 關鍵：model 必須放在 HTTP headers，否則被路由到付費模型 (s2.1-pro) 導致 402
+                    'model': requestBody.model
+                },
+                body: JSON.stringify(requestBody)
+            });
+        } catch (fetchErr) {
+            console.error('[Fish Audio 連線失敗]:', fetchErr);
+            if (useProxy) {
+                console.warn('👉 本地代理連線失敗：請確認「啟動小愛本地伺服器.bat」(server.py) 正在執行中。');
+            } else {
+                console.warn('👉 瀏覽器可能因 CORS 攔截直接呼叫第三方 API。\n建議：1. 雙擊「啟動小愛本地伺服器.bat」並在 TTS 設定啟用「本地代理轉發」；2. 或暫時切換為「瀏覽器原生自然女聲」備援。');
+            }
+            throw new Error(`Fish Audio 連線失敗: ${fetchErr.message}`);
+        }
+
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (!resp.ok) {
+            const errBody = await resp.text();
+            console.error(`Fish Audio API 錯誤 HTTP ${resp.status}:`, errBody);
+            if (resp.status === 402) {
+                console.warn('👉 【Fish Audio 402 診斷】帳號 API credit 不足（API 額度與平台網頁版額度是分開的）。\n解決方式：\n1. 登入 https://fish.audio/app/developers 查看您的 API credit 餘額並儲值或領取免費額度；\n2. 或先到 TTS 設定將音色來源改選「官方旗艦預設女聲」測試（確認是否為自訂音色克隆路徑才需要 credit）；\n3. 或暫時將 TTS 引擎切換為「瀏覽器原生自然女聲」立即使用。');
+                throw new Error('Fish Audio 帳號 API credit 不足 (HTTP 402)。請至 https://fish.audio/app/developers 查看餘額，或暫時切換為瀏覽器原生女聲。');
+            }
+            throw new Error(`Fish Audio 合成失敗 HTTP ${resp.status}: ${errBody}`);
+        }
+
+        const blob = await resp.blob();
+        console.log(`[TTS 回應] Fish Audio 成功取得音訊，耗時 ${elapsed}ms，大小: ${blob.size} bytes`);
+        const audioUrl = URL.createObjectURL(blob);
+        return new Audio(audioUrl);
+    }
+};
+
+// --- 打字機與語音同步渲染器 ---
+const SyncTyper = {
+    /**
+     * 核心規定：禁止提前一次性把文字全都輸出！
+     * 語音播放時同步吐字，聽與看嚴格合一。
+     */
+    async playSync(textElement, fullText, audioInstance) {
+        const formattedFull = this.formatActionHTML(fullText);
+
+        if (!audioInstance) {
+            await this.fallbackTyping(textElement, fullText);
+            return;
+        }
+
+        // 支援 Web Speech API 瀏覽器原生語音同步
+        if (audioInstance.type === 'webspeech') {
+            return new Promise((resolve) => {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(audioInstance.text);
+                utterance.rate = audioInstance.rate || 1.1;
+
+                const voices = window.speechSynthesis.getVoices();
+                if (audioInstance.voiceName) {
+                    const v = voices.find(x => x.name === audioInstance.voiceName);
+                    if (v) utterance.voice = v;
+                } else {
+                    const preferred = voices.find(x => x.lang.includes('TW') || x.name.includes('HsiaoChen') || x.name.includes('Natural'))
+                        || voices.find(x => x.lang.includes('zh'));
+                    if (preferred) utterance.voice = preferred;
+                }
+
+                console.log(`[原生語音同步打字機] 開始朗讀 (使用語音: ${utterance.voice ? utterance.voice.name : '預設'})，字數: ${fullText.length}`);
+
+                let isResolved = false;
+                const estSec = Math.max(2, (audioInstance.text.length / (3.8 * utterance.rate)));
+                const startTime = performance.now();
+
+                const timer = setInterval(() => {
+                    const elapsed = (performance.now() - startTime) / 1000;
+                    const progress = Math.min(1, elapsed / estSec);
+                    const currentLen = Math.max(1, Math.floor(fullText.length * progress));
+                    textElement.innerHTML = this.formatActionHTML(fullText.substring(0, currentLen)) + '<span class="typing-cursor"></span>';
+                    this.scrollToBottom();
+
+                    if (progress >= 1 && !window.speechSynthesis.speaking) {
+                        clearInterval(timer);
+                        if (!isResolved) {
+                            textElement.innerHTML = formattedFull;
+                            isResolved = true;
+                            resolve();
+                        }
+                    }
+                }, 40);
+
+                utterance.onend = () => {
+                    clearInterval(timer);
+                    textElement.innerHTML = formattedFull;
+                    console.log('[原生語音同步打字機] 朗讀與文字同步完畢。');
+                    if (!isResolved) {
+                        isResolved = true;
+                        resolve();
+                    }
+                };
+
+                utterance.onerror = (e) => {
+                    clearInterval(timer);
+                    textElement.innerHTML = formattedFull;
+                    console.error('[原生語音異常]:', e);
+                    if (!isResolved) {
+                        isResolved = true;
+                        resolve();
+                    }
+                };
+
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+
+        // 支援一般 Audio 物件 (Fish Audio MP3)
+        return new Promise((resolve) => {
+            currentAudio = audioInstance;
+            let isResolved = false;
+
+            const onReadyToPlay = () => {
+                const duration = audioInstance.duration || 4;
+                console.log(`[語音同步打字機] 開始播放，音訊長度: ${duration.toFixed(2)}s，文字總長: ${fullText.length} 字`);
+
+                audioInstance.play().catch(e => {
+                    console.warn('音訊自動播放被瀏覽器阻擋，需使用者互動:', e);
+                    this.fallbackTyping(textElement, fullText).then(resolve);
+                });
+
+                const interval = setInterval(() => {
+                    if (audioInstance.ended || audioInstance.paused) {
+                        clearInterval(interval);
+                        if (!isResolved) {
+                            textElement.innerHTML = formattedFull;
+                            isResolved = true;
+                            resolve();
+                        }
+                        return;
+                    }
+
+                    const progress = Math.min(1, audioInstance.currentTime / (duration || 1));
+                    const currentLen = Math.max(1, Math.floor(fullText.length * progress));
+                    const subText = fullText.substring(0, currentLen);
+                    
+                    textElement.innerHTML = this.formatActionHTML(subText) + '<span class="typing-cursor"></span>';
+                    this.scrollToBottom();
+                }, 40);
+
+                audioInstance.onended = () => {
+                    clearInterval(interval);
+                    textElement.innerHTML = formattedFull;
+                    console.log('[語音同步打字機] 語音與文字同步播放完畢。');
+                    if (!isResolved) {
+                        isResolved = true;
+                        resolve();
+                    }
+                };
+
+                audioInstance.onerror = (err) => {
+                    console.error('音訊播放異常:', err);
+                    clearInterval(interval);
+                    textElement.innerHTML = formattedFull;
+                    if (!isResolved) {
+                        isResolved = true;
+                        resolve();
+                    }
+                };
+            };
+
+            if (audioInstance.readyState >= 1) {
+                onReadyToPlay();
+            } else {
+                audioInstance.onloadedmetadata = onReadyToPlay;
+                setTimeout(() => {
+                    if (!isResolved && (!audioInstance.currentTime || audioInstance.paused)) {
+                        onReadyToPlay();
+                    }
+                }, 4000);
+            }
+        });
+    },
+
+    // 自動滾動至最新文字（若使用者刻意上捲閱讀超過 200px 則暫停跟隨，不千擾）
+    scrollToBottom() {
+        const chatBox = document.getElementById('chat-box');
+        if (!chatBox) return;
+        if (chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight > 200) return;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    },
+
+    fallbackTyping(element, fullText) {
+        return new Promise((resolve) => {
+            let index = 0;
+            const speed = 35; // 毫秒/字
+            const timer = setInterval(() => {
+                index++;
+                const subText = fullText.substring(0, index);
+                element.innerHTML = this.formatActionHTML(subText) + '<span class="typing-cursor"></span>';
+                this.scrollToBottom();
+
+                if (index >= fullText.length) {
+                    clearInterval(timer);
+                    element.innerHTML = this.formatActionHTML(fullText);
+                    resolve();
+                }
+            }, speed);
+        });
+    },
+
+    formatActionHTML(text) {
+        // 將 (動作) 與 （動作）轉化為高亮樣式
+        return text
+            .replace(/\n/g, '<br>')
+            .replace(/（(.*?)）/g, '<span class="gf-action">（$1）</span>')
+            .replace(/\((.*?)\)/g, '<span class="gf-action">($1)</span>');
+    }
+};
+
+// --- 圖像生成器 (Pollinations AI) ---
+const ImageService = {
+    _lastRequestTime: 0,
+    _count: 0,
+
+    nearestAspect(w, h) {
+        const ratio = w / h;
+        const options = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
+        let best = options[0], bestDiff = Infinity;
+        for (const o of options) {
+            const p = o.split(':');
+            const d = Math.abs(p[0] / p[1] - ratio);
+            if (d < bestDiff) { bestDiff = d; best = o; }
+        }
+        return best;
+    },
+
+    async generate(contextText, container) {
+        if (!APP_CONFIG.enableImage) return;
+
+        // 場景線索：優先萃取回覆中的括號動作/表情描述，無則取前 35 字
+        // 場景線索：萃取回覆中「所有」括號表情/動作描述（最多 3 組），強化生圖的表情與動作
+        const actions = [];
+        const reAct = /[（(]([^）)]{2,30})[）)]/g;
+        let am;
+        while ((am = reAct.exec(contextText)) !== null && actions.length < 3) {
+            const t = am[1].trim();
+            if (t && actions.indexOf(t) === -1) actions.push(t);
+        }
+        const safeContext = (actions.length ? actions.join(' and then ') : 'talking to the user with an expressive, lively face').replace(/[\n\r"]/g, ' ').trim();
+        // 寫實風格 + 人物特徵卡；表情/動作以強調語句導入讓畫面明顯可見
+        const styleTag = 'photorealistic, realistic photo, natural skin texture, detailed face, soft lighting';
+        const charPart = APP_CONFIG.portraitFeatures || '20yo beautiful Taiwanese girl, long dark hair, natural makeup, casual stylish outfit';
+        const prompt = `${styleTag}, ${charPart}, strongly showing this facial expression and body action: ${safeContext}. The expression and gesture must be clearly visible and prominent in the frame, expressive face, dynamic pose, high quality`;
+
+        console.log(`[影像生成] 正在由潛意識投影影像: "${safeContext}"...`);
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'gf-image-container';
+        imgWrapper.innerHTML = '<div style="padding:15px; text-align:center; color:#94a3b8; font-size:0.8rem;">🌌 正在具象化高維意識影像...</div>';
+        container.appendChild(imgWrapper);
+
+        // seed 策略：有特徵卡時由特徵卡 hash 鎖定（角色基調穩定）；無則隨機
+        let seed;
+        if (APP_CONFIG.portraitFeatures) {
+            let h = 0;
+            const fs = APP_CONFIG.portraitFeatures;
+            for (let i = 0; i < fs.length; i++) { h = ((h << 5) - h + fs.charCodeAt(i)) | 0; }
+            seed = Math.abs(h) % 1000000;
+            console.log('[影像生成] 特徵卡鎖定 seed:', seed);
+        } else {
+            seed = Math.floor(Math.random() * 10000);
+        }
+        // 注意：不可加 model=flux 參數 — 實測「model=flux + seed 同時出現」會被路由到 sana（上游 429 故障）；匿名預設即 flux
+        const params = `?width=${APP_CONFIG.imgWidth || 640}&height=${APP_CONFIG.imgHeight || 480}&nologo=true&seed=${seed}`;
+        const promptPath = '/prompt/' + encodeURIComponent(prompt);
+        // 2026-09-23：影像請求改為匿名（帶 token 會被路由到故障的 sana 上游）→ 匿名限流 15 秒/張
+        this._count = (this._count || 0) + 1;
+        const useGemini = (APP_CONFIG.imageEngine === 'gemini') && !!APP_CONFIG.geminiKey;
+        const minInterval = useGemini ? 4000 : 15500;
+        const waitMs = this._lastRequestTime ? (this._lastRequestTime + minInterval - Date.now()) : 0;
+        if (waitMs > 0) {
+            console.log(`[影像生成] 第 ${this._count} 張 · 額度節流中：${Math.ceil(waitMs / 1000)} 秒後發送 (避免觸及 Pollinations 限流)`);
+            await new Promise(r => setTimeout(r, waitMs));
+        } else {
+            console.log(`[影像生成] 第 ${this._count} 張 (本次 session)`);
+        }
+        this._lastRequestTime = Date.now();
+
+        const finishImg = (img) => {
+            img.onload = () => {
+                imgWrapper.innerHTML = '';
+                const row = document.createElement('div');
+                row.className = 'gf-image-row';
+                row.appendChild(img);
+                const btnCol = document.createElement('div');
+                btnCol.className = 'gf-image-btns';
+                const ppBtn = document.createElement('button');
+                ppBtn.className = 'gf-image-btn';
+                ppBtn.innerHTML = '📝';
+                ppBtn.title = '顯示此圖的提示詞';
+                ppBtn.onclick = () => {
+                    let panel = imgWrapper.querySelector('.gf-image-prompt');
+                    if (panel) { panel.remove(); return; }
+                    const p = document.createElement('div');
+                    p.className = 'gf-image-prompt';
+                    p.innerText = '提示詞：' + (prompt || '(無)');
+                    imgWrapper.appendChild(p);
+                    const chatBox = document.getElementById('chat-box');
+                    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+                };
+                btnCol.appendChild(ppBtn);
+                const dlBtn = document.createElement('button');
+                dlBtn.className = 'gf-image-btn';
+                dlBtn.innerHTML = '💾';
+                dlBtn.title = '下載圖片到專案資料夾';
+                dlBtn.onclick = async () => {
+                    try {
+                        const blob = await (await fetch(img.src)).blob();
+                        if (location.protocol.startsWith('http')) {
+                            const resp = await fetch('/api/save-image', {
+                                method: 'POST',
+                                headers: { 'Content-Type': blob.type || 'image/jpeg' },
+                                body: blob
+                            });
+                            const j = await resp.json();
+                            console.log(`[影像] 圖片已存入專案資料夾: ${j.dir}/${j.file}`);
+                            alert(`✅ 圖片已存入專案資料夾:\n${j.dir}/${j.file}`);
+                        } else {
+                            const a = document.createElement('a');
+                            a.href = img.src;
+                            a.download = 'xiaoi_image_' + Date.now() + '.jpg';
+                            a.click();
+                        }
+                    } catch (e) {
+                        console.error('[影像] 存檔失敗:', e);
+                        alert('圖片存檔失敗，請確認 server.py 正在執行。');
+                    }
+                };
+                btnCol.appendChild(dlBtn);
+                row.appendChild(btnCol);
+                imgWrapper.appendChild(row);
+                console.log('[影像生成] 影像載入成功。');
+                const chatBox = document.getElementById('chat-box');
+                if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+            };
+            img.onerror = () => {
+                console.warn('[影像生成] 影像伺服器未響應。');
+                imgWrapper.remove();
+            };
+        };
+        if (useGemini) {
+            // Google Gemini Image：有肖像 → 圖生圖編輯（保持五官）；無肖像 → 文生圖
+            const gModel = APP_CONFIG.geminiImageModel || 'gemini-3.1-flash-image';
+            const gKey = APP_CONFIG.geminiImageKey || APP_CONFIG.geminiKey || '';
+            const parts = [{ text: prompt }];
+            if (APP_CONFIG.portraitImage) {
+                const m = APP_CONFIG.portraitImage.match(/^data:(image\/[a-z]+);base64,(.*)$/);
+                if (m) {
+                    parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+                    console.log('[影像生成] Gemini 圖生圖模式 (' + gModel + ' · 肖像原圖 + 特徵鎖定)');
+                }
+            } else {
+                console.log('[影像生成] Gemini 文生圖模式 (' + gModel + ' · 未上傳肖像)');
+            }
+            const gPrompt = (APP_CONFIG.portraitImage ? 'Using the person in the provided reference photo, keep the exact same face, facial features and identity unchanged. ' : '') + prompt;
+            parts[0] = { text: gPrompt };
+            let imgB64 = null;
+            let gAttempt = 0;
+            while (gAttempt < 2 && !imgB64) {
+                gAttempt++;
+                try {
+                    const gResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent` + '?key=' + encodeURIComponent(gKey), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: ImageService.nearestAspect(APP_CONFIG.imgWidth || 640, APP_CONFIG.imgHeight || 480) } } })
+                    });
+                    if (!gResp.ok) {
+                        const eb = await gResp.text();
+                        if (gResp.status === 429 && gAttempt === 1) {
+                            console.warn('[影像生成] Gemini 429 限流，8 秒後自動重試一次...');
+                            await new Promise(r => setTimeout(r, 8000));
+                            continue;
+                        }
+                        if (gResp.status === 429) {
+                            throw new Error('Gemini 生圖 429 — 免費層無生圖額度，請在 Google Cloud 綁定計費，或切回 Pollinations 引擎');
+                        }
+                        throw new Error(`HTTP ${gResp.status}: ${eb.substring(0, 250)}`);
+                    }
+                    const gData = await gResp.json();
+                    for (const cand of (gData.candidates || [])) {
+                        for (const part of (cand.content && cand.content.parts || [])) {
+                            const inline = part.inline_data || part.inlineData;
+                            if (inline && inline.data) imgB64 = inline.data;
+                        }
+                    }
+                    if (!imgB64) throw new Error('Gemini 回應中無圖片');
+                } catch (gErr) {
+                    if (gAttempt >= 2 || !String(gErr.message || '').includes('429')) throw gErr;
+                }
+            }
+            if (!imgB64) throw new Error('Gemini 生圖失敗（重試後仍失敗）');
+            const gImg = new Image();
+            finishImg(gImg);
+            gImg.src = 'data:image/png;base64,' + imgB64;
+            return;
+        }
+
+
+        if (location.protocol.startsWith('http')) {
+            // 走本地代理（匿名 flux 模式；不帶 token 以避開 sana 故障路由）
+            console.log('[影像生成] 使用本地代理 (匿名 flux 模式)');
+            fetch('/api/pollinations' + promptPath + params).then(async resp => {
+                if (!resp.ok) {
+                    const errBody = await resp.text();
+                    throw new Error(`HTTP ${resp.status}: ${errBody.substring(0, 300)}`);
+                }
+                return resp.blob();
+            }).then(blob => {
+                const img = new Image();
+                finishImg(img);
+                img.src = URL.createObjectURL(blob);
+            }).catch(err => {
+                console.error('[影像生成] 代理請求失敗:', err);
+                if (err.message.includes('429')) {
+                    console.warn('👉 【生圖額度】已觸發 Pollinations 限流！Seed tier 為 5 秒/張，程式已內建 5.5 秒節流；若仍出現 429 請稍候再試，或到 auth.pollinations.ai 確認 Token 狀態。');
+                } else {
+                    console.warn('👉 請確認 server.py 已重啟，或 Token 是否有效；也可清空 Token 改用匿名模式 (1 req/15s)。');
+                }
+                imgWrapper.remove();
+
+                // 匿名直連備援（代理路徑失敗時仍可出圖）
+                console.warn('[影像生成] 改用匿名直連備援...');
+                const fallbackImg = new Image();
+                finishImg(fallbackImg);
+                fallbackImg.onerror = () => { console.warn('[影像生成] 影像伺服器未響應。'); imgWrapper.remove(); };
+                fallbackImg.src = `https://image.pollinations.ai${promptPath}${params}`;
+            });
+            return;
+        }
+
+        const img = new Image();
+        finishImg(img);
+        img.onerror = () => {
+            console.warn('[影像生成] 匿名模式易受 15 秒/張限流影響；填入 Seed tier Token 可提升至 5 秒/張並去浮水印。');
+            imgWrapper.remove();
+        };
+        img.src = `https://image.pollinations.ai${promptPath}${params}`;
+    }
+};
+
+// --- 肖像特徵分析 (本機 Ollama qwen3-vl 優先，Pollinations 視覺備援) ---
+const PortraitService = {
+    async analyze() {
+        if (!APP_CONFIG.portraitImage) {
+            alert('請先上傳肖像圖。');
+            return;
+        }
+        const featuresInput = document.getElementById('portrait-features-input');
+        featuresInput.value = '⏳ 正在分析肖像特徵中，請稍候...';
+        const buildPrompt = () => 'Analyze this person portrait photo and output a character feature card for AI image generation to keep the character consistent. Output ONLY one continuous English description (max 120 words) covering: gender, approximate age, face shape, eyes, eyebrows, nose, lips, hairstyle, hair color, skin tone, body type, typical clothing style, overall vibe. Output the description only, no prefix or explanation.';
+        const refuseCheck = (t) => /i['’]?m sorry|can['’]?t (view|see|analyze|read)|cannot (view|see|analyze)|無法查看|無法分析|抱歉，我無法/i.test(t);
+
+        // 路徑 1：Ollama 視覺分析（qwen3.5:cloud 主力 → qwen3-vl:latest 本機備援，免費）
+        const tryOllama = async () => {
+            const endpoint = (APP_CONFIG.ollamaEndpoint || 'http://localhost:11434').replace(/\/$/, '');
+            const b64 = APP_CONFIG.portraitImage.split(',')[1] || '';
+            const models = ['qwen3.5:cloud', 'qwen3-vl:latest'];
+            let lastErr = null;
+            for (const model of models) {
+                try {
+                    console.log(`[肖像分析] 嘗試 Ollama 模型: ${model}...`);
+                    const body = {
+                        model: model,
+                        stream: false,
+                        messages: [{ role: 'user', content: buildPrompt(), images: [b64] }]
+                    };
+                    const resp = await fetch(endpoint + '/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    if (!resp.ok) {
+                        const eb = await resp.text();
+                        throw new Error(`HTTP ${resp.status}: ${eb.substring(0, 150)}`);
+                    }
+                    const data = await resp.json();
+                    const content = data.message ? data.message.content : '';
+                    if (!content) throw new Error('空回應');
+                    console.log(`[肖像分析] ${model} 分析成功`);
+                    return content;
+                } catch (e) {
+                    lastErr = e;
+                    console.warn(`[肖像分析] ${model} 失敗: ${e.message}，嘗試下一個模型...`);
+                }
+            }
+            throw lastErr;
+        };
+
+        // 路徑 2：Pollinations 視覺 API 備援（需 Seed tier token 支援視覺模型）
+        const tryPollinations = async () => {
+            const body = {
+                model: 'openai',
+                messages: [{
+                    role: 'user',
+                    content: [
+                        { type: 'text', text: buildPrompt() },
+                        { type: 'image_url', image_url: { url: APP_CONFIG.portraitImage } }
+                    ]
+                }]
+            };
+            const headers = { 'Content-Type': 'application/json' };
+            if (APP_CONFIG.pollinationsToken) headers['Authorization'] = `Bearer ${APP_CONFIG.pollinationsToken}`;
+            const resp = await fetch('/api/pollinations-text', {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(body)
+            });
+            if (!resp.ok) {
+                const eb = await resp.text();
+                throw new Error(`HTTP ${resp.status}: ${eb.substring(0, 200)}`);
+            }
+            const data = await resp.json();
+            return data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+        };
+
+        try {
+            let content = '';
+            let via = '';
+            try {
+                content = await tryOllama();
+                via = 'Ollama qwen3.5:cloud / qwen3-vl';
+            } catch (ollamaErr) {
+                console.warn('[肖像分析] Ollama 分析全數失敗 (' + ollamaErr.message + ')，改用 Pollinations 視覺備援...');
+                via = 'Pollinations 視覺';
+                content = await tryPollinations();
+            }
+            const cleaned = content.trim().replace(/\s+/g, ' ').replace(/^['"]+|['"]$/g, '');
+            if (!cleaned) throw new Error('模型回傳空內容');
+            if (refuseCheck(cleaned)) throw new Error(`模型無法讀取圖片 (${cleaned.substring(0, 80)}...)`);
+            APP_CONFIG.portraitFeatures = cleaned;
+            featuresInput.value = cleaned;
+            ConfigManager.save();
+            console.log(`[肖像分析] 特徵卡已生成 (${via}) 並套用:`, cleaned);
+            alert(`✅ 肖像特徵分析完成 (${via})！特徵卡已套用於後續生圖。`);
+        } catch (e) {
+            console.error('[肖像分析] 失敗:', e);
+            featuresInput.value = APP_CONFIG.portraitFeatures || '';
+            alert('肖像特徵分析失敗: ' + e.message + '\n可確認 Ollama 已啟動 (含 qwen3-vl) 後，按「🔍 重新分析特徵」再試。');
+        }
+    }
+};
+
+// --- 介面事件綁定與控制器 ---
+document.addEventListener('DOMContentLoaded', () => {
+    LogManager.init();
+    ConfigManager.load();
+    // 檢查嘉嵐 3.0 音色資源狀態（主路徑為官方公開 Reference ID，本地樣本僅備用）
+    if (window.JIARAN_AUDIO_BASE64) {
+        console.log(`[Fish Audio] 內建「嘉嵐 3.0」本地零樣本樣本已載入 (${Math.round(window.JIARAN_AUDIO_BASE64.length / 1024)} KB，備用)；主路徑使用官方公開 Reference ID`);
+    } else {
+        console.log('[Fish Audio] 嘉嵐 3.0 主路徑使用官方公開 Reference ID，本地樣本未載入（僅備用，不影響使用）');
+    }
+
+    const drawer = document.getElementById('settings-drawer');
+    const overlay = document.getElementById('drawer-overlay');
+    const openBtn = document.getElementById('open-settings-btn');
+    const closeBtn = document.getElementById('close-settings-btn');
+    const saveBtn = document.getElementById('save-settings-btn');
+    const resetBtn = document.getElementById('reset-settings-btn');
+    const chatBox = document.getElementById('chat-box');
+    const msgInput = document.getElementById('msg-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // 抽屜開關
+    openBtn.addEventListener('click', () => {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+    });
+
+    const closeDrawer = () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+    };
+    closeBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+
+    // 抽屜 Tabs 切換
+    document.querySelectorAll('.drawer-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            tab.classList.add('active');
+            const target = tab.getAttribute('data-tab');
+            document.getElementById(target).style.display = 'block';
+        });
+    });
+
+    // 密碼顯示/隱藏切換
+    document.querySelectorAll('.input-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerText = '🔒';
+            } else {
+                input.type = 'password';
+                btn.innerText = '👁️';
+            }
+        });
+    });
+
+    // 下拉選單連動顯示
+    document.getElementById('llm-provider-select').addEventListener('change', () => ConfigManager.updateVisibility());
+    document.getElementById('tts-provider-select').addEventListener('change', () => ConfigManager.updateVisibility());
+    document.getElementById('fish-voice-source-select').addEventListener('change', () => ConfigManager.updateVisibility());
+    document.getElementById('image-engine-select').addEventListener('change', () => ConfigManager.updateVisibility());
+
+    // 儲存與重設
+    saveBtn.addEventListener('click', () => {
+        ConfigManager.save();
+        closeDrawer();
+        alert('✨ 核心設定已儲存並生效！');
+    });
+
+    resetBtn.addEventListener('click', () => {
+        ConfigManager.reset();
+    });
+
+    // 複製與清除 Logs
+    document.getElementById('copy-logs-btn').addEventListener('click', () => LogManager.copyAll());
+    document.getElementById('clear-logs-btn').addEventListener('click', () => LogManager.clear());
+
+    // 監聽 Ollama 模型下拉切換自訂輸入
+    document.getElementById('ollama-model-select').addEventListener('change', (e) => {
+        const wrap = document.getElementById('ollama-custom-model-wrap');
+        wrap.style.display = e.target.value === 'custom' ? 'block' : 'none';
+        if (e.target.value === 'custom') {
+            document.getElementById('ollama-custom-model-input').focus();
+        }
+    });
+
+    // 檢測 Ollama 模型
+    document.getElementById('fetch-ollama-models-btn').addEventListener('click', async () => {
+        const endpoint = document.getElementById('ollama-endpoint-input').value.trim().replace(/\/$/, '');
+        console.log(`[Ollama 檢測] 正在嘗試連線 ${endpoint}/api/tags ...`);
+
+        try {
+            const res = await fetch(`${endpoint}/api/tags`);
+            if (!res.ok) throw new Error(`HTTP 狀態碼: ${res.status}`);
+            const data = await res.json();
+
+            const select = document.getElementById('ollama-model-select');
+            const currentVal = select.value;
+            select.innerHTML = '';
+
+            const models = (data.models || []).map(m => m.name);
+            if (models.length === 0) {
+                alert('⚠️ 已連線至 Ollama，但本地尚未下載任何模型。請先在終端執行如 `ollama run gemma4:31b-cloud`');
+                return;
+            }
+
+            models.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.innerText = m;
+                if (m === 'gemma4:31b-cloud' || m === currentVal) opt.selected = true;
+                select.appendChild(opt);
+            });
+
+            // 加入自訂選項
+            const customOpt = document.createElement('option');
+            customOpt.value = 'custom';
+            customOpt.innerText = '✏️ 手動輸入自訂模型名稱...';
+            select.appendChild(customOpt);
+
+            console.log(`[Ollama 檢測成功] 讀取到本地模型: ${models.join(', ')}`);
+            alert(`✅ Ollama 連線成功！已動態載入 ${models.length} 個本地模型至下拉選單。`);
+        } catch (e) {
+            console.error('[Ollama 檢測失敗]', e);
+            alert(`❌ Ollama 連線失敗！\n\n系統已自動為您的 Windows 系統設定了 OLLAMA_ORIGINS="*" 環境變數。\n請在 Windows 右下角工作列托盤【右鍵退出 Ollama (Quit)】，然後重新點擊 Ollama 啟動，即可徹底解決！`);
+        }
+    });
+
+    // 自選音訊轉 Base64
+    document.getElementById('fish-audio-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            const base64 = reader.result.split(',')[1];
+            APP_CONFIG.fishCustomAudioBase64 = base64;
+            console.log(`[Fish Audio 克隆] 用戶音訊載入完成 (${file.name}, ${file.size} bytes)`);
+            alert(`✅ 音訊 "${file.name}" 已載入！請務必在下方逐字稿填寫該音訊的文字內容。`);
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // 肖像圖上傳（壓縮至 256px 後存 localStorage，並自動分析特徵）
+    document.getElementById('portrait-image-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                const maxSide = 256;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                APP_CONFIG.portraitImage = canvas.toDataURL('image/jpeg', 0.85);
+                ConfigManager.save();
+                ConfigManager.refreshPortraitUI();
+                console.log(`[肖像] 肖像已載入並壓縮 (${canvas.width}x${canvas.height})，開始自動分析特徵...`);
+                PortraitService.analyze();
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    });
+
+    // 移除肖像
+    document.getElementById('clear-portrait-btn').addEventListener('click', () => {
+        if (!confirm('確定移除肖像圖與特徵卡嗎？')) return;
+        APP_CONFIG.portraitImage = '';
+        APP_CONFIG.portraitFeatures = '';
+        document.getElementById('portrait-features-input').value = '';
+        ConfigManager.save();
+        ConfigManager.refreshPortraitUI();
+        console.log('[肖像] 已移除肖像與特徵卡。');
+    });
+
+    // 重新分析特徵
+    document.getElementById('analyze-portrait-btn').addEventListener('click', () => PortraitService.analyze());
+
+    // 發送訊息主流程
+    async function sendMessage() {
+        const text = msgInput.value.trim();
+        if (!text || isGenerating) return;
+
+        isGenerating = true;
+        msgInput.value = '';
+        msgInput.disabled = true;
+        sendBtn.disabled = true;
+
+        // 1. 渲染用戶訊息
+        appendUserMessage(text);
+
+        // 2. 建立小愛的訊息骨架 (此時文字為空，嚴格禁止提前輸出文字！)
+        const { row, contentEl, metaEl } = createGfMessagePlaceholder();
+
+        try {
+            contentEl.innerHTML = '<span style="color:#94a3b8; font-size:0.85rem;">✨ 正在接收高維訊號思考中...</span>';
+
+            // 3. 呼叫 LLM
+            const replyText = await LLMService.generateReply(text);
+
+            // 4. 此時文字已經取得，但嚴格「禁止一次性輸出」！
+            // 進入語音準備階段
+            contentEl.innerHTML = '<span style="color:#a855f7; font-size:0.85rem;">🎙️ 正在合成聲音模組與同步神經元...</span>';
+
+            // 5. 呼叫 TTS
+            let audioObj = null;
+            try {
+                audioObj = await TTSService.synthesize(replyText);
+            } catch (ttsErr) {
+                console.error('[TTS 異常，將直接使用打字機模式]:', ttsErr);
+            }
+
+            // 6. 清空佔位文字，啟動「打字機與語音同步播放」
+            contentEl.innerHTML = '';
+            await SyncTyper.playSync(contentEl, replyText, audioObj);
+
+            // 7. 附加重播與複製按鈕
+            metaEl.innerHTML = `<span>剛才 · 小愛</span>`;
+            if (audioObj) {
+                const replayBtn = document.createElement('button');
+                replayBtn.className = 'msg-btn';
+                replayBtn.innerHTML = '🔊 重播';
+                replayBtn.onclick = () => {
+                    if (audioObj.type === 'webspeech') {
+                        window.speechSynthesis.cancel();
+                        const u = new SpeechSynthesisUtterance(audioObj.text);
+                        u.rate = audioObj.rate || 1.1;
+                        const voices = window.speechSynthesis.getVoices();
+                        if (audioObj.voiceName) {
+                            const v = voices.find(x => x.name === audioObj.voiceName);
+                            if (v) u.voice = v;
+                        } else {
+                            const preferred = voices.find(x => x.lang.includes('TW') || x.name.includes('HsiaoChen') || x.name.includes('Natural'))
+                                || voices.find(x => x.lang.includes('zh'));
+                            if (preferred) u.voice = preferred;
+                        }
+                        window.speechSynthesis.speak(u);
+                    } else if (audioObj.play) {
+                        audioObj.currentTime = 0;
+                        audioObj.play();
+                    }
+                };
+                metaEl.appendChild(replayBtn);
+
+                // 下載語音檔 (Fish Audio 模式才有實際音訊檔；webspeech 為即時合成無檔案)
+                // 存檔按鈕：點擊才將音訊存入專案資料夾 TTS_audio/（透過 server.py /api/save-tts）
+                if (audioObj.src) {
+                    const dlBtn = document.createElement('button');
+                    dlBtn.className = 'msg-btn';
+                    dlBtn.innerHTML = '💾 存檔';
+                    dlBtn.onclick = async () => {
+                        try {
+                            const blob = await (await fetch(audioObj.src)).blob();
+                            const audioB64 = await new Promise((resolve, reject) => {
+                                const reader = new FileReader();
+                                reader.onload = () => resolve(reader.result.split(',')[1] || '');
+                                reader.onerror = reject;
+                                reader.readAsDataURL(blob);
+                            });
+                            if (location.protocol.startsWith('http')) {
+                                const resp = await fetch('/api/save-tts', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ audio: audioB64, text: replyText || '' })
+                                });
+                                const j = await resp.json();
+                                console.log(`[TTS] 語音+文字已存入專案資料夾: ${j.dir}/${j.file} + ${j.textfile}`);
+                                alert(`✅ 語音與對應文字已存入專案資料夾:\n${j.dir}/${j.file}\n${j.dir}/${j.textfile}`);
+                            } else {
+                                const a = document.createElement('a');
+                                a.href = audioObj.src;
+                                a.download = `xiaoi_tts_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.mp3`;
+                                a.click();
+                            }
+                        } catch (saveErr) {
+                            console.error('[TTS] 存檔失敗:', saveErr);
+                            alert('存檔失敗，請確認 server.py 正在執行。');
+                        }
+                    };
+                    metaEl.appendChild(dlBtn);
+                }
+            }
+
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'msg-btn';
+            copyBtn.innerHTML = '📋 複製';
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(replyText);
+                alert('已複製小愛的回答！');
+            };
+            metaEl.appendChild(copyBtn);
+
+            // 8. 觸發影像生成
+            ImageService.generate(replyText, row);
+
+        } catch (err) {
+            console.error('[對話流程失敗]', err);
+            contentEl.innerHTML = `<span style="color:#f87171;">⚠️ 訊號紊亂: ${err.message}</span>`;
+        } finally {
+            isGenerating = false;
+            msgInput.disabled = false;
+            sendBtn.disabled = false;
+            msgInput.focus();
+        }
+    }
+
+    function appendUserMessage(text) {
+        const row = document.createElement('div');
+        row.className = 'message-row';
+        row.innerHTML = `
+            <div class="message msg-user">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+            <div class="msg-meta" style="justify-content: flex-end;">
+                <span>剛才 · 你</span>
+            </div>
+        `;
+        chatBox.appendChild(row);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function createGfMessagePlaceholder() {
+        const row = document.createElement('div');
+        row.className = 'message-row';
+
+        const contentEl = document.createElement('div');
+        contentEl.className = 'message msg-gf';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'msg-meta';
+
+        row.appendChild(contentEl);
+        row.appendChild(metaEl);
+        chatBox.appendChild(row);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        return { row, contentEl, metaEl };
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>'"]/g, tag => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            "'": '&#39;',
+            '"': '&quot;'
+        }[tag] || tag));
+    }
+
+    // 初始化本機語音列表
+    function initWebSpeechVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voiceSelect = document.getElementById('web-speech-voice-select');
+        if (!voiceSelect) return;
+
+        const populate = () => {
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length === 0) return;
+
+            voiceSelect.innerHTML = '';
+            const chineseVoices = voices.filter(v => v.lang.startsWith('zh') || v.lang.includes('cmn'));
+            const list = chineseVoices.length > 0 ? chineseVoices : voices;
+
+            list.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                opt.innerText = `${v.name} (${v.lang})`;
+                if (v.lang.includes('TW') || v.name.includes('HsiaoChen') || v.name.includes('Natural')) {
+                    opt.selected = true;
+                }
+                voiceSelect.appendChild(opt);
+            });
+            console.log(`[Web Speech] 載入本機 ${list.length} 款可用語音`);
+        };
+
+        populate();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = populate;
+        }
+    }
+
+    initWebSpeechVoices();
+
+    // 鍵盤事件
+    sendBtn.addEventListener('click', sendMessage);
+    msgInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    console.log('[系統] 初始化完成。已準備好聽取指令。');
+});
+</script>
+</body>
+</html>

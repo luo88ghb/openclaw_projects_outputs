@@ -72,6 +72,25 @@ function setupPredictionDetailButtons() {
 }
 
 function getModelPrediction(match, model = 'l1') {
+  // Prefer backend-computed predictions stored in JSON (l1_pred / l2_pred)
+  const p = match.prediction || {};
+  const stored = model === 'l1' ? p.l1_pred : p.l2_pred;
+  if (stored && stored.home_win_prob !== undefined) {
+    const probs = {
+      home: stored.home_win_prob,
+      draw: stored.draw_prob,
+      away: stored.away_win_prob
+    };
+    const predicted = Object.keys(probs).reduce((a, b) => probs[a] > probs[b] ? a : b);
+    return {
+      predicted,
+      probs,
+      reason: stored.reason || `${model.toUpperCase()} 模型`,
+      score: { home: stored.home_score_pred ?? 0, away: stored.away_score_pred ?? 0 }
+    };
+  }
+
+  // Fallback: compute from team data if backend predictions are missing
   const home = getTeam(match.home_team);
   const away = getTeam(match.away_team);
   const homeRank = home.fifa_ranking ?? 999;
@@ -94,11 +113,11 @@ function getModelPrediction(match, model = 'l1') {
       predicted,
       probs,
       reason: `L2 Elo 模型 (主隊 ${homeElo} vs 客隊 ${awayElo})`,
-      score: { home: 0, away: 0 } // L2 only gives outcome, not score
+      score: { home: 0, away: 0 }
     };
   }
 
-  // L1: FIFA ranking + rolling vector simplified to match backend formula
+  // L1 fallback: FIFA ranking simplified
   const homeVec = { overall: 50 };
   const awayVec = { overall: 50 };
   const rankFactor = (awayRank - homeRank) * 0.3;
@@ -126,7 +145,7 @@ function evaluateModel(model, pred, match) {
   const probs = pred.probs;
   const predictedOutcome = pred.predicted;
   const actual = isMatchFinished(match)
-    ? (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away')
+    ? getMatchOutcome(match)
     : null;
   const hit = actual !== null ? (predictedOutcome === actual) : null;
 
@@ -184,7 +203,9 @@ function computePredictionReview(match) {
   const l2Eval = evaluateModel('l2', l2, match);
   const coachVerdict = generateCoachVerdict(l1Eval, l2Eval, match);
 
-  const weights = window._lastBlendWeights || { l1: 0.5, l2: 0.5 };
+  // Use JSON stored weights (per-match) if available; fall back to API-loaded weights
+  const storedWeights = p.weights;
+  const weights = storedWeights || window._lastBlendWeights || { l1: 0.5, l2: 0.5 };
   const w1 = weights.l1 || 0.5;
   const w2 = weights.l2 || 0.5;
 
@@ -205,7 +226,7 @@ function computePredictionReview(match) {
   let verdict = '🔮 融合預測中';
   let verdictClass = 'review-neutral';
   if (finished) {
-    const actual = match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away';
+    const actual = getMatchOutcome(match);
     const hit = fusionPredicted === actual;
     verdict = hit ? '✅ 融合預測命中' : `❌ 融合預測未命中（實際 ${activeLabel[actual]}）`;
     verdictClass = hit ? 'review-ok' : 'review-warning';
@@ -224,8 +245,8 @@ function computePredictionReview(match) {
     probs: fusionProbs,
     reason: `融合權重 L1:${Math.round(w1*100)}% / L2:${Math.round(w2*100)}%`,
     score: null,
-    actual: finished ? activeLabel[match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'] : null,
-    hit: finished ? (fusionPredicted === (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away')) : null,
+    actual: finished ? activeLabel[getMatchOutcome(match)] : null,
+    hit: finished ? (fusionPredicted === getMatchOutcome(match)) : null,
     weights: { w1, w2 }
   };
 
@@ -235,8 +256,8 @@ function computePredictionReview(match) {
     const savedPred = Object.keys(savedProbs).reduce((a, b) => savedProbs[a] > savedProbs[b] ? a : b);
     backtest = {
       predicted: activeLabel[savedPred],
-      actual: activeLabel[match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'],
-      hit: savedPred === (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away'),
+      actual: activeLabel[getMatchOutcome(match)],
+      hit: savedPred === getMatchOutcome(match),
       probs: savedProbs
     };
   }
@@ -251,7 +272,7 @@ function computePredictionReview(match) {
     verdictClass,
     coachVerdict,
     backtest,
-    actual: finished ? (match.home_score > match.away_score ? 'home' : match.home_score === match.away_score ? 'draw' : 'away') : null
+    actual: finished ? getMatchOutcome(match) : null
   };
 }
 
@@ -676,10 +697,20 @@ function isMatchFinished(m) {
   return hs != null && aw != null && hs !== '' && aw !== '' && !Number.isNaN(Number(hs)) && !Number.isNaN(Number(aw));
 }
 
+function getMatchOutcome(m) {
+  if (!isMatchFinished(m)) return null;
+  if (m.penalty_home != null && m.penalty_away != null) {
+    if (m.winner === m.home_team) return 'home';
+    if (m.winner === m.away_team) return 'away';
+    return m.penalty_home > m.penalty_away ? 'home' : 'away';
+  }
+  return m.home_score > m.away_score ? 'home' : m.home_score === m.away_score ? 'draw' : 'away';
+}
+
 function isMatchLive(m) {
   const now = nowTaiwan();
   const kickoff = taiwanDateTime(m.date, m.time_taiwan);
-  const end = new Date(kickoff.getTime() + 2 * 60 * 60 * 1000); // 約 2 小時後結束
+  const end = new Date(kickoff.getTime() + 2.5 * 60 * 60 * 1000); // 約 2.5 小時後結束（避免抓取到非最終比分）
   return now >= kickoff && now <= end && !isMatchFinished(m);
 }
 
@@ -693,7 +724,13 @@ function renderMatchInfo(m, options = {}) {
   let score;
   let statusClass = '';
   if (finished) {
-    score = `<strong>${m.home_score} - ${m.away_score}</strong>`;
+    let pkDisplay = '';
+    if (m.penalty_home != null && m.penalty_away != null) {
+      pkDisplay = ` <span class="pk-badge">PK ${m.penalty_home}-${m.penalty_away}</span>`;
+    } else if (m.extra_time) {
+      pkDisplay = ` <span class="extra-time-badge">加時</span>`;
+    }
+    score = `<strong>${m.home_score} - ${m.away_score}</strong>${pkDisplay}`;
     statusClass = 'finished';
   } else if (live) {
     score = `<strong class="live-score">${m.home_score ?? 0} - ${m.away_score ?? 0}</strong><span class="live-badge">● 比賽中</span>`;
@@ -1017,82 +1054,184 @@ function generateBracketPrediction(stage) {
   };
   const modelLabel = activeModel === 'l2' ? 'L2 Elo' : 'L1 FIFA';
   const rankField = getModelRankField();
+  const rankLabel = activeModel === 'l2' ? 'Elo' : 'FIFA';
 
-  // 簡單邏輯：各組前 2 名 + 8 支最佳第 3 名晉級 32 強
-  const groups = computeGroupPredictions();
-  // 各組前 2 名直接晉級（24 隊）
-  const top2 = groups.flatMap(g => g.rows.slice(0, 2).map((r, idx) => ({
-    ...getTeam(r.team),
-    ...r,
-    seed: idx === 0 ? `${g.group}1` : `${g.group}2`,
-    modelRank: r[rankField] || 999,
-    source: 'group_top2'
-  })));
-
-  // 最佳第 3 名取前 8 隊
-  const thirdPlaces = groups
-    .map(g => {
-      const r = g.rows[2];
-      if (!r) return null;
-      return {
-        ...getTeam(r.team),
-        ...r,
-        seed: `${g.group}3`,
-        modelRank: r[rankField] || 999,
-        source: 'best_third'
-      };
-    })
-    .filter(t => t && t.team)
-    .sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga))
-    .slice(0, 8);
-
-  const qualified = [...top2, ...thirdPlaces];
-
-  const pickByRank = (list, count) => {
-    const sorted = activeModel === 'l2'
-      ? list.slice().sort((a, b) => b.modelRank - a.modelRank) // Elo: higher is stronger
-      : list.slice().sort((a, b) => a.modelRank - b.modelRank); // FIFA: lower is stronger
-    return sorted.slice(0, count);
+  // === 新邏輯：從 matches_104 實際對戰組合渲染 ===
+  const stageMap = {
+    '32強': { ids: rangeIds(73, 88) },
+    '16強': { ids: rangeIds(89, 96) },
+    '8強': { ids: rangeIds(97, 100) },
+    '4強': { ids: rangeIds(101, 102) },
+    '冠亞季軍': { ids: rangeIds(103, 104) }
   };
 
-  let content = `<div class="prediction-stage-title">🔮 ${titles[stage]} <span style="color:var(--muted);font-size:0.85rem;">(${modelLabel})</span></div>`;
+  function getMatchesByIds(ids) {
+    return matches.filter(m => ids.includes(m.match_id));
+  }
 
-  if (stage === '32強') {
-    content += renderMatchList(qualified);
-  } else if (stage === '16強') {
-    content += renderMatchList(pickByRank(qualified, 16));
-  } else if (stage === '8強') {
-    content += renderMatchList(pickByRank(qualified, 8));
-  } else if (stage === '4強') {
-    content += renderMatchList(pickByRank(qualified, 4));
-  } else if (stage === '冠亞季軍') {
-    const top4 = pickByRank(qualified, 4);
-    const champion = top4[0];
-    const runnerUp = top4[1];
-    const third = top4[2];
-    const rankLabel = activeModel === 'l2' ? 'Elo' : 'FIFA';
-    const championProb = getBaseProbFromScore(champion);
-    const runnerUpProb = Math.max(5, Math.min(championProb - 5, getBaseProbFromScore(runnerUp)));
-    const thirdProb = Math.max(5, Math.min(runnerUpProb - 5, getBaseProbFromScore(third)));
-    content += `
-      <div class="prediction-bracket">
-        <div class="prediction-row" style="border-left:4px solid gold;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: champion.flag, name_zh: champion.team})}🏆 冠軍：${champion.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${champion[rankField] || champion.rank})</span></div>
-          <div class="prediction-prob">${championProb}%</div>
-        </div>
-        <div class="prediction-row" style="border-left:4px solid silver;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: runnerUp.flag, name_zh: runnerUp.team})}🥈 亞軍：${runnerUp.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${runnerUp[rankField] || runnerUp.rank})</span></div>
-          <div class="prediction-prob">${runnerUpProb}%</div>
-        </div>
-        <div class="prediction-row" style="border-left:4px solid #cd7f32;">
-          <div class="prediction-team">${getFlagHTML({flag_img: '', flag: third.flag, name_zh: third.team})}🥉 季軍：${third.team} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${third[rankField] || third.rank})</span></div>
-          <div class="prediction-prob">${thirdProb}%</div>
-        </div>
+  function getPredictedWinner(m) {
+    if (m.winner) return m.winner;
+    if (m.status === 'finished' && m.home_score != null && m.away_score != null) {
+      if (m.home_score > m.away_score) return m.home_team;
+      if (m.away_score > m.home_score) return m.away_team;
+    }
+    const p = m.prediction;
+    if (!p) return null;
+    const homeProb = p.home_win_prob || 0;
+    const awayProb = p.away_win_prob || 0;
+    const rawWinner = homeProb >= awayProb ? m.home_team : m.away_team;
+    // Recursively resolve placeholder names
+    return resolveTeamName(rawWinner);
+  }
+
+  function resolveTeamName(name) {
+    if (!name) return '待定';
+    // Already a real team name (not a placeholder)
+    const isPlaceholder = /^第\d+場(勝方|敗方)$/.test(String(name));
+    if (!isPlaceholder) return name;
+    const m1 = String(name).match(/^第(\d+)場勝方$/);
+    if (m1) {
+      const refId = parseInt(m1[1]);
+      const refMatch = matches.find(m => m.match_id === refId);
+      if (refMatch) return getPredictedWinner(refMatch) || '待定';
+      return '待定';
+    }
+    const m2 = String(name).match(/^第(\d+)場敗方$/);
+    if (m2) {
+      const refId = parseInt(m2[1]);
+      const refMatch = matches.find(m => m.match_id === refId);
+      if (refMatch) {
+        const winner = getPredictedWinner(refMatch);
+        if (winner) {
+          const resolvedHome = resolveTeamName(refMatch.home_team);
+          const resolvedAway = resolveTeamName(refMatch.away_team);
+          return winner === resolvedHome ? resolvedAway : resolvedHome;
+        }
+      }
+      return '待定';
+    }
+    return name;
+  }
+
+  function renderKnockoutMatchList(matchList) {
+    if (!matchList.length) return '<p>尚無資料</p>';
+    return `
+      <div class="prediction-list">
+        ${matchList.map(m => {
+          const homeName = resolveTeamName(m.home_team);
+          const awayName = resolveTeamName(m.away_team);
+          const homeInfo = getTeam(homeName);
+          const awayInfo = getTeam(awayName);
+          const finished = isMatchFinished(m);
+          const p = m.prediction;
+          let predWinner = null;
+          let predProb = 0;
+          if (finished) {
+            predWinner = m.winner || (m.home_score > m.away_score ? m.home_team : m.away_team);
+            predProb = 100;
+          } else if (p) {
+            predWinner = getPredictedWinner(m);
+            predProb = Math.max(p.home_win_prob || 0, p.away_win_prob || 0);
+          }
+          const homeIsWinner = predWinner === homeName;
+          const awayIsWinner = predWinner === awayName;
+          const scoreText = finished ? (m.home_score ?? 0) + ' - ' + (m.away_score ?? 0) : 'vs';
+          return `
+            <div class="prediction-row ko-match-row">
+              <div class="prediction-team" style="${homeIsWinner ? 'font-weight:bold;color:var(--accent);' : ''}">
+                ${getFlagHTML(homeInfo)}${homeName}
+                ${homeIsWinner ? ' ✅' : ''}
+                <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${homeInfo[rankField] || '-'})</span>
+              </div>
+              <div class="prediction-prob">${finished ? scoreText : (predProb > 0 ? predProb + '%' : '-')}</div>
+              <div class="prediction-team" style="${awayIsWinner ? 'font-weight:bold;color:var(--accent);' : ''}">
+                ${getFlagHTML(awayInfo)}${awayName}
+                ${awayIsWinner ? ' ✅' : ''}
+                <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${awayInfo[rankField] || '-'})</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     `;
   }
 
+  function renderChampionshipPrediction(matchList) {
+    const finalMatch = matchList.find(m => m.match_id === 104);
+    const thirdMatch = matchList.find(m => m.match_id === 103);
+    let champion = null, runnerUp = null, third = null;
+    if (finalMatch) {
+      const homeName = resolveTeamName(finalMatch.home_team);
+      const awayName = resolveTeamName(finalMatch.away_team);
+      const homeInfo = getTeam(homeName);
+      const awayInfo = getTeam(awayName);
+      const p = finalMatch.prediction;
+      if (p) {
+        const homeProb = p.home_win_prob || 0;
+        const awayProb = p.away_win_prob || 0;
+        if (homeProb >= awayProb) {
+          champion = { name: homeName, info: homeInfo, prob: homeProb };
+          runnerUp = { name: awayName, info: awayInfo, prob: awayProb };
+        } else {
+          champion = { name: awayName, info: awayInfo, prob: awayProb };
+          runnerUp = { name: homeName, info: homeInfo, prob: homeProb };
+        }
+      }
+    }
+    if (thirdMatch) {
+      const homeName = resolveTeamName(thirdMatch.home_team);
+      const awayName = resolveTeamName(thirdMatch.away_team);
+      const homeInfo = getTeam(homeName);
+      const awayInfo = getTeam(awayName);
+      const p = thirdMatch.prediction;
+      if (p) {
+        const homeProb = p.home_win_prob || 0;
+        const awayProb = p.away_win_prob || 0;
+        if (homeProb >= awayProb) {
+          third = { name: homeName, info: homeInfo, prob: homeProb };
+        } else {
+          third = { name: awayName, info: awayInfo, prob: awayProb };
+        }
+      }
+    }
+    if (!champion) return '<p>尚無決賽資料</p>';
+    return `
+      <div class="prediction-bracket">
+        <div class="prediction-row" style="border-left:4px solid gold;">
+          <div class="prediction-team">${getFlagHTML(champion.info)}🏆 冠軍：${champion.name} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${champion.info[rankField] || '-'})</span></div>
+          <div class="prediction-prob">${champion.prob}%</div>
+        </div>
+        <div class="prediction-row" style="border-left:4px solid silver;">
+          <div class="prediction-team">${getFlagHTML(runnerUp.info)}🥈 亞軍：${runnerUp.name} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${runnerUp.info[rankField] || '-'})</span></div>
+          <div class="prediction-prob">${runnerUp.prob}%</div>
+        </div>
+        ${third ? `
+        <div class="prediction-row" style="border-left:4px solid #cd7f32;">
+          <div class="prediction-team">${getFlagHTML(third.info)}🥉 季軍：${third.name} <span style="color:var(--muted);font-size:0.8rem;">(${rankLabel} ${third.info[rankField] || '-'})</span></div>
+          <div class="prediction-prob">${third.prob}%</div>
+        </div>` : ''}
+      </div>
+    `;
+  }
+
+  let content = `<div class="prediction-stage-title">🔮 ${titles[stage]} <span style="color:var(--muted);font-size:0.85rem;">(${modelLabel})</span></div>`;
+  const stageInfo = stageMap[stage];
+  if (!stageInfo) return content + '<p>未知階段</p>';
+  const stageMatches = getMatchesByIds(stageInfo.ids);
+  if (stage === '冠亞季軍') {
+    content += renderChampionshipPrediction(stageMatches);
+  } else {
+    content += renderKnockoutMatchList(stageMatches);
+  }
+
   return content;
+}
+
+// Helper: generate array of match IDs [start, end] inclusive
+function rangeIds(start, end) {
+  const arr = [];
+  for (let i = start; i <= end; i++) arr.push(i);
+  return arr;
 }
 
 function renderMatchList(teamsList) {
@@ -1130,8 +1269,10 @@ function formatPredictionCell(m) {
   let summary = '';
   let spanClass = 'pred-pre';
   if (m.status === 'finished') {
-    const isHit = p.hit === true || m.hit === true;
-    summary = isHit ? `✅ 命中 (${predictedLabel} ${probValue}%)` : `❌ 未命中`;
+    // 統一用融合機率最高方向 vs 實際結果判定，不依賴 p.hit（避免 rolling_prediction 不寫 hit 導致誤判）
+    const actualOutcome = getMatchOutcome(m);
+    const isHit = actualOutcome !== null && predicted === actualOutcome;
+    summary = isHit ? `✅ 命中 (${predictedLabel} ${probValue}%)` : `❌ 未命中 (${predictedLabel} vs 實際${{home:'主勝',draw:'和局',away:'客勝'}[actualOutcome]||'?'})`;
     spanClass = isHit ? 'pred-hit' : 'pred-miss';
   } else {
     summary = `🔮 ${predictedLabel} ${probValue}%`;
@@ -1153,49 +1294,191 @@ function formatPredictionCell(m) {
 }
 
 function renderMatches() {
-  const tbody = document.getElementById('match-tbody');
-  const stageFilter = document.getElementById('stage-filter').value;
-  const groupFilter = document.getElementById('group-filter').value;
-  const search = document.getElementById('search').value.toLowerCase();
+  // 先呼叫收合模組初始化，再渲染表格
+  setupStageCollapsible();
+}
 
-  const filtered = matches.filter(m => {
-    if (stageFilter && m.stage !== stageFilter) return false;
-    if (groupFilter && m.group !== groupFilter) return false;
-    if (search) {
-      const text = `${m.home_team} ${m.away_team} ${m.city} ${m.group || ''}`.toLowerCase();
-      return text.includes(search);
+// ========== 階段收合功能 ==========
+let stageCollapsibleState = null;
+
+function setupStageCollapsible() {
+  const toggleBtn = document.getElementById('toggle-group-stage');
+  const tableContainer = document.getElementById('match-table-container');
+  const root = document.getElementById('stage-modals-root');
+  if (!toggleBtn || !tableContainer || !root) return;
+
+  // 各階段收合狀態：小組賽預設收攏，32 強預設展開
+  const collapsed = {
+    '小組賽': true,
+    '32強': false,
+    '16強': true,
+    '8強': true,
+    '4強': true,
+    '季軍戰': true,
+    '決賽': true
+  };
+
+  // Data stage values (from matches JSON) → UI key (Chinese) mapping
+  const dataStageToKey = {
+    '小組賽': '小組賽',
+    '32強': '32強',
+    'round_of_16': '16強',
+    'quarterfinal': '8強',
+    'semifinal': '4強',
+    'third_place': '季軍戰',
+    'final': '決賽'
+  };
+
+  // Reverse mapping: UI key → data stage value
+  const keyToDataStage = {};
+  for (const [dataStage, key] of Object.entries(dataStageToKey)) {
+    keyToDataStage[key] = dataStage;
+  }
+
+  // Helper to obtain matches for a given UI stage key
+  function getMatchesByStage(stageKey) {
+    const dataStage = keyToDataStage[stageKey] || stageKey;
+    return matches.filter(m => m.stage === dataStage);
+  }
+
+  const stageLabels = {
+    '32強': '32 強', '16強': '16 強', '8強': '8 強',
+    '4強': '4 強', '季軍戰': '季軍戰', '決賽': '決賽'
+  };
+
+  function getStageLabel(stage) {
+    return stageLabels[stage] || stage;
+  }
+
+  function getNextMatchInfo(stage) {
+    const stageMatches = getMatchesByStage(stage);
+    const next = stageMatches.find(m => !isMatchFinished(m));
+    if (!next) {
+      const last = stageMatches[stageMatches.length - 1];
+      return last ? { text: `最後一場：${last.date} ${last.time_taiwan}`, finished: true } : { text: '無賽程', finished: true };
     }
-    return true;
+    return { text: `下一場：${next.date} ${next.time_taiwan}`, finished: false };
+  }
+
+  function buildMatchRows(matchList) {
+    return matchList.map((m, index) => {
+      const finished = isMatchFinished(m);
+      const live = isMatchLive(m);
+      const score = finished || live ? `${m.home_score ?? 0} - ${m.away_score ?? 0}` : '-';
+      const pred = m.prediction ? formatPredictionCell(m) : '-';
+      const home = getTeam(m.home_team);
+      const away = getTeam(m.away_team);
+      const rowClass = (index % 2 === 0 ? 'odd' : 'even') + (finished ? ' finished' : '') + (live ? ' live' : '');
+      return `
+        <tr class="${rowClass}" data-match-id="${m.match_id}" id="match-row-${m.match_id}">
+          <td title="點擊查看預測歷史">${m.match_id}</td>
+          <td>${m.date}</td>
+          <td>${m.time_taiwan}</td>
+          <td>${m.stage}</td>
+          <td>${m.group || '-'}</td>
+          <td><span class="team-name">${getFlagHTML(home)}${m.home_team}</span></td>
+          <td class="score ${live ? 'live' : ''}">${score}</td>
+          <td><span class="team-name">${getFlagHTML(away)}${m.away_team}</span></td>
+          <td>${m.city}</td>
+          <td class="prediction" title="點擊查看預測歷史">${pred}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function buildStageCard(stage) {
+    const count = getMatchesByStage(stage).length;
+    const info = getNextMatchInfo(stage);
+    const label = getStageLabel(stage);
+    const isCollapsed = collapsed[stage];
+    return `
+      <div class="stage-summary" data-stage="${stage}">
+        <div class="stage-summary-row">
+          <button class="stage-summary-toggle" data-stage="${stage}">
+            ${isCollapsed ? '▶️' : '🔽'} ${label}（${count} 場）
+          </button>
+          <span class="stage-summary-next">${info.text}</span>
+        </div>
+        <div class="stage-summary-content ${isCollapsed ? 'hidden' : ''}" data-stage-content="${stage}">
+          ${isCollapsed ? '' : `<table class="match-table"><thead><tr><th>場次</th><th>日期</th><th>台灣時間</th><th>階段</th><th>組別</th><th>主隊</th><th>比分</th><th>客隊</th><th>城市</th><th>預測</th></tr></thead><tbody>${buildMatchRows(getMatchesByStage(stage))}</tbody></table>`}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderGroupStageTable() {
+    const tbody = document.getElementById('match-tbody');
+    if (!tbody) return;
+    if (collapsed['小組賽']) {
+      tbody.innerHTML = '';
+      return;
+    }
+    const groupMatches = matches.filter(m => m.stage === '小組賽');
+    tbody.innerHTML = buildMatchRows(groupMatches);
+  }
+
+  function renderAllStageCards() {
+    root.innerHTML = Object.keys(collapsed)
+      .filter(s => s !== '小組賽')
+      .map(stage => buildStageCard(stage))
+      .join('');
+  }
+
+  function toggleStage(stage) {
+    collapsed[stage] = !collapsed[stage];
+    if (stage === '小組賽') {
+      tableContainer.classList.toggle('stage-collapsed', collapsed[stage]);
+      updateGroupStageButton();
+      renderGroupStageTable();
+    } else {
+      const card = root.querySelector(`[data-stage="${stage}"]`);
+      if (!card) return;
+      const btn = card.querySelector('.stage-summary-toggle');
+      const content = card.querySelector(`[data-stage-content="${stage}"]`);
+      const label = getStageLabel(stage);
+      const count = getMatchesByStage(stage).length;
+      if (btn) btn.innerHTML = `${collapsed[stage] ? '▶️' : '🔽'} ${label}（${count} 場）`;
+      if (content) {
+        content.classList.toggle('hidden', collapsed[stage]);
+        if (!collapsed[stage]) {
+          content.innerHTML = `<table class="match-table"><thead><tr><th>場次</th><th>日期</th><th>台灣時間</th><th>階段</th><th>組別</th><th>主隊</th><th>比分</th><th>客隊</th><th>城市</th><th>預測</th></tr></thead><tbody>${buildMatchRows(getMatchesByStage(stage))}</tbody></table>`;
+        }
+      }
+    }
+  }
+
+  function updateGroupStageButton() {
+    const isCollapsed = collapsed['小組賽'];
+    toggleBtn.textContent = isCollapsed ? '▶️ 展開小組賽' : '🔽 收攏小組賽';
+    toggleBtn.setAttribute('data-collapsed', String(isCollapsed));
+  }
+
+  // 綁定事件
+  toggleBtn.addEventListener('click', () => toggleStage('小組賽'));
+
+  root.addEventListener('click', (e) => {
+    const btn = e.target.closest('.stage-summary-toggle');
+    if (!btn) return;
+    const stage = btn.dataset.stage;
+    if (stage) toggleStage(stage);
   });
 
-  tbody.innerHTML = filtered.map((m, index) => {
-    const finished = isMatchFinished(m);
-    const live = isMatchLive(m);
-    const score = finished || live
-      ? `${m.home_score ?? 0} - ${m.away_score ?? 0}`
-      : '-';
-    const pred = m.prediction
-      ? formatPredictionCell(m)
-      : '-';
-    const home = getTeam(m.home_team);
-    const away = getTeam(m.away_team);
-    const rowClass = (index % 2 === 0 ? 'odd' : 'even') + (finished ? ' finished' : '') + (live ? ' live' : '');
+  root.addEventListener('click', (e) => {
+    const cell = e.target.closest('td.prediction, td:first-child');
+    if (!cell) return;
+    const row = cell.closest('tr');
+    if (!row) return;
+    const matchId = Number(row.dataset.matchId);
+    if (matchId) showPredictionHistory(matchId);
+  });
 
-    return `
-      <tr class="${rowClass}" data-match-id="${m.match_id}" id="match-row-${m.match_id}">
-        <td title="點擊查看預測歷史">${m.match_id}</td>
-        <td>${m.date}</td>
-        <td>${m.time_taiwan}</td>
-        <td>${m.stage}</td>
-        <td>${m.group || '-'}</td>
-        <td><span class="team-name">${getFlagHTML(home)}${m.home_team}</span></td>
-        <td class="score ${live ? 'live' : ''}">${score}</td>
-        <td><span class="team-name">${getFlagHTML(away)}${m.away_team}</span></td>
-        <td>${m.city}</td>
-        <td class="prediction" title="點擊查看預測歷史">${pred}</td>
-      </tr>
-    `;
-  }).join('');
+  // 初始渲染
+  tableContainer.classList.add('stage-collapsed');
+  renderGroupStageTable();
+  renderAllStageCards();
+  updateGroupStageButton();
+
+  stageCollapsibleState = { collapsed, toggleStage, renderGroupStageTable, renderAllStageCards };
 }
 
 function findLatestMatchId() {

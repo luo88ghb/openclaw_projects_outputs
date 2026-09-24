@@ -1,28 +1,28 @@
 {
   "team_vectors": {
     "墨西哥": {
-      "matches_played": 8,
-      "wins": 8,
-      "draws": 0,
+      "matches_played": 14,
+      "wins": 13,
+      "draws": 1,
       "losses": 0,
-      "goals_for": 15,
-      "goals_against": 0,
-      "attack_score": 60.5,
-      "defense_score": 74.0,
-      "form_score": 100.0,
-      "overall": 78.2
+      "goals_for": 26,
+      "goals_against": 1,
+      "attack_score": 68.0,
+      "defense_score": 90.5,
+      "form_score": 95.71428571428572,
+      "overall": 84.7
     },
     "南非": {
-      "matches_played": 8,
+      "matches_played": 10,
       "wins": 1,
       "draws": 2,
-      "losses": 5,
+      "losses": 7,
       "goals_for": 3,
-      "goals_against": 12,
-      "attack_score": 42.5,
-      "defense_score": 56.0,
-      "form_score": 47.5,
-      "overall": 48.7
+      "goals_against": 14,
+      "attack_score": 39.5,
+      "defense_score": 59.0,
+      "form_score": 46.0,
+      "overall": 48.2
     },
     "沙烏地阿拉伯": {
       "matches_played": 9,
@@ -48,18 +48,6 @@
       "form_score": 40.0,
       "overall": 48.2
     },
-    "韓國": {
-      "matches_played": 2,
-      "wins": 2,
-      "draws": 0,
-      "losses": 0,
-      "goals_for": 4,
-      "goals_against": 2,
-      "attack_score": 53.0,
-      "defense_score": 53.0,
-      "form_score": 100.0,
-      "overall": 68.7
-    },
     "捷克": {
       "matches_played": 6,
       "wins": 0,
@@ -73,52 +61,40 @@
       "overall": 46.7
     },
     "加拿大": {
-      "matches_played": 7,
-      "wins": 2,
+      "matches_played": 10,
+      "wins": 4,
       "draws": 4,
-      "losses": 1,
-      "goals_for": 17,
-      "goals_against": 6,
-      "attack_score": 65.0,
-      "defense_score": 62.0,
-      "form_score": 57.14285714285714,
-      "overall": 61.4
-    },
-    "波士尼亞與赫塞哥維納": {
-      "matches_played": 2,
-      "wins": 0,
-      "draws": 2,
-      "losses": 0,
-      "goals_for": 2,
-      "goals_against": 2,
-      "attack_score": 50.0,
-      "defense_score": 53.0,
-      "form_score": 40.0,
-      "overall": 47.7
+      "losses": 2,
+      "goals_for": 19,
+      "goals_against": 9,
+      "attack_score": 63.5,
+      "defense_score": 66.5,
+      "form_score": 64.0,
+      "overall": 64.7
     },
     "美國": {
-      "matches_played": 7,
-      "wins": 6,
+      "matches_played": 8,
+      "wins": 7,
       "draws": 1,
       "losses": 0,
-      "goals_for": 22,
+      "goals_for": 23,
       "goals_against": 6,
       "attack_score": 72.5,
-      "defense_score": 62.0,
-      "form_score": 91.42857142857142,
-      "overall": 75.3
+      "defense_score": 65.0,
+      "form_score": 92.5,
+      "overall": 76.7
     },
     "巴拉圭": {
-      "matches_played": 7,
+      "matches_played": 10,
       "wins": 2,
-      "draws": 1,
-      "losses": 4,
-      "goals_for": 6,
-      "goals_against": 16,
-      "attack_score": 48.5,
-      "defense_score": 47.0,
-      "form_score": 57.14285714285714,
-      "overall": 50.9
+      "draws": 3,
+      "losses": 5,
+      "goals_for": 8,
+      "goals_against": 19,
+      "attack_score": 47.0,
+      "defense_score": 51.5,
+      "form_score": 52.0,
+      "overall": 50.2
     },
     "卡達": {
       "matches_played": 7,
@@ -133,40 +109,40 @@
       "overall": 43.2
     },
     "瑞士": {
-      "matches_played": 7,
-      "wins": 3,
-      "draws": 4,
-      "losses": 0,
-      "goals_for": 14,
-      "goals_against": 7,
-      "attack_score": 60.5,
-      "defense_score": 60.5,
-      "form_score": 65.71428571428571,
-      "overall": 62.2
+      "matches_played": 12,
+      "wins": 4,
+      "draws": 6,
+      "losses": 2,
+      "goals_for": 17,
+      "goals_against": 13,
+      "attack_score": 57.5,
+      "defense_score": 66.5,
+      "form_score": 60.0,
+      "overall": 61.3
     },
     "巴西": {
-      "matches_played": 7,
-      "wins": 3,
-      "draws": 4,
-      "losses": 0,
-      "goals_for": 13,
-      "goals_against": 4,
-      "attack_score": 59.0,
-      "defense_score": 65.0,
-      "form_score": 65.71428571428571,
-      "overall": 63.2
+      "matches_played": 10,
+      "wins": 4,
+      "draws": 5,
+      "losses": 1,
+      "goals_for": 15,
+      "goals_against": 6,
+      "attack_score": 57.5,
+      "defense_score": 71.0,
+      "form_score": 64.0,
+      "overall": 64.2
     },
     "摩洛哥": {
-      "matches_played": 7,
-      "wins": 2,
-      "draws": 5,
-      "losses": 0,
-      "goals_for": 8,
-      "goals_against": 6,
-      "attack_score": 51.5,
-      "defense_score": 62.0,
-      "form_score": 57.14285714285714,
-      "overall": 56.9
+      "matches_played": 11,
+      "wins": 3,
+      "draws": 7,
+      "losses": 1,
+      "goals_for": 13,
+      "goals_against": 10,
+      "attack_score": 53.0,
+      "defense_score": 68.0,
+      "form_score": 56.36363636363636,
+      "overall": 59.1
     },
     "海地": {
       "matches_played": 7,
@@ -193,16 +169,16 @@
       "overall": 61.1
     },
     "澳洲": {
-      "matches_played": 7,
+      "matches_played": 8,
       "wins": 4,
-      "draws": 1,
+      "draws": 2,
       "losses": 2,
-      "goals_for": 8,
-      "goals_against": 4,
+      "goals_for": 9,
+      "goals_against": 5,
       "attack_score": 51.5,
-      "defense_score": 65.0,
-      "form_score": 74.28571428571428,
-      "overall": 63.6
+      "defense_score": 66.5,
+      "form_score": 70.0,
+      "overall": 62.7
     },
     "土耳其": {
       "matches_played": 6,
@@ -217,16 +193,16 @@
       "overall": 45.7
     },
     "德國": {
-      "matches_played": 6,
+      "matches_played": 8,
       "wins": 5,
-      "draws": 1,
+      "draws": 3,
       "losses": 0,
-      "goals_for": 31,
-      "goals_against": 6,
+      "goals_for": 33,
+      "goals_against": 8,
       "attack_score": 87.5,
-      "defense_score": 59.0,
-      "form_score": 90.0,
-      "overall": 78.8
+      "defense_score": 62.0,
+      "form_score": 77.5,
+      "overall": 75.7
     },
     "庫拉索": {
       "matches_played": 6,
@@ -241,64 +217,64 @@
       "overall": 37.2
     },
     "荷蘭": {
-      "matches_played": 7,
+      "matches_played": 9,
       "wins": 3,
-      "draws": 4,
+      "draws": 6,
       "losses": 0,
-      "goals_for": 21,
-      "goals_against": 11,
+      "goals_for": 23,
+      "goals_against": 13,
       "attack_score": 71.0,
-      "defense_score": 54.5,
-      "form_score": 65.71428571428571,
-      "overall": 63.7
+      "defense_score": 57.5,
+      "form_score": 60.0,
+      "overall": 62.8
     },
     "日本": {
-      "matches_played": 8,
-      "wins": 3,
+      "matches_played": 10,
+      "wins": 4,
       "draws": 5,
-      "losses": 0,
-      "goals_for": 19,
-      "goals_against": 9,
+      "losses": 1,
+      "goals_for": 21,
+      "goals_against": 11,
       "attack_score": 66.5,
-      "defense_score": 60.5,
-      "form_score": 62.5,
-      "overall": 63.2
+      "defense_score": 63.5,
+      "form_score": 64.0,
+      "overall": 64.7
     },
     "象牙海岸": {
-      "matches_played": 6,
+      "matches_played": 8,
       "wins": 5,
       "draws": 0,
-      "losses": 1,
-      "goals_for": 6,
-      "goals_against": 2,
+      "losses": 3,
+      "goals_for": 8,
+      "goals_against": 6,
       "attack_score": 50.0,
       "defense_score": 65.0,
-      "form_score": 90.0,
-      "overall": 68.3
+      "form_score": 77.5,
+      "overall": 64.2
     },
     "厄瓜多": {
-      "matches_played": 6,
+      "matches_played": 12,
       "wins": 0,
-      "draws": 2,
-      "losses": 4,
-      "goals_for": 1,
-      "goals_against": 5,
-      "attack_score": 42.5,
-      "defense_score": 60.5,
+      "draws": 3,
+      "losses": 9,
+      "goals_for": 2,
+      "goals_against": 16,
+      "attack_score": 35.0,
+      "defense_score": 62.0,
       "form_score": 40.0,
-      "overall": 47.7
+      "overall": 45.7
     },
     "瑞典": {
-      "matches_played": 6,
+      "matches_played": 9,
       "wins": 3,
       "draws": 1,
-      "losses": 2,
+      "losses": 5,
       "goals_for": 18,
-      "goals_against": 14,
-      "attack_score": 68.0,
-      "defense_score": 47.0,
-      "form_score": 70.0,
-      "overall": 61.7
+      "goals_against": 23,
+      "attack_score": 63.5,
+      "defense_score": 42.5,
+      "form_score": 60.0,
+      "overall": 55.3
     },
     "突尼西亞": {
       "matches_played": 8,
@@ -313,52 +289,52 @@
       "overall": 36.7
     },
     "西班牙": {
-      "matches_played": 7,
-      "wins": 3,
+      "matches_played": 10,
+      "wins": 6,
       "draws": 4,
       "losses": 0,
-      "goals_for": 10,
-      "goals_against": 1,
-      "attack_score": 54.5,
-      "defense_score": 69.5,
-      "form_score": 65.71428571428571,
-      "overall": 63.2
+      "goals_for": 17,
+      "goals_against": 2,
+      "attack_score": 60.5,
+      "defense_score": 77.0,
+      "form_score": 76.0,
+      "overall": 71.2
     },
     "維德角": {
-      "matches_played": 6,
+      "matches_played": 7,
       "wins": 0,
       "draws": 6,
-      "losses": 0,
-      "goals_for": 3,
-      "goals_against": 3,
-      "attack_score": 45.5,
-      "defense_score": 63.5,
+      "losses": 1,
+      "goals_for": 5,
+      "goals_against": 6,
+      "attack_score": 47.0,
+      "defense_score": 62.0,
       "form_score": 40.0,
       "overall": 49.7
     },
     "比利時": {
-      "matches_played": 6,
+      "matches_played": 8,
       "wins": 1,
-      "draws": 5,
-      "losses": 0,
-      "goals_for": 7,
-      "goals_against": 4,
-      "attack_score": 51.5,
+      "draws": 6,
+      "losses": 1,
+      "goals_for": 10,
+      "goals_against": 8,
+      "attack_score": 53.0,
       "defense_score": 62.0,
-      "form_score": 50.0,
-      "overall": 54.5
+      "form_score": 47.5,
+      "overall": 54.2
     },
     "埃及": {
-      "matches_played": 6,
+      "matches_played": 9,
       "wins": 1,
-      "draws": 5,
-      "losses": 0,
-      "goals_for": 8,
-      "goals_against": 6,
-      "attack_score": 53.0,
+      "draws": 7,
+      "losses": 1,
+      "goals_for": 13,
+      "goals_against": 12,
+      "attack_score": 56.0,
       "defense_score": 59.0,
-      "form_score": 50.0,
-      "overall": 54.0
+      "form_score": 46.666666666666664,
+      "overall": 53.9
     },
     "伊朗": {
       "matches_played": 5,
@@ -396,77 +372,29 @@
       "form_score": 64.0,
       "overall": 56.7
     },
-    "附加賽勝者A": {
-      "matches_played": 1,
-      "wins": 0,
-      "draws": 0,
-      "losses": 1,
-      "goals_for": 1,
-      "goals_against": 2,
-      "attack_score": 50.0,
-      "defense_score": 50.0,
-      "form_score": 40.0,
-      "overall": 46.7
-    },
-    "附加賽勝者B": {
-      "matches_played": 1,
-      "wins": 0,
-      "draws": 1,
-      "losses": 0,
-      "goals_for": 1,
-      "goals_against": 1,
-      "attack_score": 50.0,
-      "defense_score": 51.5,
-      "form_score": 40.0,
-      "overall": 47.2
-    },
-    "附加賽勝者C": {
-      "matches_played": 1,
-      "wins": 0,
-      "draws": 0,
-      "losses": 1,
-      "goals_for": 0,
-      "goals_against": 2,
-      "attack_score": 48.5,
-      "defense_score": 50.0,
-      "form_score": 40.0,
-      "overall": 46.2
-    },
-    "附加賽勝者D": {
-      "matches_played": 1,
-      "wins": 1,
-      "draws": 0,
-      "losses": 0,
-      "goals_for": 5,
-      "goals_against": 1,
-      "attack_score": 56.0,
-      "defense_score": 51.5,
-      "form_score": 100.0,
-      "overall": 69.2
-    },
     "法國": {
-      "matches_played": 5,
-      "wins": 5,
+      "matches_played": 12,
+      "wins": 10,
       "draws": 0,
-      "losses": 0,
-      "goals_for": 14,
-      "goals_against": 3,
-      "attack_score": 63.5,
-      "defense_score": 60.5,
-      "form_score": 100.0,
-      "overall": 74.7
+      "losses": 2,
+      "goals_for": 30,
+      "goals_against": 11,
+      "attack_score": 77.0,
+      "defense_score": 69.5,
+      "form_score": 90.0,
+      "overall": 78.8
     },
     "塞內加爾": {
-      "matches_played": 5,
+      "matches_played": 6,
       "wins": 1,
-      "draws": 0,
+      "draws": 1,
       "losses": 4,
-      "goals_for": 9,
-      "goals_against": 10,
-      "attack_score": 56.0,
+      "goals_for": 11,
+      "goals_against": 12,
+      "attack_score": 57.5,
       "defense_score": 50.0,
-      "form_score": 52.0,
-      "overall": 52.7
+      "form_score": 50.0,
+      "overall": 52.5
     },
     "伊拉克": {
       "matches_played": 5,
@@ -481,52 +409,52 @@
       "overall": 41.7
     },
     "挪威": {
-      "matches_played": 5,
-      "wins": 4,
-      "draws": 0,
-      "losses": 1,
-      "goals_for": 13,
-      "goals_against": 8,
-      "attack_score": 62.0,
-      "defense_score": 53.0,
-      "form_score": 88.0,
-      "overall": 67.7
+      "matches_played": 10,
+      "wins": 6,
+      "draws": 1,
+      "losses": 3,
+      "goals_for": 19,
+      "goals_against": 14,
+      "attack_score": 63.5,
+      "defense_score": 59.0,
+      "form_score": 76.0,
+      "overall": 66.2
     },
     "阿根廷": {
-      "matches_played": 5,
-      "wins": 5,
-      "draws": 0,
+      "matches_played": 11,
+      "wins": 10,
+      "draws": 1,
       "losses": 0,
-      "goals_for": 12,
-      "goals_against": 1,
-      "attack_score": 60.5,
-      "defense_score": 63.5,
-      "form_score": 100.0,
-      "overall": 74.7
+      "goals_for": 28,
+      "goals_against": 10,
+      "attack_score": 75.5,
+      "defense_score": 68.0,
+      "form_score": 94.54545454545455,
+      "overall": 79.3
     },
     "阿爾及利亞": {
-      "matches_played": 5,
+      "matches_played": 6,
       "wins": 2,
       "draws": 1,
-      "losses": 2,
+      "losses": 3,
       "goals_for": 6,
-      "goals_against": 10,
-      "attack_score": 51.5,
-      "defense_score": 50.0,
-      "form_score": 64.0,
-      "overall": 55.2
+      "goals_against": 11,
+      "attack_score": 50.0,
+      "defense_score": 51.5,
+      "form_score": 60.0,
+      "overall": 53.8
     },
     "奧地利": {
-      "matches_played": 5,
+      "matches_played": 6,
       "wins": 2,
       "draws": 1,
-      "losses": 2,
+      "losses": 3,
       "goals_for": 8,
-      "goals_against": 8,
-      "attack_score": 54.5,
-      "defense_score": 53.0,
-      "form_score": 64.0,
-      "overall": 57.2
+      "goals_against": 11,
+      "attack_score": 53.0,
+      "defense_score": 51.5,
+      "form_score": 60.0,
+      "overall": 54.8
     },
     "約旦": {
       "matches_played": 5,
@@ -541,64 +469,64 @@
       "overall": 45.7
     },
     "葡萄牙": {
-      "matches_played": 5,
-      "wins": 2,
+      "matches_played": 6,
+      "wins": 3,
       "draws": 3,
       "losses": 0,
-      "goals_for": 10,
-      "goals_against": 2,
-      "attack_score": 57.5,
-      "defense_score": 62.0,
-      "form_score": 64.0,
-      "overall": 61.2
+      "goals_for": 12,
+      "goals_against": 3,
+      "attack_score": 59.0,
+      "defense_score": 63.5,
+      "form_score": 70.0,
+      "overall": 64.2
     },
     "剛果民主共和國": {
-      "matches_played": 4,
+      "matches_played": 8,
       "wins": 0,
       "draws": 2,
-      "losses": 2,
-      "goals_for": 2,
-      "goals_against": 4,
+      "losses": 6,
+      "goals_for": 6,
+      "goals_against": 12,
       "attack_score": 47.0,
       "defense_score": 56.0,
       "form_score": 40.0,
       "overall": 47.7
     },
     "英格蘭": {
-      "matches_played": 4,
-      "wins": 3,
-      "draws": 1,
-      "losses": 0,
-      "goals_for": 10,
-      "goals_against": 4,
-      "attack_score": 59.0,
-      "defense_score": 56.0,
-      "form_score": 85.0,
-      "overall": 66.7
-    },
-    "克羅埃西亞": {
-      "matches_played": 4,
-      "wins": 2,
-      "draws": 0,
-      "losses": 2,
-      "goals_for": 7,
-      "goals_against": 9,
-      "attack_score": 54.5,
-      "defense_score": 48.5,
-      "form_score": 70.0,
-      "overall": 57.7
-    },
-    "迦納": {
-      "matches_played": 4,
-      "wins": 2,
+      "matches_played": 12,
+      "wins": 10,
       "draws": 1,
       "losses": 1,
+      "goals_for": 29,
+      "goals_against": 16,
+      "attack_score": 75.5,
+      "defense_score": 62.0,
+      "form_score": 90.0,
+      "overall": 75.8
+    },
+    "克羅埃西亞": {
+      "matches_played": 5,
+      "wins": 2,
+      "draws": 0,
+      "losses": 3,
+      "goals_for": 8,
+      "goals_against": 11,
+      "attack_score": 54.5,
+      "defense_score": 48.5,
+      "form_score": 64.0,
+      "overall": 55.7
+    },
+    "迦納": {
+      "matches_played": 5,
+      "wins": 2,
+      "draws": 1,
+      "losses": 2,
       "goals_for": 3,
-      "goals_against": 2,
-      "attack_score": 48.5,
-      "defense_score": 59.0,
-      "form_score": 70.0,
-      "overall": 59.2
+      "goals_against": 3,
+      "attack_score": 47.0,
+      "defense_score": 60.5,
+      "form_score": 64.0,
+      "overall": 57.2
     },
     "巴拿馬": {
       "matches_played": 4,
@@ -625,28 +553,28 @@
       "overall": 47.7
     },
     "哥倫比亞": {
-      "matches_played": 4,
-      "wins": 3,
-      "draws": 1,
+      "matches_played": 7,
+      "wins": 4,
+      "draws": 3,
       "losses": 0,
-      "goals_for": 7,
+      "goals_for": 8,
       "goals_against": 2,
-      "attack_score": 54.5,
-      "defense_score": 59.0,
-      "form_score": 85.0,
-      "overall": 66.2
+      "attack_score": 51.5,
+      "defense_score": 68.0,
+      "form_score": 74.28571428571428,
+      "overall": 64.6
     },
     "波赫": {
-      "matches_played": 4,
+      "matches_played": 5,
       "wins": 1,
       "draws": 1,
-      "losses": 2,
+      "losses": 3,
       "goals_for": 6,
-      "goals_against": 10,
-      "attack_score": 53.0,
-      "defense_score": 47.0,
-      "form_score": 55.0,
-      "overall": 51.7
+      "goals_against": 11,
+      "attack_score": 51.5,
+      "defense_score": 48.5,
+      "form_score": 52.0,
+      "overall": 50.7
     }
   },
   "player_vectors": {},
@@ -1442,6 +1370,374 @@
       "home_score": 1,
       "away_score": 2,
       "recorded_at": "2026-06-28T12:00:11.627108+08:00"
+    },
+    {
+      "match_id": 74,
+      "date": "2026-06-30",
+      "stage": "32強",
+      "group": null,
+      "home_team": "德國",
+      "away_team": "巴拉圭",
+      "home_score": 1,
+      "away_score": 1,
+      "extra_time": true,
+      "penalty_home": 3,
+      "penalty_away": 4,
+      "winner": "巴拉圭",
+      "recorded_at": "2026-07-01T15:59:05.422092+08:00"
+    },
+    {
+      "match_id": 75,
+      "date": "2026-06-30",
+      "stage": "32強",
+      "group": null,
+      "home_team": "荷蘭",
+      "away_team": "摩洛哥",
+      "home_score": 1,
+      "away_score": 1,
+      "extra_time": true,
+      "penalty_home": 2,
+      "penalty_away": 3,
+      "winner": "摩洛哥",
+      "recorded_at": "2026-07-01T15:59:07.110809+08:00"
+    },
+    {
+      "match_id": 82,
+      "date": "2026-07-02",
+      "stage": "32強",
+      "group": null,
+      "home_team": "比利時",
+      "away_team": "塞內加爾",
+      "home_score": 2,
+      "away_score": 2,
+      "recorded_at": "2026-07-02T06:15:07.223311+08:00"
+    },
+    {
+      "match_id": 81,
+      "date": "2026-07-02",
+      "stage": "32強",
+      "group": null,
+      "home_team": "美國",
+      "away_team": "波赫",
+      "home_score": 1,
+      "away_score": 0,
+      "recorded_at": "2026-07-02T10:00:01.864749+08:00"
+    },
+    {
+      "match_id": 78,
+      "date": "2026-07-01",
+      "stage": "32強",
+      "group": null,
+      "home_team": "法國",
+      "away_team": "瑞典",
+      "home_score": 3,
+      "away_score": 0,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "法國",
+      "recorded_at": "2026-07-02T11:20:57.586151+08:00"
+    },
+    {
+      "match_id": 80,
+      "date": "2026-07-02",
+      "stage": "32強",
+      "group": null,
+      "home_team": "英格蘭",
+      "away_team": "剛果民主共和國",
+      "home_score": 2,
+      "away_score": 1,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "英格蘭",
+      "recorded_at": "2026-07-02T11:20:57.706681+08:00"
+    },
+    {
+      "match_id": 73,
+      "date": "2026-06-29",
+      "stage": "32強",
+      "group": null,
+      "home_team": "南非",
+      "away_team": "加拿大",
+      "home_score": 0,
+      "away_score": 1,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "加拿大",
+      "recorded_at": "2026-07-02T11:22:43.347462+08:00"
+    },
+    {
+      "match_id": 76,
+      "date": "2026-06-30",
+      "stage": "32強",
+      "group": null,
+      "home_team": "巴西",
+      "away_team": "日本",
+      "home_score": 2,
+      "away_score": 1,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "巴西",
+      "recorded_at": "2026-07-02T11:22:43.374025+08:00"
+    },
+    {
+      "match_id": 77,
+      "date": "2026-07-01",
+      "stage": "32強",
+      "group": null,
+      "home_team": "象牙海岸",
+      "away_team": "挪威",
+      "home_score": 1,
+      "away_score": 2,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "挪威",
+      "recorded_at": "2026-07-02T11:22:43.397226+08:00"
+    },
+    {
+      "match_id": 79,
+      "date": "2026-07-01",
+      "stage": "32強",
+      "group": null,
+      "home_team": "墨西哥",
+      "away_team": "厄瓜多",
+      "home_score": 2,
+      "away_score": 0,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "墨西哥",
+      "recorded_at": "2026-07-02T11:54:39.701334+08:00"
+    },
+    {
+      "match_id": 84,
+      "date": "2026-07-03",
+      "stage": "32強",
+      "group": null,
+      "home_team": "西班牙",
+      "away_team": "奧地利",
+      "home_score": 3,
+      "away_score": 0,
+      "recorded_at": "2026-07-03T06:18:09.521805+08:00"
+    },
+    {
+      "match_id": 83,
+      "date": "2026-07-03",
+      "stage": "32強",
+      "group": null,
+      "home_team": "葡萄牙",
+      "away_team": "克羅埃西亞",
+      "home_score": 2,
+      "away_score": 1,
+      "recorded_at": "2026-07-03T09:20:07.232257+08:00"
+    },
+    {
+      "match_id": 85,
+      "date": "2026-07-03",
+      "stage": "32強",
+      "group": null,
+      "home_team": "瑞士",
+      "away_team": "阿爾及利亞",
+      "home_score": 1,
+      "away_score": 0,
+      "recorded_at": "2026-07-03T13:00:01.913133+08:00"
+    },
+    {
+      "match_id": 88,
+      "date": "2026-07-04",
+      "stage": "32強",
+      "group": null,
+      "home_team": "澳洲",
+      "away_team": "埃及",
+      "home_score": 1,
+      "away_score": 1,
+      "recorded_at": "2026-07-04T06:12:56.495802+08:00"
+    },
+    {
+      "match_id": 87,
+      "date": "2026-07-04",
+      "stage": "32強",
+      "group": null,
+      "home_team": "哥倫比亞",
+      "away_team": "迦納",
+      "home_score": 1,
+      "away_score": 0,
+      "recorded_at": "2026-07-04T11:30:01.594344+08:00"
+    },
+    {
+      "match_id": 86,
+      "date": "2026-07-04",
+      "stage": "32強",
+      "group": null,
+      "home_team": "阿根廷",
+      "away_team": "維德角",
+      "home_score": 3,
+      "away_score": 2,
+      "recorded_at": "2026-07-04T11:30:06.685023+08:00"
+    },
+    {
+      "match_id": 90,
+      "date": "2026-07-05",
+      "stage": "round_of_16",
+      "group": "R16",
+      "home_team": "加拿大",
+      "away_team": "摩洛哥",
+      "home_score": 0,
+      "away_score": 3,
+      "recorded_at": "2026-07-05T04:00:21.956577+08:00"
+    },
+    {
+      "match_id": 89,
+      "date": "2026-07-05",
+      "stage": "round_of_16",
+      "group": "R16",
+      "home_team": "巴拉圭",
+      "away_team": "法國",
+      "home_score": 0,
+      "away_score": 1,
+      "recorded_at": "2026-07-05T17:46:24.486045+08:00"
+    },
+    {
+      "match_id": 91,
+      "date": "2026-07-06",
+      "stage": "round_of_16",
+      "group": "R16",
+      "home_team": "巴西",
+      "away_team": "挪威",
+      "home_score": 0,
+      "away_score": 0,
+      "recorded_at": "2026-07-06T06:00:01.577116+08:00"
+    },
+    {
+      "match_id": 95,
+      "date": "2026-07-08",
+      "stage": "round_of_16",
+      "group": "R16",
+      "home_team": "阿根廷",
+      "away_team": "埃及",
+      "home_score": 3,
+      "away_score": 2,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "阿根廷",
+      "recorded_at": "2026-07-08T02:05:05.171610+08:00"
+    },
+    {
+      "match_id": 96,
+      "date": "2026-07-08",
+      "stage": "round_of_16",
+      "group": "R16",
+      "home_team": "瑞士",
+      "away_team": "哥倫比亞",
+      "home_score": 0,
+      "away_score": 0,
+      "extra_time": true,
+      "penalty_home": 4,
+      "penalty_away": 3,
+      "winner": "瑞士",
+      "recorded_at": "2026-07-08T07:02:39.506954+08:00"
+    },
+    {
+      "match_id": 97,
+      "date": "2026-07-10",
+      "stage": "quarterfinal",
+      "group": "QF",
+      "home_team": "法國",
+      "away_team": "摩洛哥",
+      "home_score": 2,
+      "away_score": 0,
+      "recorded_at": "2026-07-11T12:25:07.466137+08:00"
+    },
+    {
+      "match_id": 98,
+      "date": "2026-07-11",
+      "stage": "quarterfinal",
+      "group": "QF",
+      "home_team": "西班牙",
+      "away_team": "比利時",
+      "home_score": 2,
+      "away_score": 1,
+      "recorded_at": "2026-07-11T12:25:12.239657+08:00"
+    },
+    {
+      "match_id": 101,
+      "date": "2026-07-15",
+      "stage": "semifinal",
+      "group": "SF",
+      "home_team": "法國",
+      "away_team": "西班牙",
+      "home_score": 0,
+      "away_score": 2,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "西班牙",
+      "recorded_at": "2026-07-15T05:30:02.193900+08:00"
+    },
+    {
+      "match_id": 100,
+      "date": "2026-07-12",
+      "stage": "quarterfinal",
+      "group": "QF",
+      "home_team": "阿根廷",
+      "away_team": "瑞士",
+      "home_score": 3,
+      "away_score": 1,
+      "extra_time": true,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "阿根廷",
+      "recorded_at": "2026-07-15T05:30:09.160667+08:00"
+    },
+    {
+      "match_id": 99,
+      "date": "2026-07-12",
+      "stage": "quarterfinal",
+      "group": "QF",
+      "home_team": "挪威",
+      "away_team": "英格蘭",
+      "home_score": 1,
+      "away_score": 2,
+      "extra_time": true,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "英格蘭",
+      "recorded_at": "2026-07-15T05:30:10.923345+08:00"
+    },
+    {
+      "match_id": 102,
+      "date": "2026-07-16",
+      "stage": "semifinal",
+      "group": "SF",
+      "home_team": "英格蘭",
+      "away_team": "阿根廷",
+      "home_score": 1,
+      "away_score": 2,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "阿根廷",
+      "recorded_at": "2026-07-16T06:05:23.587070+08:00"
+    },
+    {
+      "match_id": 103,
+      "date": "2026-07-19",
+      "stage": "third_place",
+      "group": "3rd",
+      "home_team": "法國",
+      "away_team": "英格蘭",
+      "home_score": 4,
+      "away_score": 6,
+      "extra_time": false,
+      "penalty_home": null,
+      "penalty_away": null,
+      "winner": "英格蘭",
+      "recorded_at": "2026-07-20T00:03:38.977581+08:00"
     }
   ],
   "stage_predictions": {
@@ -2204,7 +2500,7 @@
       }
     }
   },
-  "last_updated": "2026-06-28T16:40:25.305070",
+  "last_updated": "2026-07-20T00:03:38.978582",
   "match_predictions": [
     {
       "match_id": 49,
@@ -3282,6 +3578,49 @@
       "created_at": "2026-06-28T16:40:23.788216+08:00"
     },
     {
+      "match_id": 76,
+      "home_score_pred": 2,
+      "away_score_pred": 1,
+      "home_win_prob": 54,
+      "draw_prob": 21,
+      "away_win_prob": 25,
+      "l1_pred": {
+        "match_id": 76,
+        "home_team": "巴西",
+        "away_team": "日本",
+        "home_score_pred": 1,
+        "away_score_pred": 1,
+        "home_win_prob": 51,
+        "draw_prob": 18,
+        "away_win_prob": 31,
+        "model": "l1",
+        "reason": "L1 FIFA 排名模型 (5 vs 18)"
+      },
+      "l2_pred": {
+        "match_id": 76,
+        "home_team": "巴西",
+        "away_team": "日本",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 57,
+        "draw_prob": 25,
+        "away_win_prob": 18,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (巴西 vs 日本)"
+      },
+      "trust_scores": {
+        "l1": 41.5,
+        "l2": 32.0
+      },
+      "weights": {
+        "l1": 0.5629139072847682,
+        "l2": 0.4370860927152318
+      },
+      "reason": "融合預測 L1=56.3% / L2=43.7%",
+      "model": "blended",
+      "created_at": "2026-06-29T05:45:22.228046+08:00"
+    },
+    {
       "match_id": 74,
       "home_score_pred": 2,
       "away_score_pred": 0,
@@ -3322,7 +3661,7 @@
       },
       "reason": "融合預測 L1=56.5% / L2=43.5%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:23.816730+08:00"
+      "created_at": "2026-06-30T03:00:05.029809+08:00"
     },
     {
       "match_id": 75,
@@ -3356,59 +3695,16 @@
         "reason": "L2 Elo 模型 (荷蘭 vs 摩洛哥)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 41.5,
+        "l2": 32.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5629139072847682,
+        "l2": 0.4370860927152318
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=56.3% / L2=43.7%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:23.854731+08:00"
-    },
-    {
-      "match_id": 76,
-      "home_score_pred": 2,
-      "away_score_pred": 1,
-      "home_win_prob": 54,
-      "draw_prob": 21,
-      "away_win_prob": 25,
-      "l1_pred": {
-        "match_id": 76,
-        "home_team": "巴西",
-        "away_team": "日本",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 51,
-        "draw_prob": 18,
-        "away_win_prob": 31,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (5 vs 18)"
-      },
-      "l2_pred": {
-        "match_id": 76,
-        "home_team": "巴西",
-        "away_team": "日本",
-        "home_score_pred": 3,
-        "away_score_pred": 2,
-        "home_win_prob": 57,
-        "draw_prob": 25,
-        "away_win_prob": 18,
-        "model": "l2",
-        "reason": "L2 Elo 模型 (巴西 vs 日本)"
-      },
-      "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
-      },
-      "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
-      },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
-      "model": "blended",
-      "created_at": "2026-06-28T16:40:23.885730+08:00"
+      "created_at": "2026-07-01T04:57:06.328357+08:00"
     },
     {
       "match_id": 77,
@@ -3442,16 +3738,16 @@
         "reason": "L2 Elo 模型 (象牙海岸 vs 挪威)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 41.5,
+        "l2": 32.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5629139072847682,
+        "l2": 0.4370860927152318
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=56.3% / L2=43.7%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:23.922799+08:00"
+      "created_at": "2026-07-01T04:57:06.350993+08:00"
     },
     {
       "match_id": 78,
@@ -3485,16 +3781,16 @@
         "reason": "L2 Elo 模型 (法國 vs 瑞典)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 41.5,
+        "l2": 32.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5629139072847682,
+        "l2": 0.4370860927152318
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=56.3% / L2=43.7%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:23.955795+08:00"
+      "created_at": "2026-07-01T04:57:06.372077+08:00"
     },
     {
       "match_id": 79,
@@ -3528,23 +3824,23 @@
         "reason": "L2 Elo 模型 (墨西哥 vs 厄瓜多)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 41.5,
+        "l2": 32.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5629139072847682,
+        "l2": 0.4370860927152318
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=56.3% / L2=43.7%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:23.993796+08:00"
+      "created_at": "2026-07-01T04:57:06.393422+08:00"
     },
     {
       "match_id": 80,
       "home_score_pred": 2,
       "away_score_pred": 0,
-      "home_win_prob": 70,
-      "draw_prob": 19,
+      "home_win_prob": 69,
+      "draw_prob": 20,
       "away_win_prob": 11,
       "l1_pred": {
         "match_id": 80,
@@ -3571,23 +3867,23 @@
         "reason": "L2 Elo 模型 (英格蘭 vs 剛果民主共和國)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 41.5,
+        "l2": 34.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5483870967741935,
+        "l2": 0.45161290322580644
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.8% / L2=45.2%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.033293+08:00"
+      "created_at": "2026-07-01T11:40:16.914824+08:00"
     },
     {
       "match_id": 81,
       "home_score_pred": 2,
       "away_score_pred": 0,
-      "home_win_prob": 67,
-      "draw_prob": 19,
+      "home_win_prob": 66,
+      "draw_prob": 20,
       "away_win_prob": 14,
       "l1_pred": {
         "match_id": 81,
@@ -3614,16 +3910,16 @@
         "reason": "L2 Elo 模型 (美國 vs 波赫)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 42.5,
+        "l2": 35.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5471698113207547,
+        "l2": 0.4528301886792453
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.7% / L2=45.3%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.073293+08:00"
+      "created_at": "2026-07-02T02:00:04.868372+08:00"
     },
     {
       "match_id": 82,
@@ -3657,59 +3953,16 @@
         "reason": "L2 Elo 模型 (比利時 vs 塞內加爾)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 42.5,
+        "l2": 35.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5471698113207547,
+        "l2": 0.4528301886792453
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.7% / L2=45.3%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.125814+08:00"
-    },
-    {
-      "match_id": 83,
-      "home_score_pred": 2,
-      "away_score_pred": 1,
-      "home_win_prob": 51,
-      "draw_prob": 21,
-      "away_win_prob": 28,
-      "l1_pred": {
-        "match_id": 83,
-        "home_team": "葡萄牙",
-        "away_team": "克羅埃西亞",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 50,
-        "draw_prob": 18,
-        "away_win_prob": 32,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (6 vs 10)"
-      },
-      "l2_pred": {
-        "match_id": 83,
-        "home_team": "葡萄牙",
-        "away_team": "克羅埃西亞",
-        "home_score_pred": 3,
-        "away_score_pred": 2,
-        "home_win_prob": 52,
-        "draw_prob": 25,
-        "away_win_prob": 23,
-        "model": "l2",
-        "reason": "L2 Elo 模型 (葡萄牙 vs 克羅埃西亞)"
-      },
-      "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
-      },
-      "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
-      },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
-      "model": "blended",
-      "created_at": "2026-06-28T16:40:24.170816+08:00"
+      "created_at": "2026-07-02T02:00:04.893507+08:00"
     },
     {
       "match_id": 84,
@@ -3743,16 +3996,59 @@
         "reason": "L2 Elo 模型 (西班牙 vs 奧地利)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 42.5,
+        "l2": 35.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5471698113207547,
+        "l2": 0.4528301886792453
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.7% / L2=45.3%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.211823+08:00"
+      "created_at": "2026-07-02T10:00:05.014491+08:00"
+    },
+    {
+      "match_id": 83,
+      "home_score_pred": 2,
+      "away_score_pred": 1,
+      "home_win_prob": 51,
+      "draw_prob": 21,
+      "away_win_prob": 28,
+      "l1_pred": {
+        "match_id": 83,
+        "home_team": "葡萄牙",
+        "away_team": "克羅埃西亞",
+        "home_score_pred": 1,
+        "away_score_pred": 1,
+        "home_win_prob": 50,
+        "draw_prob": 18,
+        "away_win_prob": 32,
+        "model": "l1",
+        "reason": "L1 FIFA 排名模型 (6 vs 10)"
+      },
+      "l2_pred": {
+        "match_id": 83,
+        "home_team": "葡萄牙",
+        "away_team": "克羅埃西亞",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 52,
+        "draw_prob": 25,
+        "away_win_prob": 23,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (葡萄牙 vs 克羅埃西亞)"
+      },
+      "trust_scores": {
+        "l1": 45.5,
+        "l2": 38.0
+      },
+      "weights": {
+        "l1": 0.543859649122807,
+        "l2": 0.45614035087719296
+      },
+      "reason": "融合預測 L1=54.4% / L2=45.6%",
+      "model": "blended",
+      "created_at": "2026-07-03T06:18:12.621295+08:00"
     },
     {
       "match_id": 85,
@@ -3786,102 +4082,16 @@
         "reason": "L2 Elo 模型 (瑞士 vs 阿爾及利亞)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 45.5,
+        "l2": 38.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.543859649122807,
+        "l2": 0.45614035087719296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.4% / L2=45.6%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.253334+08:00"
-    },
-    {
-      "match_id": 86,
-      "home_score_pred": 2,
-      "away_score_pred": 0,
-      "home_win_prob": 72,
-      "draw_prob": 19,
-      "away_win_prob": 9,
-      "l1_pred": {
-        "match_id": 86,
-        "home_team": "阿根廷",
-        "away_team": "維德角",
-        "home_score_pred": 2,
-        "away_score_pred": 0,
-        "home_win_prob": 70,
-        "draw_prob": 15,
-        "away_win_prob": 15,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (1 vs 65)"
-      },
-      "l2_pred": {
-        "match_id": 86,
-        "home_team": "阿根廷",
-        "away_team": "維德角",
-        "home_score_pred": 3,
-        "away_score_pred": 1,
-        "home_win_prob": 73,
-        "draw_prob": 25,
-        "away_win_prob": 2,
-        "model": "l2",
-        "reason": "L2 Elo 模型 (阿根廷 vs 維德角)"
-      },
-      "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
-      },
-      "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
-      },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
-      "model": "blended",
-      "created_at": "2026-06-28T16:40:24.390857+08:00"
-    },
-    {
-      "match_id": 87,
-      "home_score_pred": 2,
-      "away_score_pred": 0,
-      "home_win_prob": 70,
-      "draw_prob": 20,
-      "away_win_prob": 10,
-      "l1_pred": {
-        "match_id": 87,
-        "home_team": "哥倫比亞",
-        "away_team": "迦納",
-        "home_score_pred": 2,
-        "away_score_pred": 0,
-        "home_win_prob": 67,
-        "draw_prob": 16,
-        "away_win_prob": 17,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (9 vs 68)"
-      },
-      "l2_pred": {
-        "match_id": 87,
-        "home_team": "哥倫比亞",
-        "away_team": "迦納",
-        "home_score_pred": 3,
-        "away_score_pred": 1,
-        "home_win_prob": 73,
-        "draw_prob": 25,
-        "away_win_prob": 2,
-        "model": "l2",
-        "reason": "L2 Elo 模型 (哥倫比亞 vs 迦納)"
-      },
-      "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
-      },
-      "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
-      },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
-      "model": "blended",
-      "created_at": "2026-06-28T16:40:24.522900+08:00"
+      "created_at": "2026-07-03T06:18:12.653411+08:00"
     },
     {
       "match_id": 88,
@@ -3915,704 +4125,790 @@
         "reason": "L2 Elo 模型 (澳洲 vs 埃及)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 47.5,
+        "l2": 40.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5418994413407822,
+        "l2": 0.4581005586592179
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.2% / L2=45.8%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.625424+08:00"
+      "created_at": "2026-07-03T13:00:05.095887+08:00"
+    },
+    {
+      "match_id": 86,
+      "home_score_pred": 2,
+      "away_score_pred": 0,
+      "home_win_prob": 71,
+      "draw_prob": 20,
+      "away_win_prob": 9,
+      "l1_pred": {
+        "match_id": 86,
+        "home_team": "阿根廷",
+        "away_team": "維德角",
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 70,
+        "draw_prob": 15,
+        "away_win_prob": 15,
+        "model": "l1",
+        "reason": "L1 FIFA 排名模型 (1 vs 65)"
+      },
+      "l2_pred": {
+        "match_id": 86,
+        "home_team": "阿根廷",
+        "away_team": "維德角",
+        "home_score_pred": 3,
+        "away_score_pred": 1,
+        "home_win_prob": 73,
+        "draw_prob": 25,
+        "away_win_prob": 2,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (阿根廷 vs 維德角)"
+      },
+      "trust_scores": {
+        "l1": 46.5,
+        "l2": 39.0
+      },
+      "weights": {
+        "l1": 0.5428571428571428,
+        "l2": 0.45714285714285713
+      },
+      "reason": "融合預測 L1=54.3% / L2=45.7%",
+      "model": "blended",
+      "created_at": "2026-07-04T06:12:59.593167+08:00"
+    },
+    {
+      "match_id": 87,
+      "home_score_pred": 2,
+      "away_score_pred": 0,
+      "home_win_prob": 70,
+      "draw_prob": 20,
+      "away_win_prob": 10,
+      "l1_pred": {
+        "match_id": 87,
+        "home_team": "哥倫比亞",
+        "away_team": "迦納",
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 67,
+        "draw_prob": 16,
+        "away_win_prob": 17,
+        "model": "l1",
+        "reason": "L1 FIFA 排名模型 (9 vs 68)"
+      },
+      "l2_pred": {
+        "match_id": 87,
+        "home_team": "哥倫比亞",
+        "away_team": "迦納",
+        "home_score_pred": 3,
+        "away_score_pred": 1,
+        "home_win_prob": 73,
+        "draw_prob": 25,
+        "away_win_prob": 2,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (哥倫比亞 vs 迦納)"
+      },
+      "trust_scores": {
+        "l1": 46.5,
+        "l2": 39.0
+      },
+      "weights": {
+        "l1": 0.5428571428571428,
+        "l2": 0.45714285714285713
+      },
+      "reason": "融合預測 L1=54.3% / L2=45.7%",
+      "model": "blended",
+      "created_at": "2026-07-04T06:12:59.616743+08:00"
     },
     {
       "match_id": 89,
       "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "away_score_pred": 2,
+      "home_win_prob": 20,
+      "draw_prob": 20,
+      "away_win_prob": 60,
       "l1_pred": {
         "match_id": 89,
-        "home_team": "第73場勝方",
-        "away_team": "第75場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
+        "home_team": "巴拉圭",
+        "away_team": "法國",
+        "home_score_pred": 0,
+        "away_score_pred": 2,
+        "home_win_prob": 17,
+        "draw_prob": 16,
+        "away_win_prob": 67,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (53 vs 2)"
       },
       "l2_pred": {
         "match_id": 89,
-        "home_team": "第73場勝方",
-        "away_team": "第75場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "巴拉圭",
+        "away_team": "法國",
+        "home_score_pred": 2,
+        "away_score_pred": 3,
+        "home_win_prob": 24,
+        "draw_prob": 25,
+        "away_win_prob": 51,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (巴拉圭 vs 法國)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.734947+08:00"
+      "created_at": "2026-07-05T04:00:20.032267+08:00"
     },
     {
       "match_id": 90,
       "home_score_pred": 1,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 47,
+      "draw_prob": 21,
+      "away_win_prob": 32,
       "l1_pred": {
         "match_id": 90,
-        "home_team": "第74場勝方",
-        "away_team": "第77場勝方",
+        "home_team": "加拿大",
+        "away_team": "摩洛哥",
         "home_score_pred": 1,
         "away_score_pred": 1,
         "home_win_prob": 46,
         "draw_prob": 18,
         "away_win_prob": 36,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (31 vs 13)"
       },
       "l2_pred": {
         "match_id": 90,
-        "home_team": "第74場勝方",
-        "away_team": "第77場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "加拿大",
+        "away_team": "摩洛哥",
+        "home_score_pred": 2,
+        "away_score_pred": 2,
+        "home_win_prob": 48,
+        "draw_prob": 25,
+        "away_win_prob": 27,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (加拿大 vs 摩洛哥)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.793946+08:00"
+      "created_at": "2026-07-05T04:00:20.060205+08:00"
     },
     {
       "match_id": 91,
-      "home_score_pred": 1,
+      "home_score_pred": 2,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 55,
+      "draw_prob": 21,
+      "away_win_prob": 24,
       "l1_pred": {
         "match_id": 91,
-        "home_team": "第76場勝方",
-        "away_team": "第78場勝方",
-        "home_score_pred": 1,
+        "home_team": "巴西",
+        "away_team": "挪威",
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 56,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 26,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (5 vs 43)"
       },
       "l2_pred": {
         "match_id": 91,
-        "home_team": "第76場勝方",
-        "away_team": "第78場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "巴西",
+        "away_team": "挪威",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 53,
+        "draw_prob": 25,
+        "away_win_prob": 22,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (巴西 vs 挪威)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.841469+08:00"
+      "created_at": "2026-07-05T17:46:29.892388+08:00"
     },
     {
       "match_id": 92,
       "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "away_score_pred": 2,
+      "home_win_prob": 38,
+      "draw_prob": 21,
+      "away_win_prob": 41,
       "l1_pred": {
         "match_id": 92,
-        "home_team": "第79場勝方",
-        "away_team": "第80場勝方",
+        "home_team": "墨西哥",
+        "away_team": "英格蘭",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 49,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 33,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (15 vs 4)"
       },
       "l2_pred": {
         "match_id": 92,
-        "home_team": "第79場勝方",
-        "away_team": "第80場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "墨西哥",
+        "away_team": "英格蘭",
+        "home_score_pred": 2,
+        "away_score_pred": 3,
+        "home_win_prob": 26,
+        "draw_prob": 25,
+        "away_win_prob": 49,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (墨西哥 vs 英格蘭)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.881470+08:00"
+      "created_at": "2026-07-05T17:46:29.934611+08:00"
     },
     {
       "match_id": 93,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
+      "home_win_prob": 36,
+      "draw_prob": 21,
+      "away_win_prob": 43,
       "l1_pred": {
         "match_id": 93,
-        "home_team": "第83場勝方",
-        "away_team": "第84場勝方",
+        "home_team": "葡萄牙",
+        "away_team": "西班牙",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 43,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 39,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (6 vs 1)"
       },
       "l2_pred": {
         "match_id": 93,
-        "home_team": "第83場勝方",
-        "away_team": "第84場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "葡萄牙",
+        "away_team": "西班牙",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 27,
+        "draw_prob": 25,
+        "away_win_prob": 48,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (葡萄牙 vs 西班牙)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.911478+08:00"
+      "created_at": "2026-07-05T17:46:29.973455+08:00"
     },
     {
       "match_id": 94,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
+      "home_win_prob": 49,
+      "draw_prob": 21,
+      "away_win_prob": 30,
       "l1_pred": {
         "match_id": 94,
-        "home_team": "第81場勝方",
-        "away_team": "第82場勝方",
-        "home_score_pred": 1,
+        "home_team": "美國",
+        "away_team": "比利時",
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
+        "home_win_prob": 59,
+        "draw_prob": 17,
+        "away_win_prob": 24,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (11 vs 8)"
       },
       "l2_pred": {
         "match_id": 94,
-        "home_team": "第81場勝方",
-        "away_team": "第82場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "美國",
+        "away_team": "比利時",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 37,
+        "draw_prob": 25,
+        "away_win_prob": 38,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (美國 vs 比利時)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.945995+08:00"
+      "created_at": "2026-07-05T17:46:30.025184+08:00"
     },
     {
       "match_id": 95,
-      "home_score_pred": 1,
+      "home_score_pred": 2,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 69,
+      "draw_prob": 20,
+      "away_win_prob": 11,
       "l1_pred": {
         "match_id": 95,
-        "home_team": "第86場勝方",
-        "away_team": "第88場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
+        "home_team": "阿根廷",
+        "away_team": "埃及",
+        "home_score_pred": 2,
+        "away_score_pred": 0,
+        "home_win_prob": 67,
+        "draw_prob": 16,
+        "away_win_prob": 17,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (1 vs 36)"
       },
       "l2_pred": {
         "match_id": 95,
-        "home_team": "第86場勝方",
-        "away_team": "第88場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "阿根廷",
+        "away_team": "埃及",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 72,
+        "draw_prob": 25,
+        "away_win_prob": 3,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (阿根廷 vs 埃及)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 48.5,
+        "l2": 41.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5409836065573771,
+        "l2": 0.45901639344262296
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=54.1% / L2=45.9%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:24.974993+08:00"
+      "created_at": "2026-07-05T17:46:30.116216+08:00"
     },
     {
       "match_id": 96,
       "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "away_score_pred": 2,
+      "home_win_prob": 39,
+      "draw_prob": 21,
+      "away_win_prob": 40,
       "l1_pred": {
         "match_id": 96,
-        "home_team": "第85場勝方",
-        "away_team": "第87場勝方",
+        "home_team": "瑞士",
+        "away_team": "哥倫比亞",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 41,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 41,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (19 vs 9)"
       },
       "l2_pred": {
         "match_id": 96,
-        "home_team": "第85場勝方",
-        "away_team": "第87場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "瑞士",
+        "away_team": "哥倫比亞",
+        "home_score_pred": 2,
+        "away_score_pred": 3,
+        "home_win_prob": 37,
+        "draw_prob": 25,
+        "away_win_prob": 38,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (瑞士 vs 哥倫比亞)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.020314+08:00"
+      "created_at": "2026-07-08T02:00:05.368903+08:00"
     },
     {
       "match_id": 97,
-      "home_score_pred": 1,
+      "home_score_pred": 2,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 65,
+      "draw_prob": 21,
+      "away_win_prob": 14,
       "l1_pred": {
         "match_id": 97,
-        "home_team": "第89場勝方",
-        "away_team": "第90場勝方",
-        "home_score_pred": 1,
+        "home_team": "法國",
+        "away_team": "摩洛哥",
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 63,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 19,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (2 vs 13)"
       },
       "l2_pred": {
         "match_id": 97,
-        "home_team": "第89場勝方",
-        "away_team": "第90場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "法國",
+        "away_team": "摩洛哥",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 66,
+        "draw_prob": 25,
+        "away_win_prob": 9,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (法國 vs 摩洛哥)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.074314+08:00"
+      "created_at": "2026-07-08T02:00:05.399690+08:00"
     },
     {
       "match_id": 98,
-      "home_score_pred": 1,
+      "home_score_pred": 2,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 63,
+      "draw_prob": 21,
+      "away_win_prob": 16,
       "l1_pred": {
         "match_id": 98,
-        "home_team": "第93場勝方",
-        "away_team": "第94場勝方",
-        "home_score_pred": 1,
+        "home_team": "西班牙",
+        "away_team": "比利時",
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 56,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 26,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (1 vs 8)"
       },
       "l2_pred": {
         "match_id": 98,
-        "home_team": "第93場勝方",
-        "away_team": "第94場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "西班牙",
+        "away_team": "比利時",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 69,
+        "draw_prob": 25,
+        "away_win_prob": 6,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (西班牙 vs 比利時)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.106321+08:00"
+      "created_at": "2026-07-08T02:00:05.427775+08:00"
     },
     {
       "match_id": 99,
       "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "away_score_pred": 2,
+      "home_win_prob": 32,
+      "draw_prob": 21,
+      "away_win_prob": 47,
       "l1_pred": {
         "match_id": 99,
-        "home_team": "第91場勝方",
-        "away_team": "第92場勝方",
+        "home_team": "挪威",
+        "away_team": "英格蘭",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 30,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 52,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (43 vs 4)"
       },
       "l2_pred": {
         "match_id": 99,
-        "home_team": "第91場勝方",
-        "away_team": "第92場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "挪威",
+        "away_team": "英格蘭",
+        "home_score_pred": 2,
+        "away_score_pred": 3,
+        "home_win_prob": 35,
+        "draw_prob": 25,
+        "away_win_prob": 40,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (挪威 vs 英格蘭)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.142540+08:00"
+      "created_at": "2026-07-08T02:00:05.455318+08:00"
     },
     {
       "match_id": 100,
-      "home_score_pred": 1,
+      "home_score_pred": 2,
       "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_win_prob": 55,
+      "draw_prob": 21,
+      "away_win_prob": 24,
       "l1_pred": {
         "match_id": 100,
-        "home_team": "第95場勝方",
-        "away_team": "第96場勝方",
+        "home_team": "阿根廷",
+        "away_team": "哥倫比亞",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 52,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 30,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (1 vs 9)"
       },
       "l2_pred": {
         "match_id": 100,
-        "home_team": "第95場勝方",
-        "away_team": "第96場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "阿根廷",
+        "away_team": "哥倫比亞",
+        "home_score_pred": 3,
+        "away_score_pred": 2,
+        "home_win_prob": 58,
+        "draw_prob": 25,
+        "away_win_prob": 17,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (阿根廷 vs 哥倫比亞)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.177539+08:00"
+      "created_at": "2026-07-08T02:00:05.480331+08:00"
     },
     {
       "match_id": 101,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
       "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "draw_prob": 21,
+      "away_win_prob": 33,
       "l1_pred": {
         "match_id": 101,
-        "home_team": "第97場勝方",
-        "away_team": "第98場勝方",
-        "home_score_pred": 1,
+        "home_team": "法國",
+        "away_team": "西班牙",
+        "home_score_pred": 2,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 55,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 27,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (2 vs 1)"
       },
       "l2_pred": {
         "match_id": 101,
-        "home_team": "第97場勝方",
-        "away_team": "第98場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "法國",
+        "away_team": "西班牙",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 37,
+        "draw_prob": 25,
+        "away_win_prob": 38,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (法國 vs 西班牙)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.215545+08:00"
+      "created_at": "2026-07-08T02:00:05.504384+08:00"
     },
     {
       "match_id": 102,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
+      "home_win_prob": 43,
+      "draw_prob": 21,
       "away_win_prob": 36,
       "l1_pred": {
         "match_id": 102,
-        "home_team": "第99場勝方",
-        "away_team": "第100場勝方",
+        "home_team": "英格蘭",
+        "away_team": "阿根廷",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 45,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 37,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (4 vs 1)"
       },
       "l2_pred": {
         "match_id": 102,
-        "home_team": "第99場勝方",
-        "away_team": "第100場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "英格蘭",
+        "away_team": "阿根廷",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 41,
+        "draw_prob": 25,
+        "away_win_prob": 34,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (英格蘭 vs 阿根廷)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.249063+08:00"
+      "created_at": "2026-07-08T02:00:05.531013+08:00"
     },
     {
       "match_id": 103,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
+      "home_win_prob": 51,
+      "draw_prob": 21,
+      "away_win_prob": 28,
       "l1_pred": {
         "match_id": 103,
-        "home_team": "第101場敗方",
-        "away_team": "第102場敗方",
+        "home_team": "法國",
+        "away_team": "英格蘭",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 52,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 30,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (2 vs 4)"
       },
       "l2_pred": {
         "match_id": 103,
-        "home_team": "第101場敗方",
-        "away_team": "第102場敗方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "法國",
+        "away_team": "英格蘭",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 50,
+        "draw_prob": 25,
+        "away_win_prob": 25,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (法國 vs 英格蘭)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.278066+08:00"
+      "created_at": "2026-07-08T02:00:05.555465+08:00"
     },
     {
       "match_id": 104,
-      "home_score_pred": 1,
-      "away_score_pred": 1,
-      "home_win_prob": 46,
-      "draw_prob": 18,
-      "away_win_prob": 36,
+      "home_score_pred": 2,
+      "away_score_pred": 2,
+      "home_win_prob": 47,
+      "draw_prob": 21,
+      "away_win_prob": 32,
       "l1_pred": {
         "match_id": 104,
-        "home_team": "第101場勝方",
-        "away_team": "第102場勝方",
+        "home_team": "西班牙",
+        "away_team": "阿根廷",
         "home_score_pred": 1,
         "away_score_pred": 1,
-        "home_win_prob": 46,
+        "home_win_prob": 42,
         "draw_prob": 18,
-        "away_win_prob": 36,
+        "away_win_prob": 40,
         "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "reason": "L1 FIFA 排名模型 (1 vs 1)"
       },
       "l2_pred": {
         "match_id": 104,
-        "home_team": "第101場勝方",
-        "away_team": "第102場勝方",
-        "home_score_pred": 1,
-        "away_score_pred": 1,
-        "home_win_prob": 46,
-        "draw_prob": 18,
-        "away_win_prob": 36,
-        "model": "l1",
-        "reason": "L1 FIFA 排名模型 (100 vs 100)"
+        "home_team": "西班牙",
+        "away_team": "阿根廷",
+        "home_score_pred": 3,
+        "away_score_pred": 3,
+        "home_win_prob": 53,
+        "draw_prob": 25,
+        "away_win_prob": 22,
+        "model": "l2",
+        "reason": "L2 Elo 模型 (西班牙 vs 阿根廷)"
       },
       "trust_scores": {
-        "l1": 40.5,
-        "l2": 31.0
+        "l1": 43.5,
+        "l2": 42.0
       },
       "weights": {
-        "l1": 0.564625850340136,
-        "l2": 0.43537414965986393
+        "l1": 0.5085714285714286,
+        "l2": 0.49142857142857144
       },
-      "reason": "融合預測 L1=56.5% / L2=43.5%",
+      "reason": "融合預測 L1=50.9% / L2=49.1%",
       "model": "blended",
-      "created_at": "2026-06-28T16:40:25.305070+08:00"
+      "created_at": "2026-07-08T02:00:05.580607+08:00"
     }
   ]
 }

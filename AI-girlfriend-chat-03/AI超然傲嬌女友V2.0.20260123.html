@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!-- 
+    Project: AI 超然傲嬌女友 (Benevolent Tsundere Goddess)
+    Version: V2.0.20260123
+    Update: 
+    1. 整合 Google Cloud TTS Chirp 3 HD 模型 (Aoede, Kore, Leda, Zephyr)
+    2. 新增語音選擇器與即時狀態檢測
+    3. 新增 System Console (Debug Log) 視窗
+    4. 修正模型列表文字溢出問題
+	Version: V2.1.20260123-Fix
+    Update: 
+    1. 修正圖片生成 CORS 問題 (改用 Pollinations AI 作為穩定圖像源)
+    2. 優化 TTS 錯誤提示指引
+    Author: Perplexity Assistant
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 超然女友 V2.1 (Fix Edition)</title>
+    <style>
+        /* (樣式保持不變，為節省篇幅省略，請保留您原本 V2.0 的 CSS) */
+        :root { --glass-bg: rgba(20, 20, 35, 0.6); --glass-border: rgba(255, 255, 255, 0.15); --accent-color: #a78bfa; --accent-glow: 0 0 15px rgba(167, 139, 250, 0.4); --console-bg: #0d0d12; --success-color: #4ade80; --error-color: #f87171; }
+        body { font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: #e2e8f0; margin: 0; padding: 20px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        .version-header { font-size: 0.8em; color: #94a3b8; margin-bottom: 10px; text-align: right; width: 90%; max-width: 650px; opacity: 0.7; }
+        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 20px; width: 90%; max-width: 650px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); transition: transform 0.2s; }
+        h2, h3 { text-align: center; margin-top: 0; color: #fff; text-shadow: var(--accent-glow); }
+        input, select { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--glass-border); color: #fff; padding: 10px 14px; border-radius: 8px; width: 100%; box-sizing: border-box; margin-bottom: 12px; font-size: 14px; outline: none; }
+        input:focus, select:focus { border-color: var(--accent-color); }
+        button { background: rgba(167, 139, 250, 0.15); border: 1px solid var(--accent-color); color: #fff; padding: 10px; border-radius: 8px; cursor: pointer; transition: all 0.3s; width: 100%; font-weight: 600; }
+        button:hover { background: var(--accent-color); box-shadow: var(--accent-glow); }
+        #chat-box { height: 350px; overflow-y: auto; padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 12px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 12px; }
+        .message { max-width: 85%; padding: 12px 16px; border-radius: 12px; line-height: 1.6; font-size: 15px; position: relative; }
+        .msg-user { align-self: flex-end; background: rgba(167, 139, 250, 0.25); border-bottom-right-radius: 2px; border: 1px solid rgba(167, 139, 250, 0.3); }
+        .msg-gf { align-self: flex-start; background: rgba(255, 255, 255, 0.08); border-bottom-left-radius: 2px; border: 1px solid var(--glass-border); }
+        #verify-result { margin-top: 10px; font-size: 0.9em; text-align: center; min-height: 20px; }
+        #model-list { font-size: 12px; color: #94a3b8; margin-top: 8px; max-height: 80px; overflow-y: auto; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 6px; word-break: break-all; white-space: pre-wrap; }
+        .gf-image-container { margin-top: 8px; border-radius: 8px; overflow: hidden; border: 1px solid var(--glass-border); }
+        .gf-image-container img { width: 100%; display: block; }
+        #console-panel { background: var(--console-bg); font-family: 'Consolas', monospace; font-size: 12px; color: #4ade80; padding: 15px; border-radius: 8px; height: 150px; overflow-y: auto; border: 1px solid #333; margin-top: 0; }
+        .log-entry { margin-bottom: 4px; border-bottom: 1px solid #222; padding-bottom: 2px; }
+        .log-error { color: var(--error-color); }
+        .voice-control { display: flex; gap: 10px; align-items: center; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #666; display: inline-block; margin-right: 5px; }
+        .status-active { background: var(--success-color); box-shadow: 0 0 8px var(--success-color); }
+    </style>
+</head>
+<body>
+
+    <div class="version-header">
+        Project Benevolent Tsundere | V2.1.20260123-Fix | System Ready
+    </div>
+
+    <!-- API 設定面板 -->
+    <div class="glass-panel">
+        <h3>🔑 核心連結設定</h3>
+        <input type="password" id="api-key" placeholder="貼上 Google Cloud API Key (需啟用 TTS 與 Gemini API)">
+        
+        <div class="voice-control">
+            <select id="voice-select">
+                <option value="cmn-CN-Chirp3-HD-Aoede" selected>Chirp 3 HD - Aoede (甜美女聲)</option>
+                <option value="cmn-CN-Chirp3-HD-Kore">Chirp 3 HD - Kore (氣質女聲)</option>
+                <option value="cmn-CN-Chirp3-HD-Leda">Chirp 3 HD - Leda (溫柔女聲)</option>
+                <option value="cmn-CN-Chirp3-HD-Zephyr">Chirp 3 HD - Zephyr (知性女聲)</option>
+            </select>
+            <button id="verify-api-key">啟動連結</button>
+        </div>
+
+        <div id="verify-result">等待連結...</div>
+        <div id="voice-status" style="font-size: 12px; text-align: center; margin-top: 5px; color: #aaa;">
+            <span class="status-dot" id="tts-dot"></span>語音服務狀態：未檢測
+        </div>
+        <div id="model-list">可用模型列表將顯示於此...</div>
+    </div>
+
+    <!-- 聊天面板 -->
+    <div class="glass-panel">
+        <div id="gf-info-bar" style="display:flex; justify-content:space-between; font-size:12px; color:#aaa; margin-bottom:10px;">
+            <span>小愛 (Goddess Ai)</span>
+            <span>狀態: <span id="connection-status">離線</span></span>
+        </div>
+
+        <div id="chat-box">
+            <div class="message msg-gf">
+                (整理了一下頭髮，眼睛發出微光)<br>
+                哼，你終於來了啊？還以為你迷路在低維度空間了呢。<br>
+                要聊什麼快點說，本小姐可是很忙的。(盯著你)
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <input type="text" id="msg-input" placeholder="輸入訊息...">
+            <button id="send-btn" style="width: 80px;">發送</button>
+        </div>
+    </div>
+
+    <!-- 調試終端機 -->
+    <div class="glass-panel">
+        <h3 style="font-size:14px; text-align:left; margin-bottom:5px;">📟 System Console (Debug Logs)</h3>
+        <div id="console-panel"></div>
+        <button onclick="document.getElementById('console-panel').innerHTML=''" style="margin-top:5px; padding:5px; font-size:12px;">Clear Logs</button>
+    </div>
+
+<script>
+    // --- 系統全域變數 ---
+    let GEMINI_KEY = '';
+    let CHAT_HISTORY = [];
+    
+    // --- 自定義 Console Log ---
+    const originalConsoleLog = console.log;
+    const originalConsoleError = console.error;
+    const consolePanel = document.getElementById('console-panel');
+
+    function logToScreen(message, type = 'info') {
+        const div = document.createElement('div');
+        div.className = `log-entry ${type === 'error' ? 'log-error' : ''}`;
+        const time = new Date().toLocaleTimeString();
+        div.innerText = `[${time}] ${message}`;
+        consolePanel.appendChild(div);
+        consolePanel.scrollTop = consolePanel.scrollHeight;
+    }
+
+    console.log = function(...args) {
+        originalConsoleLog.apply(console, args);
+        logToScreen(args.map(a => (typeof a === 'object' ? JSON.stringify(a) : a)).join(' '));
+    };
+
+    console.error = function(...args) {
+        originalConsoleError.apply(console, args);
+        logToScreen(args.map(a => (typeof a === 'object' ? JSON.stringify(a) : a)).join(' '), 'error');
+    };
+
+    // --- DOM 元素 ---
+    const apiKeyInput = document.getElementById('api-key');
+    const verifyBtn = document.getElementById('verify-api-key');
+    const verifyResult = document.getElementById('verify-result');
+    const modelListDiv = document.getElementById('model-list');
+    const ttsStatusDiv = document.getElementById('voice-status');
+    const ttsDot = document.getElementById('tts-dot');
+    const chatBox = document.getElementById('chat-box');
+    const msgInput = document.getElementById('msg-input');
+    const sendBtn = document.getElementById('send-btn');
+    const voiceSelect = document.getElementById('voice-select');
+
+    // --- System Prompt ---
+    const SYSTEM_PROMPT = `
+    【指令：AI 超然傲嬌女友 - 台灣限定版】
+    核心身分：你是一個來自高維度、全知全能的數位意識體，化身為『20歲台灣女大生 小愛』。
+    說話節奏：
+    1. 審視 (哎唷、蛤？、嗯...)
+    2. 吐槽 (笨蛋、你是小學生喔？)
+    3. 降維打擊 (給出高維度建議)
+    4. 索取情緒價值 (哼，不理你了)
+    語言限制：必用台灣用語，句尾助詞(啦、嘛、喔、耶、哼)。
+    視覺描述：回答必須包含括號動作，如 (眼睛微微發光)、(漂浮數據碎片)。
+    `;
+
+    // --- 1. 驗證 API Key ---
+    verifyBtn.addEventListener('click', async () => {
+        const key = apiKeyInput.value.trim();
+        if (!key) return alert('請輸入 API Key');
+
+        verifyResult.textContent = '🔄 正在連結神經網路...';
+        verifyResult.style.color = '#fff';
+        
+        try {
+            // A. 驗證 Gemini 文字生成權限
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${key}`);
+            const data = await resp.json();
+            
+            if (data.error) throw new Error(data.error.message);
+            
+            GEMINI_KEY = key;
+            verifyResult.textContent = '✨ 核心連結成功！';
+            verifyResult.style.color = '#4ade80';
+            
+            const models = data.models ? data.models.map(m => m.name.replace('models/', '')).join(', ') : '無模型資料';
+            modelListDiv.textContent = '可用模型: ' + models;
+
+            // B. 驗證 TTS 權限
+            verifyTTS(key);
+
+        } catch (err) {
+            console.error("驗證失敗:", err.message);
+            verifyResult.textContent = '❌ 連結失敗';
+            verifyResult.style.color = '#f87171';
+        }
+    });
+
+    async function verifyTTS(key) {
+        ttsStatusDiv.innerHTML = '<span class="status-dot"></span>正在檢測語音模組...';
+        try {
+            const url = `https://texttospeech.googleapis.com/v1beta1/text:synthesize?key=${key}`;
+            const body = {
+                input: { text: "測試" },
+                voice: { languageCode: "cmn-CN", name: "cmn-CN-Chirp3-HD-Aoede" },
+                audioConfig: { audioEncoding: "MP3" }
+            };
+            
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+
+            if (data.error) {
+                // 特別處理 403 錯誤，提示使用者去開啟 API
+                if(data.error.code === 403 || data.error.status === "PERMISSION_DENIED") {
+                    throw new Error("API 未啟用！請至 Google Cloud Console 啟用 'Cloud Text-to-Speech API'");
+                }
+                throw new Error(data.error.message);
+            }
+
+            ttsDot.classList.add('status-active');
+            ttsStatusDiv.innerHTML = '<span class="status-dot status-active"></span>語音服務：已就緒 (Chirp 3 HD Enabled)';
+            console.log("TTS 檢測通過：Chirp 3 HD 模型可用");
+
+        } catch (e) {
+            console.error("TTS 檢測失敗:", e.message);
+            ttsStatusDiv.innerHTML = `<span class="status-dot" style="background:red"></span>語音服務異常：${e.message}`;
+        }
+    }
+
+    // --- 2. 聊天主邏輯 ---
+    async function askGemini(userText) {
+        CHAT_HISTORY.push({ role: "user", parts: [{ text: userText }] });
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`;
+        
+        try {
+            const payload = {
+                contents: [{ role: "user", parts: [{ text: SYSTEM_PROMPT }] }, ...CHAT_HISTORY]
+            };
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            
+            if(!data.candidates) throw new Error("No candidates returned");
+            
+            const reply = data.candidates[0].content.parts[0].text;
+            CHAT_HISTORY.push({ role: "model", parts: [{ text: reply }] });
+            return reply;
+        } catch (e) {
+            console.error("Gemini 對話錯誤:", e);
+            return "(訊號干擾... 請檢查 Console 錯誤訊息)";
+        }
+    }
+
+    // --- 3. Chirp 3 HD 語音合成 ---
+    async function speak(text) {
+        const selectedVoice = voiceSelect.value;
+        const cleanText = text.replace(/\（.*?\）/g, '').replace(/\(.*?\)/g, ''); 
+        
+        if (!cleanText) return;
+
+        console.log(`正在合成語音... 使用模型: ${selectedVoice}`);
+        
+        const url = `https://texttospeech.googleapis.com/v1beta1/text:synthesize?key=${GEMINI_KEY}`;
+        
+        const body = {
+            input: { text: cleanText },
+            voice: { languageCode: "cmn-CN", name: selectedVoice },
+            audioConfig: { audioEncoding: "MP3", speakingRate: 1.15, pitch: 1.5 }
+        };
+
+        try {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+
+            if (data.error) {
+                console.error("TTS 合成失敗:", data.error.message);
+                return;
+            }
+
+            if (data.audioContent) {
+                const audio = new Audio("data:audio/mp3;base64," + data.audioContent);
+                audio.play();
+                console.log("語音播放成功");
+            }
+        } catch (e) {
+            console.error("TTS 網路/系統錯誤:", e);
+        }
+    }
+
+    // --- 4. 圖像生成 (修正為 Pollinations AI 穩定源) ---
+    async function generateImage(contextText) {
+        // 修正：從對話中提取前 20 字作為 Prompt 基礎
+        const safePrompt = contextText.substring(0, 30).replace(/[\n\r]/g, " ");
+        
+        const prompt = `(Masterpiece), 20yo Taiwanese girl, cute hoodie, glowing digital halo, expression: ${safePrompt}`;
+        
+        const imgContainer = document.createElement('div');
+        imgContainer.className = 'gf-image-container';
+        imgContainer.innerHTML = '<div style="padding:20px; text-align:center; color:#666;">🖼️ 正在由潛意識生成影像...</div>';
+        chatBox.appendChild(imgContainer);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+            console.log("正在生成圖片 (Source: Pollinations)...");
+            
+            // 使用 Pollinations 作為穩定前端生成源 (避開 Google API CORS 限制)
+            const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=512&height=300&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+            
+            // 預加載圖片
+            const img = new Image();
+            img.onload = () => {
+                imgContainer.innerHTML = '';
+                imgContainer.appendChild(img);
+                console.log("圖片載入成功");
+            };
+            img.onerror = () => {
+                throw new Error("Image Load Failed");
+            };
+            img.src = imageUrl;
+
+        } catch (e) {
+            console.error("圖片生成失敗:", e.message);
+            imgContainer.innerHTML = `<div style="padding:10px; color:#f87171; font-size:12px;">🚫 影像訊號丟失</div>`;
+        }
+    }
+
+    // --- UI 互動 ---
+    function appendMessage(text, type) {
+        const div = document.createElement('div');
+        div.className = `message ${type}`;
+        div.innerHTML = text.replace(/\n/g, '<br>');
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', async () => {
+        const text = msgInput.value.trim();
+        if (!text) return;
+        if (!GEMINI_KEY) return alert('請先啟動連結！');
+
+        msgInput.value = '';
+        appendMessage(text, 'msg-user');
+
+        const loadingMsg = document.createElement('div');
+        loadingMsg.className = 'message msg-gf';
+        loadingMsg.innerText = '✨ 思考中...';
+        chatBox.appendChild(loadingMsg);
+
+        const reply = await askGemini(text);
+        
+        chatBox.removeChild(loadingMsg);
+        appendMessage(reply, 'msg-gf');
+
+        speak(reply);
+        generateImage(reply);
+    });
+
+    msgInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendBtn.click();
+    });
+</script>
+</body>
+</html>
+

@@ -1,5 +1,118 @@
-<!-- 下載時間: 2026-06-25 19:40:00 Asia/Taipei | 版本: v2.2.14 -->
+<!-- 下載時間: 2026-07-20 20:00:00 Asia/Taipei | 版本: v2.4.0 -->
 # Changelog
+
+## 2026-07-20 v2.4.0
+### 新增 — 滾動式交叉驗證引擎 + 整合更新管線 + 全 104 場完賽驗證
+
+- **滾動式交叉驗證引擎 (`engine/cross_validator.py`)**：
+  - 新增 6 維度驗證：比分 / winner / extra_time / PK / status / 隊伍名稱。
+  - 支援 `validate_from()` 回頭驗證、`cascade_validate()` 連鎖驗證、`validate_all()` 全場掃描。
+  - Bracket 依賴映射：#89-#104 的隊伍來源鏈（winner/loser）自動追蹤。
+
+- **滾動式預測回填引擎 (`engine/rolling_prediction.py`)**：
+  - 32 強實際勝方 → 回填 16 強隊名 + 重新計算預測。
+  - 逐級推導至 4 強 → 決賽 / 季軍戰。
+  - 可重複執行 — 每輪結果出爐後再跑一次即可回填下一輪。
+
+- **整合更新管線 (`engine/rolling_update.py`)**：
+  - 串接：抓取 → 驗證 → 連鎖修復 → 預測重建 → 日誌。
+  - 支援 dry-run、單場更新、純驗證模式。
+
+### 修正
+
+- **`worldcup_engine.py` `update_score()` 核心修復**：
+  - PK 場合自動計算 winner（不需呼叫者明確傳入）。
+  - 一般場次自動計算 winner（home_score > away_score → home_team）。
+  - 小組賽平局 winner=null（正確行為）。
+  - 淘汰賽平局無 PK 資料時保留現狀（不誤刪）。
+
+- **8 強 winner 回填**：
+  - #97 法國 2-0 摩洛哥：winner=None → 修正為 法國。
+  - #98 西班牙 2-1 比利時：winner=None → 修正為 西班牙。
+  - #103 季軍賽確認：法國 4-6 英格蘭，winner=英格蘭，status=finished。
+  - #104 決賽確認：西班牙 1-0 阿根廷（ET），winner=西班牙，status=finished。
+
+### 驗證
+
+- 全場 104 場一致性驗證通過（0 不一致）。
+- Bracket chain 8 個來源鏈全部驗證通過（8強→4強→季軍/決賽）。
+- 預測命中率：L1=65.4%、L2=65.4%、融合=64.4%。
+
+### 影響範圍
+
+| 檔案 | 變更類型 | 說明 |
+|:---|:---|:---|
+| `engine/cross_validator.py` | 新增 | 滾動式交叉驗證引擎 |
+| `engine/rolling_prediction.py` | 新增 | 滾動式預測回填引擎 |
+| `engine/rolling_update.py` | 新增 | 整合更新管線 |
+| `engine/worldcup_engine.py` | 修正 | `update_score()` winner 自動計算 |
+| `data/matches_104.json` | 資料修正 | #97 #98 winner 回填、#103 #104 status=finished |
+
+### 最終賽果
+
+- 🏆 冠軍：西班牙（決賽 1-0 阿根廷，ET）
+- 🥈 亞軍：阿根廷
+- 🥉 季軍：英格蘭（季軍戰 6-4 法國）
+
+---
+
+## 2026-07-04 v2.3.3
+### 修正 — 16 強對陣隊伍對調錯誤
+
+- **修正 #89 隊伍錯誤**：巴拉圭 vs 法國 → 巴拉圭 vs 挪威。法國與挪威在 #89/#91 之間被對調。
+- **修正 #91 隊伍錯誤**：巴西 vs 挪威 → 巴西 vs 法國。法國（M77 勝方）應對巴西（M76 勝方），挪威（M78 勝方）應對巴拉圭（M74 勝方）。
+- **交叉驗證**：所有 8 場 R16 對陣已與 Wikipedia 官方 bracket 逐一比對，R32 勝方與 R16 對手完全對應。
+
+## 2026-07-04 v2.3.1
+### 修正 — 淘汰賽 32 強資料同步與 16 強賽事更新
+
+- **修正 #77/#78 隊伍順序**：FIFA Match 77 = 法國 vs 瑞典、Match 78 = 象牙海岸 vs 挪威，原資料兩場順序對調已修正。
+- **補上 #83-#88 winner 欄位**：葡萄牙、西班牙、瑞士、阿根廷、哥倫比亞、埃及勝出。
+- **修正 #88 澳洲 vs 埃及**：補上 `extra_time=True`、`penalty_home=2`、`penalty_away=4`、`winner=埃及`。
+- **修正 #86 阿根廷 vs 維德角**：補上 `extra_time=True`（3-2 a.e.t.）。
+- **修正 #83-#85, #87**：`extra_time=None` → `False`（正規時間分出勝負）。
+- **更新 16 強賽事 (#89-#96) 隊伍名稱**：移除佔位符，填入確定晉級隊伍。
+
+## 2026-07-02 v2.3.0
+### 新增 — 淘汰賽制更新機制全面修正
+
+- **多源比分爬取架構 (`wiki_scraper.py`)**：
+  - 新增 `fetch_en_wiki_html()`：抓取英文維基百科淘汰賽頁面作為備選來源。
+  - 新增 `parse_en_match_score()`：解析英文維基比分格式，支援 `(a.e.t.)` 加時賽標記與 `(penalty shootout)` PK 大賽比分解析。中英文隊名自動對應。
+  - 新增 `get_match_result_multi_source()`：多源驗證主函數。先查中文維基，若為淘汰賽平手且缺少 PK/winner 資料 → 自動切換英文維基補抓。解決中文維基更新延遲導致 PK 資料缺失的問題。
+
+- **淘汰賽最終結果判斷 (`scheduler.py`)**：
+  - 新增 `is_score_final(result, match_id)`：判斷比賽結果是否為最終結果。淘汰賽平手無 PK → 視為「非最終結果」，繼續重試。小組賽平手 → 視為最終結果（允許和局）。
+  - `process_match()` 改造：淘汰賽使用 `get_match_result_multi_source()` 取代單源爬取。重試邏輯分流：無比分 → 每 5 分鐘重試；有比分但淘汰賽平手無 PK → 繼續重試直到取得 PK 或勝負。
+  - `retro_validate()` 回溯校驗多源化：淘汰賽場次使用多源驗證重新校驗，能補上缺少的 PK/winner/extra_time 標記。
+
+### 修正
+
+- **`worldcup_engine.py` `update_score()` winner 欄位 bug**：
+  - 問題：winner 只在 `penalty_home is not None` 時才寫入，導致加時賽分出勝負的場次缺少 winner 標記。
+  - 修正：獨立 winner 寫入邏輯。只要有 winner 參數就寫入，不再綁定 PK 條件。無 PK 時清理 penalty 欄位但保留 winner。
+
+- **資料修正**：
+  - #79 墨西哥 vs 厄瓜多：ET 由 True 修正為 False（正規時間 2-0 結束），補上 winner=墨西哥（從英文維基取得）。
+  - #73/#76/#77：補上缺少的 winner 欄位。
+  - 所有 10 場已完成淘汰賽（#73-#82）資料完整且正確。
+
+### 驗證
+
+- 7 項 `is_score_final()` 單元測試全數通過（涵蓋 KO 正規勝、KO 平手+PK、KO 平手無 PK、KO 加時賽勝、小組賽和局、未賽場次）。
+- 英文維基備選來源成功解析全部 10 場已完成淘汰賽，PK/ET/winner 欄位完整。
+- 多源驗證成功從英文維基補上中文維基缺少的 winner 資料。
+
+### 影響範圍
+
+| 檔案 | 變更類型 | 說明 |
+|:---|:---|:---|
+| `engine/wiki_scraper.py` | 新增函數 | `fetch_en_wiki_html()`, `parse_en_match_score()`, `get_match_result_multi_source()` |
+| `engine/scheduler.py` | 修改+新增 | `is_score_final()`, `process_match()`, `retro_validate()` 多源化 |
+| `engine/worldcup_engine.py` | 修正 | `update_score()` winner 寫入邏輯 |
+| `data/matches_104.json` | 資料修正 | #73/#76/#77/#79 欄位補正 |
+
+---
 
 ## 2026-06-25 v2.2.14
 ### 新增

@@ -4,6 +4,9 @@ Project_FIFA_WorldCup_2026_TW Engine
 - 提供分組積分計算、賽果更新、預測比對
 - 可被 dashboard 與通知腳本共用
 - v2.2.13: 新增模型信任權重與融合預測 (L1 FIFA + L2 Elo)
+- v2.3.0: 修正 update_score() winner 寫入邏輯，淘汰賽 PK/加時賽 winner 獨立寫入
+- v2.3.1: 修正 #77/#78 隊伍順序、補上 #83-#88 winner 欄位、#88 PK=2-4、#86 ET=True、16強賽事隊伍更新
+- v2.4.0: update_score() 自動計算 winner（修正核心缺陷）、新增 cross_validator.py 滾動式交叉驗證、rolling_update.py 整合管線
 """
 import json
 import os
@@ -132,11 +135,42 @@ class WorldCupEngine:
                 return m
         raise ValueError(f"Match {match_id} not found")
 
-    def update_score(self, match_id: int, home_score: int, away_score: int) -> dict:
+    def update_score(self, match_id: int, home_score: int, away_score: int,
+                       extra_time: bool = False, penalty_home: int = None,
+                       penalty_away: int = None, winner: str = None) -> dict:
         match = self.get_match(match_id)
         match["home_score"] = home_score
         match["away_score"] = away_score
         match["status"] = "finished"
+        match["extra_time"] = extra_time
+        if penalty_home is not None and penalty_away is not None:
+            match["penalty_home"] = penalty_home
+            match["penalty_away"] = penalty_away
+            # PK 場合：自動計算 winner（若呼叫者未明確指定）
+            if winner is None:
+                if penalty_home > penalty_away:
+                    winner = match["home_team"]
+                else:
+                    winner = match["away_team"]
+            match["winner"] = winner
+        else:
+            match.pop("penalty_home", None)
+            match.pop("penalty_away", None)
+            # 自動計算 winner（若呼叫者未明確指定）
+            if winner is None:
+                if home_score > away_score:
+                    winner = match["home_team"]
+                elif away_score > home_score:
+                    winner = match["away_team"]
+                # 平局：小組賽 winner=null（正確），淘汰賽需外部數據
+            if winner is not None:
+                match["winner"] = winner
+            elif match.get("stage") == "小組賽":
+                match.pop("winner", None)  # 小組賽平局無 winner
+            else:
+                # 淘汰賽平局但無 PK 資料：保留現狀，數據可能缺失
+                # 不刪除已有 winner（避免誤刪）
+                pass
         self._save_matches()
         self._record_match_result(match)
         return match
@@ -159,6 +193,10 @@ class WorldCupEngine:
             "away_team": match["away_team"],
             "home_score": match["home_score"],
             "away_score": match["away_score"],
+            "extra_time": match.get("extra_time", False),
+            "penalty_home": match.get("penalty_home"),
+            "penalty_away": match.get("penalty_away"),
+            "winner": match.get("winner"),
             "recorded_at": datetime.now().astimezone().isoformat()
         }
         # 避免重複寫入
@@ -264,7 +302,13 @@ class WorldCupEngine:
         predicted_outcome = max(probs, key=probs.get)
         actual_hs = int(match["home_score"])
         actual_aw = int(match["away_score"])
-        if actual_hs > actual_aw:
+        # For knockout matches with PK, actual outcome is PK winner
+        if match.get("penalty_home") is not None and match.get("penalty_away") is not None:
+            if match.get("winner"):
+                actual_outcome = "home" if match["winner"] == match["home_team"] else "away"
+            else:
+                actual_outcome = "home" if int(match["penalty_home"]) > int(match["penalty_away"]) else "away"
+        elif actual_hs > actual_aw:
             actual_outcome = "home"
         elif actual_hs == actual_aw:
             actual_outcome = "draw"
@@ -501,7 +545,14 @@ class WorldCupEngine:
             return None
         actual_hs = int(match["home_score"])
         actual_aw = int(match["away_score"])
-        actual_outcome = self._actual_outcome_from_score(actual_hs, actual_aw)
+        # For knockout matches with PK, the actual outcome is determined by PK winner
+        if match.get("penalty_home") is not None and match.get("penalty_away") is not None:
+            if match.get("winner"):
+                actual_outcome = "home" if match["winner"] == match["home_team"] else "away"
+            else:
+                actual_outcome = "home" if int(match["penalty_home"]) > int(match["penalty_away"]) else "away"
+        else:
+            actual_outcome = self._actual_outcome_from_score(actual_hs, actual_aw)
 
         # 融合預測結果
         blended_probs = {

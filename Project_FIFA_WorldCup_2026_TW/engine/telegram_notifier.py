@@ -163,15 +163,22 @@ def _winner_from_prediction(pred: dict) -> str:
     return max(probs, key=probs.get)
 
 
-def _score_prediction_hit(pred: dict, home_score: int, away_score: int) -> tuple[bool, float]:
+def _score_prediction_hit(pred: dict, home_score: int, away_score: int, match: dict = None) -> tuple[bool, float]:
     """
     統一計分規則（與儀表板一致）：
     - 預測機率最高的結果 == 實際結果 -> 命中，+1
     - 不同 -> 未命中，-1
+    淘汰賽 PK/延長賽：以 PK winner 或 winner 欄位判定勝負，不以常規時間和局計分。
     回傳 (是否命中, 得分)。
     """
     pred_winner = _winner_from_prediction(pred)
-    if home_score > away_score:
+    # 淘汰賽 PK 戰：用 PK 結果判定勝負
+    if match and match.get("penalty_home") is not None and match.get("penalty_away") is not None:
+        if match.get("winner"):
+            actual = "主勝" if match["winner"] == match["home_team"] else "客勝"
+        else:
+            actual = "主勝" if int(match["penalty_home"]) > int(match["penalty_away"]) else "客勝"
+    elif home_score > away_score:
         actual = "主勝"
     elif away_score > home_score:
         actual = "客勝"
@@ -250,7 +257,7 @@ def notify_daily_post_match():
     total_score = 0.0
     for m in finished:
         pred = _get_prediction_for_match(m["match_id"])
-        hit, score = _score_prediction_hit(pred, m["home_score"], m["away_score"])
+        hit, score = _score_prediction_hit(pred, m["home_score"], m["away_score"], m)
         total_score += score
         hs = pred.get("predicted_home_score", pred.get("home_score_pred", "?"))
         aw = pred.get("predicted_away_score", pred.get("away_score_pred", "?"))
@@ -259,7 +266,14 @@ def notify_daily_post_match():
             marker = "✅"
         elif score == -1.0:
             marker = "❌"
+        # Build score display with PK/extra-time info
         actual_score_text = f"{m['home_score']}-{m['away_score']}"
+        pk_info = ""
+        et_info = ""
+        if m.get("penalty_home") is not None and m.get("penalty_away") is not None:
+            pk_info = f" (PK {m['penalty_home']}-{m['penalty_away']})"
+        elif m.get("extra_time"):
+            et_info = " (加時)"
         pred_score_text = f"{hs}-{aw}"
         if score == 1.0:
             score_summary = "命中勝負方向"
@@ -267,8 +281,12 @@ def notify_daily_post_match():
             score_summary = "未命中"
         else:
             score_summary = "未知"
+        # Show winner for knockout matches
+        winner_info = ""
+        if m.get("winner"):
+            winner_info = f" → {m['winner']} 晉級"
         lines.append(
-            f"• #{m['match_id']} {m['home_team']} {m['home_score']} - {m['away_score']} {m['away_team']}\n"
+            f"• #{m['match_id']} {m['home_team']} {actual_score_text}{pk_info}{et_info} {m['away_team']}{winner_info}\n"
             f"  🔮 預測：{pred_score_text} {marker} {score_summary}（得分：{score:+.1f}）"
         )
     lines.append("")
@@ -283,7 +301,7 @@ def notify_match_result(m: dict):
     pred = _get_prediction_for_match(m["match_id"])
     hit_text = ""
     if pred and m.get("home_score") is not None and m.get("away_score") is not None:
-        hit, score = _score_prediction_hit(pred, m["home_score"], m["away_score"])
+        hit, score = _score_prediction_hit(pred, m["home_score"], m["away_score"], m)
         hs = pred.get("predicted_home_score", pred.get("home_score_pred", "?"))
         aw = pred.get("predicted_away_score", pred.get("away_score_pred", "?"))
         marker = "✅" if hit else "❌"
@@ -297,14 +315,26 @@ def notify_match_result(m: dict):
             score_summary = "未命中"
         else:
             score_summary = "未知"
-        winner = "和局" if m["home_score"] == m["away_score"] else (
-            m["home_team"] if m["home_score"] > m["away_score"] else m["away_team"]
-        )
+        # Determine winner considering PK
+        if m.get("penalty_home") is not None and m.get("penalty_away") is not None:
+            winner = m.get("winner", "")
+        elif m["home_score"] == m["away_score"]:
+            winner = "和局"
+        else:
+            winner = m["home_team"] if m["home_score"] > m["away_score"] else m["away_team"]
         hit_text = f"\n🔮 預測：{hs}-{aw} {marker} {score_summary}（得分：{score:+.1f}） | 實際勝方：{winner}"
+    # Build score display with PK info
+    score_display = f"{m['home_score']} - {m['away_score']}"
+    pk_info = ""
+    if m.get("penalty_home") is not None and m.get("penalty_away") is not None:
+        pk_info = f" (PK {m['penalty_home']}-{m['penalty_away']})"
+    extra_time_info = ""
+    if m.get("extra_time") and not pk_info:
+        extra_time_info = " (加時賽)"
     msg = (
         f"⚽ <b>2026 世界盃賽果更新</b>\n"
         f"場次：#{m['match_id']} {m['stage']}{' ' + m['group'] + '組' if m['group'] else ''}\n"
-        f"對戰：{m['home_team']} {m['home_score']} - {m['away_score']} {m['away_team']}\n"
+        f"對戰：{m['home_team']} {score_display}{pk_info}{extra_time_info} {m['away_team']}\n"
         f"地點：{m['city']}"
         f"{hit_text}"
     )

@@ -43,13 +43,37 @@ def kickoff_dt(match):
 
 
 def should_update(match, now=None):
-    """判斷這場比賽是否已經到了該更新的時機（開賽後 2 小時且尚未完成）。"""
+    """判斷這場比賽是否已經到了該更新的時機。
+
+    小組賽：開賽後 150 分鐘且尚未完成。
+    淘汰賽：開賽後 150 分鐘且尚未完成；若比分平手但無 PK 欄位也視為未完成。
+    """
     if match.get("status") == "finished":
-        return False
+        # 淘汰賽防護：finished 但比分平手且無 PK → 視為未完成
+        mid = match.get("match_id", 0)
+        hs = match.get("home_score")
+        as_ = match.get("away_score")
+        if 73 <= mid <= 104 and hs is not None and hs == as_:
+            if match.get("penalty_home") is None or match.get("penalty_away") is None:
+                pass  # 不 return，繼續判斷時間
+            else:
+                return False
+        else:
+            return False
     if match.get("home_score") is not None and match.get("away_score") is not None:
-        return False
+        # 淘汰賽平手但無 PK → 仍需更新
+        mid = match.get("match_id", 0)
+        hs = match.get("home_score")
+        as_ = match.get("away_score")
+        if 73 <= mid <= 104 and hs == as_:
+            if match.get("penalty_home") is None or match.get("penalty_away") is None:
+                pass  # 仍需更新
+            else:
+                return False
+        else:
+            return False
     now = now or taipei_now()
-    return now >= kickoff_dt(match) + timedelta(hours=2)
+    return now >= kickoff_dt(match) + timedelta(minutes=150)
 
 
 def fetch_live_score(match_id):

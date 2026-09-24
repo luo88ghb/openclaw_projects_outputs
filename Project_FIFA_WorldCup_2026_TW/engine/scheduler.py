@@ -2,7 +2,7 @@
 Time-correction scheduler for FIFA World Cup 2026 auto-updates.
 
 Scans matches_104.json against Asia/Taipei (UTC+8) current time.
-Triggers an update at: match kickoff time + 120 minutes.
+Triggers an update at: match kickoff time + 150 minutes.
 On trigger:
   1. Generate pre-match prediction for the match if not already set.
   2. Scrape Wikipedia for the match result.
@@ -12,7 +12,7 @@ On trigger:
      so missed scores can be retried by future backfills.
   6. Check prediction hit using probability-based outcome.
   7. Notify dashboard via SSE and Telegram.
-  8. Compute next trigger from the next upcoming match + 120 minutes.
+  8. Compute next trigger from the next upcoming match + 150 minutes.
   9. After each update cycle, trigger rebuild_all_predictions().
      If group-stage results caused a knockout-field change (#73-#104),
      rebuild_knockout_predictions() is called for round-of-16 / quarter / semi / final.
@@ -41,7 +41,7 @@ from telegram_notifier import (
     notify_daily_pre_match,
     notify_daily_post_match,
 )
-from wiki_scraper import get_match_result
+from wiki_scraper import get_match_result, get_match_result_multi_source
 
 DATA_DIR = BASE_DIR / "data"
 PREDICTIONS_DIR = BASE_DIR / "predictions"
@@ -122,7 +122,7 @@ from telegram_notifier import (
     notify_daily_pre_match,
     notify_daily_post_match,
 )
-from wiki_scraper import get_match_result
+from wiki_scraper import get_match_result, get_match_result_multi_source
 
 DATA_DIR = BASE_DIR / "data"
 PREDICTIONS_DIR = BASE_DIR / "predictions"
@@ -163,8 +163,8 @@ def match_datetime(m: dict) -> datetime:
 
 
 def trigger_time(m: dict) -> datetime:
-    """Kickoff time + 120 minutes in Taipei time."""
-    return match_datetime(m) + timedelta(minutes=120)
+    """Kickoff time + 150 minutes in Taipei time."""
+    return match_datetime(m) + timedelta(minutes=150)
 
 
 _local_tz = datetime.now().astimezone().tzinfo
@@ -183,10 +183,50 @@ def _is_score_present(result: dict) -> bool:
     return result is not None and result.get("home_score") is not None and result.get("away_score") is not None
 
 
+def is_knockout_match(match_id: int) -> bool:
+    """淘汰賽 match_id 範圍 73-104。"""
+    return 73 <= match_id <= 104
+
+
+def is_score_final(result: dict, match_id: int) -> bool:
+    """
+    智能判斷比分是否為最終結果。
+
+    小組賽 (match_id < 73)：有比分即為最終。
+    淘汰賽 (match_id >= 73)：
+      - 比分有勝負 → 最終
+      - 比分平手 + 有 PK 欄位 → 最終
+      - 比分平手 + 無 PK 欄位 → 非最終（比賽可能還在加時賽或 PK 大賽）
+    """
+    if not _is_score_present(result):
+        return False
+    hs = result["home_score"]
+    as_ = result["away_score"]
+    if not is_knockout_match(match_id):
+        return True  # 小組賽有比分即最終
+    # 淘汰賽：比分有勝負即最終
+    if hs != as_:
+        return True
+    # 淘汰賽平手：必須有 PK 欄位才算最終
+    pk_h = result.get("penalty_home")
+    pk_a = result.get("penalty_away")
+    if pk_h is not None and pk_a is not None:
+        return True
+    # 平手且無 PK → 非最終
+    return False
+
+
 def _is_match_pending(m: dict) -> bool:
     """True if the match still needs result scraping/prediction checking."""
     # 已結束就是完成
     if m.get("status") == "finished":
+        # 淘汰賽防護：finished 但比分平手且無 PK → 視為未完成，需重抓
+        mid = m.get("match_id", 0)
+        hs = m.get("home_score")
+        as_ = m.get("away_score")
+        if is_knockout_match(mid) and hs is not None and hs == as_:
+            if m.get("penalty_home") is None or m.get("penalty_away") is None:
+                return True  # 需要重抓 PK 結果
         return False
     # 有比分但仍未標 finished 的仍須處理（來源驗證）
     if m.get("home_score") is not None and m.get("away_score") is not None:
@@ -251,9 +291,14 @@ def set_match_checked(engine: WorldCupEngine, m: dict) -> None:
 def process_match(engine: WorldCupEngine, m: dict, retry_until_score: bool = True) -> dict:
     """
     Scrape result and update a single match.
+    
+    滾動式更新機制：
+    - 小組賽：有比分即寫入。
+    - 淘汰賽：比分平手且無 PK 欄位時，不寫入，繼續重試直到取得最終結果。
     Returns a short summary for logging/Telegram.
     """
     match_id = m["match_id"]
+    is_ko = is_knockout_match(match_id)
 
     # 1. Ensure pre-match prediction exists (finished matches may also lack one)
     if not m.get("prediction"):
@@ -263,74 +308,126 @@ def process_match(engine: WorldCupEngine, m: dict, retry_until_score: bool = Tru
     # 1b. If match already has a score but is not marked finished (e.g. manual
     # data fix), just re-check prediction without scraping.
     if m.get("home_score") is not None and m.get("away_score") is not None:
-        pred = engine.check_prediction(match_id)
-        hit_text = ""
-        if pred:
-            hit = pred.get("hit")
-            hit_text = f" {'命中' if hit else '未命中'}"
-        # 標記 checked，避免反覆觸發
-        set_match_checked(engine, m)
-        return {
-            "match_id": match_id,
-            "updated": True,
-            "message": f"Match {match_id}: 已有比分 {m['home_team']} {m['home_score']}-{m['away_score']} {m['away_team']}{hit_text}，已標記 checked。",
+        # 淘汰賽防護：如果比分平手且無 PK，不視為「已有比分」，需繼續抓
+        existing = {
+            "home_score": m.get("home_score"),
+            "away_score": m.get("away_score"),
+            "penalty_home": m.get("penalty_home"),
+            "penalty_away": m.get("penalty_away"),
         }
+        if is_ko and not is_score_final(existing, match_id):
+            print(f"[Scheduler] Match {match_id}: 淘汰賽平手 {existing['home_score']}-{existing['away_score']} 且無 PK，需重新爬取最終結果。", flush=True)
+            # 不 return，繼續往下爬取
+        else:
+            pred = engine.check_prediction(match_id)
+            hit_text = ""
+            if pred:
+                hit = pred.get("hit")
+                hit_text = f" {'命中' if hit else '未命中'}"
+            # 標記 checked，避免反覆觸發
+            set_match_checked(engine, m)
+            return {
+                "match_id": match_id,
+                "updated": True,
+                "message": f"Match {match_id}: 已有比分 {m['home_team']} {m['home_score']}-{m['away_score']} {m['away_team']}{hit_text}，已標記 checked。",
+            }
 
-    # 2. Scrape Wikipedia
-    result = get_match_result(
-        m["home_team"], m["away_team"], m["date"], m["time_taiwan"]
-    )
+    # 2. Scrape Wikipedia (multi-source for knockout matches)
+    if is_ko:
+        result = get_match_result_multi_source(
+            m["home_team"], m["away_team"], m["date"], m["time_taiwan"],
+            is_knockout=True,
+        )
+    else:
+        result = get_match_result(
+            m["home_team"], m["away_team"], m["date"], m["time_taiwan"]
+        )
 
-    # 3. Retry loop if Wikipedia has no score yet (every 5 minutes)
-    if not _is_score_present(result) and retry_until_score:
+    # 3. Retry loop: 滾動式重試
+    #    - 一般情況：無比分 → 每 5 分鐘重試，最多 60 分鐘
+    #    - 淘汰賽平手無 PK：有比分但非最終 → 繼續重試直到取得 PK 或勝負
+    if not is_score_final(result, match_id) and retry_until_score:
         deadline = taipei_now() + timedelta(minutes=MAX_RETRY_MINUTES)
-        while not _is_score_present(result) and taipei_now() < deadline:
-            print(
-                f"[Scheduler] Match {match_id}: 維基百科尚未公布比分（台北時間 {taipei_now().strftime('%Y-%m-%d %H:%M')}），"
-                f"{RETRY_DELAY_SECONDS // 60} 分鐘後重試...",
-                flush=True,
-            )
+        while not is_score_final(result, match_id) and taipei_now() < deadline:
+            if not _is_score_present(result):
+                print(
+                    f"[Scheduler] Match {match_id}: 維基百科尚未公布比分（台北時間 {taipei_now().strftime('%Y-%m-%d %H:%M')}），"
+                    f"{RETRY_DELAY_SECONDS // 60} 分鐘後重試...",
+                    flush=True,
+                )
+            else:
+                # 有比分但淘汰賽平手無 PK
+                print(
+                    f"[Scheduler] Match {match_id}: 淘汰賽平手 {result['home_score']}-{result['away_score']} 且無 PK，"
+                    f"比賽可能仍在加時賽或 PK 大賽，{RETRY_DELAY_SECONDS // 60} 分鐘後重試...",
+                    flush=True,
+                )
             time.sleep(RETRY_DELAY_SECONDS)
-            result = get_match_result(
-                m["home_team"], m["away_team"], m["date"], m["time_taiwan"]
-            )
+            if is_ko:
+                result = get_match_result_multi_source(
+                    m["home_team"], m["away_team"], m["date"], m["time_taiwan"],
+                    is_knockout=True,
+                )
+            else:
+                result = get_match_result(
+                    m["home_team"], m["away_team"], m["date"], m["time_taiwan"]
+                )
 
-    # 4. Only mark checked when score was found OR when explicitly skipping (backfill).
-    # If score not present, leave it unchecked so backfill/retries keep trying later.
-    if _is_score_present(result):
+    # 4. 判斷是否取得最終比分
+    if is_score_final(result, match_id):
         set_match_checked(engine, m)
     elif not retry_until_score:
         # Backfill mode: avoid hammering the same match in one session, but still
         # allow future backfills to retry because scrape_checked remains False.
         pass
     else:
-        # Real-time trigger with no score after retries - do NOT mark checked
+        # Real-time trigger with no final score after retries - do NOT mark checked
         # so the next scheduler cycle / backfill will retry.
-        print(
-            f"[Scheduler] Match {match_id}: 比賽結束後 {MAX_RETRY_MINUTES} 分鐘仍未取得比分，暫時不標記 checked，等待下次補抓。",
-            flush=True,
-        )
+        if _is_score_present(result) and is_ko:
+            print(
+                f"[Scheduler] Match {match_id}: 淘汰賽平手 {result['home_score']}-{result['away_score']} 且無 PK，"
+                f"{MAX_RETRY_MINUTES} 分鐘內未取得最終結果，暫不標記 checked，等待下次補抓。",
+                flush=True,
+            )
+        else:
+            print(
+                f"[Scheduler] Match {match_id}: 比賽結束後 {MAX_RETRY_MINUTES} 分鐘仍未取得比分，暫時不標記 checked，等待下次補抓。",
+                flush=True,
+            )
         return {
             "match_id": match_id,
             "updated": False,
-            "message": f"Match {match_id}: 維基百科尚未公布比分，暫時不標記為檢查過，稍後補抓。",
+            "message": f"Match {match_id}: 尚未取得最終比分，保留補抓機會。",
         }
 
-    if not _is_score_present(result):
+    if not is_score_final(result, match_id):
         return {
             "match_id": match_id,
             "updated": False,
-            "message": f"Match {match_id}: 維基百科尚未公布比分，已保留補抓機會。",
+            "message": f"Match {match_id}: 尚未取得最終比分，已保留補抓機會。",
         }
 
     # 5. Update score and check prediction (probability-based outcome)
-    engine.update_score(match_id, result["home_score"], result["away_score"])
+    engine.update_score(
+        match_id,
+        result["home_score"],
+        result["away_score"],
+        extra_time=result.get("extra_time", False),
+        penalty_home=result.get("penalty_home"),
+        penalty_away=result.get("penalty_away"),
+        winner=result.get("winner"),
+    )
     pred = engine.check_prediction(match_id)
 
     hit_text = ""
     if pred:
         hit = pred.get("hit")
         hit_text = f" {'命中' if hit else '未命中'}"
+
+    # Build score display string for notifications
+    score_display = f"{result['home_score']}-{result['away_score']}"
+    if result.get("penalty_home") is not None:
+        score_display += f" (PK {result['penalty_home']}-{result['penalty_away']})"
 
     # 6. Telegram notification with fresh match data
     try:
@@ -341,11 +438,172 @@ def process_match(engine: WorldCupEngine, m: dict, retry_until_score: bool = Tru
     # 7. Push dashboard update
     notify_dashboard()
 
+    # 8. 回溯校驗：往前回查前 N 場已完成比賽，比對資料一致性
+    try:
+        retro_fixes = retro_validate(engine, match_id)
+        if retro_fixes:
+            # 如有修正，推送一次 dashboard 更新
+            notify_dashboard()
+    except Exception as e:
+        print(f"[Scheduler] Retro-validation failed: {e}", flush=True)
+
     return {
         "match_id": match_id,
         "updated": True,
-        "message": f"Match {match_id}: 更新 {m['home_team']} {result['home_score']}-{result['away_score']} {m['away_team']}{hit_text}",
+        "message": f"Match {match_id}: 更新 {m['home_team']} {score_display} {m['away_team']}{hit_text}",
     }
+
+
+# ── Retro-validation: look back N matches to catch stale/wrong scores ───────
+RETRO_LOOKBACK = 4  # How many preceding finished matches to re-verify
+
+
+def retro_validate(engine: WorldCupEngine, anchor_match_id: int, lookback: int = RETRO_LOOKBACK) -> list[dict]:
+    """
+    回溯校驗機制：以 anchor 場次為基準，往前回查前 N 場已完成的比賽。
+    
+    邏輯：
+    1. 找出 match_id < anchor_match_id 且 status='finished' 的最近 N 場。
+    2. 對每場重新爬取維基百科比分。
+    3. 比對爬取結果與目前資料：
+       - 比分不一致 → 修正 + 重算預測命中
+       - 淘汰賽平手無 PK 但有最新 PK 資料 → 補上 PK
+       - 缺少 extra_time 標記 → 補上
+    4. 回傳修正清單。
+    
+    安全原則：
+    - 只修正有明確爬取證據的資料
+    - 不刪除已有 PK 欄位
+    - 每次修正都記錄日誌
+    """
+    fixes = []
+    
+    # 找出前 N 場已完成的比賽
+    candidates = []
+    for m in engine.matches:
+        mid = m.get("match_id", 0)
+        if mid >= anchor_match_id:
+            continue
+        if m.get("status") != "finished":
+            continue
+        if m.get("home_score") is None:
+            continue
+        candidates.append(m)
+    
+    # 按 match_id 降序取前 N 場（最接近 anchor 的）
+    candidates.sort(key=lambda x: x["match_id"], reverse=True)
+    candidates = candidates[:lookback]
+    
+    if not candidates:
+        return fixes
+    
+    print(f"[RetroValidate] 回溯校驗 {len(candidates)} 場比賽 (anchor=#{anchor_match_id})...", flush=True)
+    
+    for m in candidates:
+        mid = m["match_id"]
+        stored_hs = m.get("home_score")
+        stored_as = m.get("away_score")
+        stored_et = m.get("extra_time", False)
+        stored_pkh = m.get("penalty_home")
+        stored_pka = m.get("penalty_away")
+        stored_winner = m.get("winner")
+        
+        # 重新爬取 (淘汰賽使用多源驗證)
+        try:
+            if is_knockout_match(mid):
+                result = get_match_result_multi_source(
+                    m["home_team"], m["away_team"], m["date"], m["time_taiwan"],
+                    is_knockout=True,
+                )
+            else:
+                result = get_match_result(
+                    m["home_team"], m["away_team"], m["date"], m["time_taiwan"]
+                )
+        except Exception as e:
+            print(f"[RetroValidate] Match {mid}: 爬取失敗 ({e})，跳過。", flush=True)
+            continue
+        
+        if not _is_score_present(result):
+            # 維基百科沒有比分，無法校驗
+            continue
+        
+        wiki_hs = result["home_score"]
+        wiki_as = result["away_score"]
+        wiki_et = result.get("extra_time", False)
+        wiki_pkh = result.get("penalty_home")
+        wiki_pka = result.get("penalty_away")
+        wiki_winner = result.get("winner")
+        
+        needs_fix = False
+        fix_reason = ""
+        
+        # 比對比分
+        if wiki_hs != stored_hs or wiki_as != stored_as:
+            needs_fix = True
+            fix_reason = f"比分不一致: 儲存 {stored_hs}-{stored_as} vs 維基 {wiki_hs}-{wiki_as}"
+        
+        # 淘汰賽平手無 PK → 檢查維基是否有 PK 資料
+        if is_knockout_match(mid) and stored_hs == stored_as:
+            if stored_pkh is None and wiki_pkh is not None:
+                needs_fix = True
+                fix_reason = f"淘汰賽平手缺少 PK: 儲存無 PK vs 維基 PK {wiki_pkh}-{wiki_pka}"
+        
+        # 缺少 extra_time 標記
+        if wiki_et and not stored_et:
+            if wiki_hs != stored_hs or wiki_as != stored_as:
+                # 比分已經要修正了，extra_time 會一起更新
+                pass
+            else:
+                needs_fix = True
+                fix_reason = f"缺少加時賽標記: 儲存 ET={stored_et} vs 維基 ET={wiki_et}"
+        
+        # 缺少 winner
+        if is_knockout_match(mid) and not stored_winner and wiki_winner:
+            if needs_fix:
+                pass  # 會一起更新
+            else:
+                needs_fix = True
+                fix_reason = f"缺少勝者標記: 儲存無 winner vs 維基 winner={wiki_winner}"
+        
+        if not needs_fix:
+            continue
+        
+        # 執行修正
+        print(f"[RetroValidate] Match {mid}: 發現差異 — {fix_reason}", flush=True)
+        
+        # 使用維基資料更新
+        engine.update_score(
+            mid,
+            wiki_hs,
+            wiki_as,
+            extra_time=wiki_et,
+            penalty_home=wiki_pkh,
+            penalty_away=wiki_pka,
+            winner=wiki_winner,
+        )
+        
+        # 重算預測命中
+        pred = engine.check_prediction(mid)
+        hit_text = ""
+        if pred:
+            hit_text = f" 命中={pred.get('hit')}"
+        
+        fixes.append({
+            "match_id": mid,
+            "reason": fix_reason,
+            "old_score": f"{stored_hs}-{stored_as}",
+            "new_score": f"{wiki_hs}-{wiki_as}",
+            "hit": pred.get("hit") if pred else None,
+        })
+        
+        print(f"[RetroValidate] Match {mid}: 已修正 — {stored_hs}-{stored_as} → {wiki_hs}-{wiki_as}{hit_text}", flush=True)
+    
+    if fixes:
+        print(f"[RetroValidate] 完成，修正了 {len(fixes)} 場比賽。", flush=True)
+    else:
+        print(f"[RetroValidate] 完成，所有前 {len(candidates)} 場比賽資料一致。", flush=True)
+    
+    return fixes
 
 
 def run_backfill(engine: WorldCupEngine) -> None:
@@ -617,7 +875,7 @@ def run_scheduler():
             print(
                 f"[Scheduler] Next trigger: match {next_match['match_id']} "
                 f"at Taipei {next_t.strftime('%Y-%m-%d %H:%M')} "
-                f"(kickoff {next_match['date']} {next_match['time_taiwan']} +120min, "
+                f"(kickoff {next_match['date']} {next_match['time_taiwan']} +150min, "
                 f"stadium local ~{_wiki_local_datetime(next_match).strftime('%Y-%m-%d %H:%M')}). "
                 f"Sleeping {int(wait_seconds)}s.",
                 flush=True,

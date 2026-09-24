@@ -1,4 +1,4 @@
-<!-- 下載時間: 2026-06-25 19:40:00 Asia/Taipei | 版本: v2.2.14 -->
+<!-- 下載時間: 2026-07-04 21:30:00 Asia/Taipei | 版本: v2.3.4 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -12,7 +12,7 @@
   <header>
     <h1>🏆 2026 世界盃足球賽 台灣時間儀表板</h1>
     <p>Asia/Taipei UTC+8｜104 場完整賽程｜轉播：Hami Video / ELTA.tv</p>
-    <p id="version-info">版本: <span id="version">v2.2.14</span>｜最後更新: <span id="last-update">2026-06-25 19:40:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
+    <p id="version-info">版本: <span id="version">v2.3.4</span>｜最後更新: <span id="last-update">2026-07-04 21:30:00（台北時間）</span>｜<a href="predictions_history.html" style="color: #4fc3f7;">📊 預測歷史紀錄</a></p>
   </header>
 
   <main>
@@ -74,12 +74,16 @@
       </select>
     </section>
 
-    <section>
+    <section id="match-section">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
         <h2 style="margin:0;">📅 完整賽程</h2>
-        <button id="jump-to-latest" class="stage-tab">⬇️ 跳到最近賽局</button>
+        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <button id="toggle-group-stage" class="stage-tab" data-collapsed="false">🔽 收攏小組賽</button>
+          <button id="jump-to-latest" class="stage-tab">⬇️ 跳到最近賽局</button>
+        </div>
       </div>
-      <div id="match-table-container">
+      <div id="stage-modals-root"></div>
+      <div id="match-table-container" class="stage-expanded">
         <table id="match-table">
           <thead>
             <tr>
@@ -115,38 +119,37 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="prediction-history-title">預測歷史</h3>
-        <button class="modal-close">&times;</button>
+        <button class="modal-close">×</button>
       </div>
       <div id="prediction-history-body">
         <p>載入中...</p>
       </div>
-      <div id="user-feedback-panel" class="user-feedback-panel hidden">
-        <h4>👤 用戶反饋預測獎懲</h4>
-        <p class="feedback-desc">請針對此場次 L1 / L2 預測的準確度給予獎懲，分數將納入模型信任權重調整。</p>
-        <p id="feedback-disabled-notice" class="feedback-disabled-notice hidden">⚠️ 此場比賽尚未結束，賽後才能給予反饋。</p>
+      <div id="user-feedback-panel" class="hidden">
+        <h4>👤 用戶模型反饋（限已結束場次）</h4>
+        <div id="feedback-disabled-notice" class="hidden" style="color:#ff6b6b;">此場尚未結束，無法評分。</div>
         <div class="feedback-row" id="feedback-row-l1">
-          <span class="feedback-label">L1 FIFA 排名</span>
+          <span>L1 FIFA</span>
           <select class="feedback-select" data-model="l1">
             <option value="">選擇獎懲</option>
-            <option value="1">+1 表現優秀</option>
-            <option value="0.5">+0.5 略有幫助</option>
-            <option value="-0.5">-0.5 略有失準</option>
-            <option value="-1">-1 表現糟糕</option>
+            <option value="1">+1 命中 / 很有幫助</option>
+            <option value="0.5">+0.5 部分命中</option>
+            <option value="-0.5">-0.5 部分偏離</option>
+            <option value="-1">-1 未命中 / 誤導</option>
           </select>
+          <span class="feedback-status"></span>
           <button class="feedback-submit" data-model="l1">送出</button>
-          <span class="feedback-status" data-model="l1"></span>
         </div>
         <div class="feedback-row" id="feedback-row-l2">
-          <span class="feedback-label">L2 Elo 評分</span>
+          <span>L2 Elo</span>
           <select class="feedback-select" data-model="l2">
             <option value="">選擇獎懲</option>
-            <option value="1">+1 表現優秀</option>
-            <option value="0.5">+0.5 略有幫助</option>
-            <option value="-0.5">-0.5 略有失準</option>
-            <option value="-1">-1 表現糟糕</option>
+            <option value="1">+1 命中 / 很有幫助</option>
+            <option value="0.5">+0.5 部分命中</option>
+            <option value="-0.5">-0.5 部分偏離</option>
+            <option value="-1">-1 未命中 / 誤導</option>
           </select>
+          <span class="feedback-status"></span>
           <button class="feedback-submit" data-model="l2">送出</button>
-          <span class="feedback-status" data-model="l2"></span>
         </div>
       </div>
     </div>
@@ -155,33 +158,19 @@
   <div id="prediction-guide-modal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 id="prediction-guide-title">📖 預測標準說明</h3>
-        <button class="modal-close">&times;</button>
+        <h3>📖 預測標準說明</h3>
+        <button class="modal-close">×</button>
       </div>
-      <div id="prediction-guide-body" style="padding:1rem;line-height:1.6;">
-        <h4>模型說明</h4>
-        <ul>
-          <li><strong>L1 = FIFA 排名模型：</strong>以各國 FIFA 世界排名計算，排名越前實力越強，考慮主場優勢。</li>
-          <li><strong>L2 = Elo 評分模型：</strong>以 Elo 評分系統計算，評分越高代表近期實力越強，動態反映球隊狀態。</li>
-        </ul>
+      <div id="prediction-guide-body" style="line-height:1.7;">
+        <h4>L1 / L2 模型</h4>
+        <p><strong>L1 FIFA 排名模型</strong>：根據最新 FIFA 男子國家隊世界排名，排名越高（數字越小）勝率越高。</p>
+        <p><strong>L2 Elo 評分模型</strong>：根據 Elo 等級分系統，分數越高表示近期綜合實力越強。</p>
         <h4>融合權重</h4>
-        <p>最終融合預測 = L1 權重 × L1機率 + L2 權重 × L2機率</p>
-        <p>權重比例來自兩個來源：</p>
-        <ul>
-          <li>歷史命中：根據兩模型在已結束賽事的實際命中表現自動調整</li>
-          <li>用戶反饋：您對各模型預測的獎懲評分會納入權重修正</li>
-        </ul>
+        <p>融合預測 = L1 權重 × L1 機率 + L2 權重 × L2 機率。權重根據兩模型在<strong>已結束場次的命中率</strong>與<strong>用戶反饋</strong>以 softmax 動態計算，每場結束後自動調整。</p>
         <h4>命中判定</h4>
-        <p>融合預測最高機率的方向（即「主勝」「和局」「客勝」）與實際賽果比對，相同即為命中。</p>
-        <h4>預測修正機制</h4>
-        <p>每次賽事結束後，系統會：</p>
-        <ol>
-          <li>根據實際結果計算兩模型的新命中率</li>
-          <li>您的反饋獎懲也一併計入</li>
-          <li>動態調整 L1/L2 的融合權重</li>
-          <li>下一場預測將反映最新的權重配置</li>
-        </ol>
-        <p style="color:var(--muted);font-size:0.85rem;">融合預測僅供參考，不保證命中。足球充滿不確定性，請結合其他資訊自行判斷。</p>
+        <p>以「預測機率最高之結果（主勝 / 和局 / 客勝）對比實際結果」為準。若機率全為 0，則回退到比數預測。</p>
+        <h4>滾動修正</h4>
+        <p>每次用戶提交反饋後，系統會重新計算所有未來場次的融合預測，因此越早階段看到的預測可能隨著資料累積而更新。</p>
       </div>
     </div>
   </div>

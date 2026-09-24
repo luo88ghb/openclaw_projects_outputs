@@ -18,7 +18,7 @@ import models_checker
 
 # --- 1. 配置與路徑初始化 ---
 CLIENT_ID = str(uuid.uuid4())
-COMFY_SERVER = "127.0.0.1:8188"
+COMFY_SERVER = "127.0.0.1:8000"
 WORKSPACE = r"C:\Users\danny\.openclaw\workspace\projects\Comfyui_Qwen2511_Anti"
 RESULTS_DIR = os.path.join(WORKSPACE, "Anti_Results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
