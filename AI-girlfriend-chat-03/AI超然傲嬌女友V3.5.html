@@ -364,6 +364,107 @@
             box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
         }
 
+        /* 生圖提示詞編輯彈窗 */
+        .pe-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 12, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .pe-card {
+            width: min(760px, 94vw);
+            max-height: 90vh;
+            overflow: auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+        }
+
+        .pe-card h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #f472b6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pe-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pe-meta select {
+            background: rgba(12, 10, 22, 0.8);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .pe-card textarea {
+            width: 100%;
+            min-height: 190px;
+            box-sizing: border-box;
+            background: rgba(12, 10, 22, 0.8);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: Consolas, monospace;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .pe-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .pe-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.2s;
+        }
+
+        .pe-btn.primary {
+            background: var(--accent-gradient);
+            border-color: var(--accent-pink);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .pe-btn.primary:hover { box-shadow: 0 0 16px rgba(236, 72, 153, 0.5); }
+        .pe-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .pe-status {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            min-height: 1.2em;
+            white-space: pre-wrap;
+        }
+
         .gf-image-prompt {
             padding: 9px 12px;
             font-size: 0.72rem;
@@ -1130,6 +1231,12 @@
                             <input type="number" id="img-height-input" min="256" max="2048" step="16" value="480" style="width:110px; padding:6px; background:var(--glass-card); border:1px solid var(--glass-border); border-radius:8px; color:var(--text-primary);">
                             <span style="font-size:0.75rem; color:var(--text-muted);">px（越大越慢）</span>
                         </div>
+                    <div class="field-group">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="prompt-edit-checkbox" checked style="width:auto; margin:0;">
+                            <span>🎨 生圖前彈出提示詞編輯視窗（測試用：可手動編修 prompt 再送 Gemini 生圖）</span>
+                        </label>
+                    </div>
                     </div>
                     <div class="field-group" id="gemini-image-config-box" style="display:none;">
                         <div class="field-label">Gemini 生圖模型</div>
@@ -1233,6 +1340,7 @@ const DEFAULT_CONFIG = {
     geminiImageModel: 'gemini-3.1-flash-image',
     geminiImageKey: '',
     pollinationsToken: '',
+    promptEditModal: true,
     portraitImage: '',
     portraitFeatures: ''
 };
@@ -1397,6 +1505,7 @@ const ConfigManager = {
         document.getElementById('image-engine-select').value = APP_CONFIG.imageEngine || 'pollinations';
         document.getElementById('img-width-input').value = APP_CONFIG.imgWidth || 640;
         document.getElementById('img-height-input').value = APP_CONFIG.imgHeight || 480;
+        document.getElementById('prompt-edit-checkbox').checked = APP_CONFIG.promptEditModal !== false;
         document.getElementById('gemini-image-model-select').value = APP_CONFIG.geminiImageModel || 'gemini-3.1-flash-image';
         document.getElementById('gemini-image-key-input').value = APP_CONFIG.geminiImageKey || '';
         this.refreshPortraitUI();
@@ -1437,6 +1546,7 @@ const ConfigManager = {
         APP_CONFIG.imageEngine = document.getElementById('image-engine-select').value;
         APP_CONFIG.imgWidth = parseInt(document.getElementById('img-width-input').value, 10) || 640;
         APP_CONFIG.imgHeight = parseInt(document.getElementById('img-height-input').value, 10) || 480;
+        APP_CONFIG.promptEditModal = document.getElementById('prompt-edit-checkbox').checked;
         APP_CONFIG.geminiImageModel = document.getElementById('gemini-image-model-select').value;
         APP_CONFIG.geminiImageKey = document.getElementById('gemini-image-key-input').value.trim();
         APP_CONFIG.portraitFeatures = document.getElementById('portrait-features-input').value.trim();
@@ -2048,6 +2158,23 @@ const ImageService = {
                 imgWrapper.remove();
             };
         };
+        if (APP_CONFIG.promptEditModal) {
+            // 測試模式：語音播完後，生圖前先彈窗讓使用者編輯提示詞，點擊才送 Gemini 生圖
+            const statusEl = imgWrapper.querySelector('div');
+            if (statusEl) statusEl.innerHTML = '<div style="padding:15px; text-align:center; color:#a855f7; font-size:0.8rem;">⏸️ 等待提示詞編輯確認（請在彈出視窗中操作）...</div>';
+            PromptEditModal.open(prompt, (editedPrompt, model) => {
+                callGeminiImage(editedPrompt, model, (imgB64) => {
+                    const gImg = new Image();
+                    finishImg(gImg);
+                    gImg.src = 'data:image/png;base64,' + imgB64;
+                });
+            }, () => {
+                imgWrapper.remove();
+                console.log('[影像生成] 已取消生圖（彈窗取消）。');
+            });
+            return;
+        }
+
         if (useGemini) {
             // Google Gemini Image：有肖像 → 圖生圖編輯（保持五官）；無肖像 → 文生圖
             const gModel = APP_CONFIG.geminiImageModel || 'gemini-3.1-flash-image';
@@ -2250,6 +2377,108 @@ const PortraitService = {
     }
 };
 
+// --- 生圖提示詞編輯彈窗（測試模式） ---
+const PromptEditModal = {
+    open(defaultPrompt, onGenerate, onCancel) {
+        document.querySelectorAll('.pe-overlay').forEach(e => e.remove());
+        const overlay = document.createElement('div');
+        overlay.className = 'pe-overlay';
+        const card = document.createElement('div');
+        card.className = 'pe-card';
+        card.innerHTML = `
+            <h3>🎨 生圖提示詞編輯 (Gemini Image)</h3>
+            <div class="pe-meta">
+                <span>模型：</span>
+                <select id="pe-model">
+                    <option value="gemini-2.5-flash-image" selected>gemini-2.5-flash-image (Nano Banana)</option>
+                    <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2)</option>
+                    <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (輕量)</option>
+                    <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro)</option>
+                </select>
+            </div>
+            <textarea id="pe-textarea" spellcheck="false"></textarea>
+            <div class="pe-actions">
+                <button id="pe-generate" class="pe-btn primary">🚀 生成圖片</button>
+                <button id="pe-cancel" class="pe-btn">❌ 取消生圖</button>
+            </div>
+            <div id="pe-status" class="pe-status"></div>`;
+        overlay.appendChild(card);
+        document.body.appendChild(overlay);
+        const ta = card.querySelector('#pe-textarea');
+        ta.value = defaultPrompt;
+        const modelSel = card.querySelector('#pe-model');
+        modelSel.value = APP_CONFIG.geminiImageModel || 'gemini-2.5-flash-image';
+        const peStatus = card.querySelector('#pe-status');
+        peStatus.innerText = APP_CONFIG.portraitImage ? '📷 含肖像原圖（圖生圖·保持五官）— 編輯 prompt 後點擊生成' : '📝 純文字生圖（未上傳肖像）— 編輯 prompt 後點擊生成';
+        const genBtn = card.querySelector('#pe-generate');
+        const cancelBtn = card.querySelector('#pe-cancel');
+        const close = () => overlay.remove();
+        cancelBtn.onclick = () => { close(); onCancel(); };
+        genBtn.onclick = async () => {
+            const editedPrompt = ta.value.trim();
+            if (!editedPrompt) { peStatus.innerText = '⚠️ 提示詞為空'; return; }
+            const model = modelSel.value;
+            genBtn.disabled = true;
+            cancelBtn.disabled = true;
+            peStatus.innerText = `⏳ 正在呼叫 ${model} 生成中...`;
+            try {
+                const imgB64 = await callGeminiImage(editedPrompt, model);
+                close();
+                onGenerate(imgB64);
+            } catch (e) {
+                peStatus.innerText = '❌ ' + e.message;
+                genBtn.disabled = false;
+                cancelBtn.disabled = false;
+            }
+        };
+    }
+};
+
+async function callGeminiImage(prompt, model) {
+    const parts = [{ text: prompt }];
+    if (APP_CONFIG.portraitImage) {
+        const m = APP_CONFIG.portraitImage.match(/^data:(image\/[a-z]+);base64,(.*)$/);
+        if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+    }
+    const gKey = APP_CONFIG.geminiImageKey || APP_CONFIG.geminiKey || '';
+    const body = {
+        contents: [{ parts: parts }],
+        generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: ImageService.nearestAspect(APP_CONFIG.imgWidth || 640, APP_CONFIG.imgHeight || 480) } }
+    };
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent` + '?key=' + encodeURIComponent(gKey);
+    let imgB64 = null;
+    let attempt = 0;
+    while (attempt < 2 && !imgB64) {
+        attempt++;
+        const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        if (!resp.ok) {
+            const eb = await resp.text();
+            if (resp.status === 429 && attempt === 1) {
+                console.warn('[影像生成] Gemini 429 限流，8 秒後自動重試一次...');
+                await new Promise(r => setTimeout(r, 8000));
+                continue;
+            }
+            if (resp.status === 429) throw new Error('Gemini 生圖 429 — 免費層無生圖額度，請在 Google Cloud 綁定計費');
+            throw new Error(`HTTP ${resp.status}: ${eb.substring(0, 250)}`);
+        }
+        const data = await resp.json();
+        for (const cand of (data.candidates || [])) {
+            for (const part of (cand.content && cand.content.parts || [])) {
+                const inline = part.inline_data || part.inlineData;
+                if (inline && inline.data) imgB64 = inline.data;
+            }
+        }
+        if (!imgB64) throw new Error('Gemini 回應中無圖片');
+    }
+    if (!imgB64) throw new Error('Gemini 生圖失敗（重試後仍失敗）');
+    return imgB64;
+}
+
+// --- 介面事件綁定與控制器 ---
 // --- 介面事件綁定與控制器 ---
 document.addEventListener('DOMContentLoaded', () => {
     LogManager.init();
