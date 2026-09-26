@@ -2048,47 +2048,46 @@ const ImageService = {
         if (!APP_CONFIG.enableImage) return;
 
         // 場景線索：優先萃取回覆中的括號動作/表情描述，無則取前 35 字
-        // 表情映射：從回覆文字判斷 → 簡單表情敘述（羅哥規範：禁止小聲嘀咕/眼神/嘆氣類細節描述）
+        // 表情/場景/動作映射（羅哥規範）：從回覆文字判斷，禁止小聲嘀咕/眼睛/嘆氣類細節描述
         const EMOTION_MAP = [
-            { re: /笑|開心|高興|愉快|喜/, exp: '開心的表情', deco: 'sparkles, hearts, and party popper emoji style floating icons' },
-            { re: /生氣|憤怒|瞪|火大|跺腳|惱/, exp: '生氣的表情', deco: 'flame and anger-vein emoji style floating icons' },
-            { re: /睏|累|睡|打哈欠|想睡/, exp: '想睡的表情', deco: 'sleeping Zzz and sleepy face emoji style floating icons' },
-            { re: /驚訝|嚇|震撼|瞠|瞪大/, exp: '驚訝的表情', deco: 'exclamation and star emoji style floating icons' },
-            { re: /難過|傷心|低落/, exp: '嘆氣的表情', deco: 'rain cloud and teary emoji style floating icons' },
-            { re: /得意|驕傲|壞笑|調皮|偷笑|嘻/, exp: '跩酷的表情', deco: 'smirking face and sparkle emoji style floating icons' },
-            { re: /害羞|臉紅|不好意思|羞/, exp: '害羞的表情', deco: 'blush and heart emoji style floating icons' },
-            { re: /吃|點餐|美食|喝|宵夜|好吃/, exp: '開心吃東西的表情', deco: 'delicious food and yum emoji style floating icons' },
+            { re: /笑|開心|高興|愉快|喜/, phrase: '俏皮開心的表情和動作', deco: 'sparkles, hearts, and party popper emoji style floating icons' },
+            { re: /生氣|憤怒|瞪|火大|跺腳|惱/, phrase: '生氣跺腳的表情和動作', deco: 'flame and anger-vein emoji style floating icons' },
+            { re: /睏|累|睡|打哈欠|想睡/, phrase: '睏倦想睡的表情和動作', deco: 'sleeping Zzz and sleepy face emoji style floating icons' },
+            { re: /驚訝|嚇|震撼|瞠|瞪大/, phrase: '驚訝瞪大的表情和動作', deco: 'exclamation and star emoji style floating icons' },
+            { re: /難過|傷心|低落/, phrase: '難過嘆氣的表情和動作', deco: 'rain cloud and teary emoji style floating icons' },
+            { re: /得意|驕傲|壞笑|調皮|偷笑|嘻/, phrase: '跩酷得意的表情和動作', deco: 'smirking face and sparkle emoji style floating icons' },
+            { re: /害羞|臉紅|不好意思|羞/, phrase: '害羞臉紅的表情和動作', deco: 'blush and heart emoji style floating icons' },
+            { re: /吃|點餐|美食|喝|宵夜|好吃/, phrase: '開心吃東西的表情和動作', deco: 'delicious food and yum emoji style floating icons' },
         ];
-        const mood = EMOTION_MAP.find(e => e.re.test(contextText)) || { exp: '傲嬌俏皮的表情', deco: 'sparkle and heart emoji style floating icons' };
-        // 場景映射：從回覆內容推斷背景（無匹配 → 預設晚上的居家客廳）
+        const mood = EMOTION_MAP.find(e => e.re.test(contextText)) || { phrase: '俏皮的表情和動作', deco: 'sparkle and heart emoji style floating icons' };
+        // 場景映射：含預設時間（對話有明確時間詞時覆蓋）
         const SCENE_MAP = [
-            { re: /吃|點餐|美食|喝|宵夜|好吃|餐廳/, scene: '在餐廳裡' },
-            { re: /看書|讀書|閱讀|書/, scene: '在書房裡' },
-            { re: /睏|累|睡|打哈欠|晚安/, scene: '在溫暖的臥室裡' },
-            { re: /遊戲|電腦|打電動/, scene: '在電競房裡' },
-            { re: /出門|逛街|散步|街上/, scene: '在夜晚的街頭' },
-            { re: /唱|歌|音樂/, scene: '在錄音室裡' },
-            { re: /廚房|做菜|煮/, scene: '在居家廚房裡' },
+            { re: /公園|戶外|散步|走路|跑步/, bg: '白天的公園裡' },
+            { re: /頂樓|陽台/, bg: '晚上的頂樓陽台上' },
+            { re: /咖啡|咖啡廳/, bg: '白天的咖啡廳裡' },
+            { re: /餐廳|吃|點餐|美食|宵夜|好吃/, bg: '晚上的餐廳裡' },
+            { re: /客廳|沙發|看電視/, bg: '白天的客廳裡' },
+            { re: /臥室|睡|睏|晚安/, bg: '晚上的臥室裡' },
+            { re: /書房|看書|讀書|閱讀/, bg: '白天的書房裡' },
+            { re: /廚房|做菜|煮/, bg: '白天的廚房裡' },
+            { re: /電競|遊戲|打電動/, bg: '晚上的電競房裡' },
+            { re: /街上|逛街/, bg: '晚上的街頭上' },
         ];
         const sceneMatch = SCENE_MAP.find(s => s.re.test(contextText));
-        const bgText = sceneMatch ? sceneMatch.scene : '在晚上的居家客廳裡';
-        // 動作萃取：取含身體動作的括號描述（過濾小聲嘀咕/眼睛/嘆氣等細節表達）
-        const actions = [];
-        const reAct = /[（(]([^）)]{2,30})[）)]/g;
-        let am;
-        while ((am = reAct.exec(contextText)) !== null && actions.length < 3) {
-            const t = am[1].trim();
-            if (t && actions.indexOf(t) === -1 && !/嘆|嘀咕|眼睛|微光|小聲/.test(t)) actions.push(t);
-        }
-        const bodyAction = (actions.find(a => /坐|站|走|躺|抱|伸手|揮|靠|轉|別過/.test(a)) || actions[0] || '自然優雅的姿態');
+        // 時間推斷：對話有明確時間詞時覆蓋場景預設
+        let timeW = null;
+        if (/白天|早上|上午|中午|下午|日間/.test(contextText)) timeW = '白天';
+        else if (/晚上|夜晚|深夜|半夜|晚間|宵夜/.test(contextText)) timeW = '晚上';
+        const bgText = sceneMatch ? (timeW ? sceneMatch.bg.replace(/^(白天|晚上)/, timeW) : sceneMatch.bg) : (timeW ? `${timeW}的居家客廳裡` : '晚上的居家客廳裡');
         let prompt;
         if (APP_CONFIG.promptEditModal) {
             // 彈窗模式（羅哥規範模板）：參考原圖鎖臉，不置入特徵卡（省輸入 token）
-            prompt = `photorealistic, realistic photo, natural skin texture, detailed face, soft lighting, 參考原圖臉部特徵和髮型，背景${bgText}。, strongly showing this facial expression and body action: ${bodyAction}，${mood.exp}，產生動態的漫畫式手繪彩色文字和圖形. The expression and gesture must be clearly visible and prominent in the frame, expressive face, dynamic pose, high quality`;
+            prompt = `photorealistic, realistic photo, natural skin texture, detailed face, soft lighting, 參考原圖臉部特徵和髮型，背景${bgText}。, strongly showing this facial expression and body action: ${mood.phrase}，產生動態的漫畫式手繪彩色文字和圖形. The expression and gesture must be clearly visible and prominent in the frame, expressive face, dynamic pose, high quality`;
         } else {
-            prompt = `photorealistic, realistic photo, natural skin texture, detailed face, soft lighting, ${APP_CONFIG.portraitFeatures || ''}, 背景${bgText}。, strongly showing this facial expression and body action: ${bodyAction}，${mood.exp}，產生動態的漫畫式手繪彩色文字和圖形. The expression and gesture must be clearly visible and prominent in the frame, expressive face, dynamic pose, high quality`;
+            prompt = `photorealistic, realistic photo, natural skin texture, detailed face, soft lighting, ${APP_CONFIG.portraitFeatures || ''}, 背景${bgText}。, strongly showing this facial expression and body action: ${mood.phrase}，產生動態的漫畫式手繪彩色文字和圖形. The expression and gesture must be clearly visible and prominent in the frame, expressive face, dynamic pose, high quality`;
         }
-        console.log(`[影像生成] 情緒: ${mood.exp} · 場景: ${bgText}`);
+        console.log(`[影像生成] 情緒: ${mood.phrase} · 場景: ${bgText}`);
+
 
         console.log(`[影像生成] 正在由潛意識投影影像: "${bodyAction} · ${mood.exp}"...`);
 
@@ -2155,15 +2154,21 @@ const ImageService = {
                 dlBtn.onclick = async () => {
                     try {
                         const blob = await (await fetch(img.src)).blob();
+                        const imgB64 = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = () => resolve(reader.result.split(',')[1] || '');
+                            reader.onerror = reject;
+                            reader.readAsDataURL(blob);
+                        });
                         if (location.protocol.startsWith('http')) {
                             const resp = await fetch('/api/save-image', {
                                 method: 'POST',
-                                headers: { 'Content-Type': blob.type || 'image/jpeg' },
-                                body: blob
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ image: imgB64, text: imgWrapper.dataset.prompt || '' })
                             });
                             const j = await resp.json();
-                            console.log(`[影像] 圖片已存入專案資料夾: ${j.dir}/${j.file}`);
-                            alert(`✅ 圖片已存入專案資料夾:\n${j.dir}/${j.file}`);
+                            console.log(`[影像] 圖片+提示詞已存入專案資料夾: ${j.dir}/${j.file} + ${j.textfile}`);
+                            alert(`✅ 圖片與對應提示詞已存入專案資料夾:\n${j.dir}/${j.file}\n${j.dir}/${j.textfile}`);
                         } else {
                             const a = document.createElement('a');
                             a.href = img.src;

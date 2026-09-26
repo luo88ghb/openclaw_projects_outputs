@@ -110,26 +110,31 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             print(f"[存檔] 語音存檔失敗: {e}")
 
     def save_image(self):
-        """手動存檔端點：用戶點擊圖片 💾 時，前端將圖片 blob POST 到此處存入專案 generated_images/"""
+        """手動存檔端點：用戶點擊圖片 💾 時，前端將圖片(base64)+提示詞 JSON POST 到此處，存成同名圖+txt 成對檔案"""
         try:
             length = int(self.headers.get("Content-Length", "0") or "0")
-            data = self.rfile.read(length) if length > 0 else b""
-            if not data:
+            payload = json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+            img_b64 = payload.get("image", "")
+            text = payload.get("text", "")
+            if not img_b64:
                 raise ValueError("empty image payload")
-            ctype = (self.headers.get("Content-Type", "") or "").lower()
-            ext = ".png" if "png" in ctype else (".webp" if "webp" in ctype else ".jpg")
+            img = base64.b64decode(img_b64)
             out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generated_images")
             os.makedirs(out_dir, exist_ok=True)
-            fname = "xiaoi_img_%s%s" % (time.strftime("%Y%m%d-%H%M%S"), ext)
-            with open(os.path.join(out_dir, fname), "wb") as f:
-                f.write(data)
-            msg = json.dumps({"ok": True, "file": fname, "dir": "generated_images"}, ensure_ascii=False).encode("utf-8")
+            ts = time.strftime("%Y%m%d-%H%M%S")
+            fname_img = "xiaoi_img_%s.png" % ts
+            fname_txt = "xiaoi_img_%s.txt" % ts
+            with open(os.path.join(out_dir, fname_img), "wb") as f:
+                f.write(img)
+            with open(os.path.join(out_dir, fname_txt), "w", encoding="utf-8") as f:
+                f.write(text)
+            msg = json.dumps({"ok": True, "file": fname_img, "textfile": fname_txt, "dir": "generated_images"}, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(msg)))
             self.end_headers()
             self.wfile.write(msg)
-            print(f"[存檔] 圖片已存入專案資料夾: generated_images/{fname} ({len(data)} bytes)")
+            print(f"[存檔] 圖片+提示詞已存入專案資料夾: generated_images/{fname_img} + {fname_txt} ({len(img)} bytes)")
         except Exception as e:
             msg = f"Save error: {e}".encode("utf-8")
             self.send_response(500)
