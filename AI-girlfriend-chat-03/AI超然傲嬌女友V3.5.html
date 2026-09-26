@@ -2074,11 +2074,10 @@ const ImageService = {
             { re: /街上|逛街/, bg: '晚上的街頭上' },
         ];
         const sceneMatch = SCENE_MAP.find(s => s.re.test(contextText));
-        // 時間推斷：對話有明確時間詞時覆蓋場景預設
-        let timeW = null;
-        if (/白天|早上|上午|中午|下午|日間/.test(contextText)) timeW = '白天';
-        else if (/晚上|夜晚|深夜|半夜|晚間|宵夜/.test(contextText)) timeW = '晚上';
-        const bgText = sceneMatch ? (timeW ? sceneMatch.bg.replace(/^(白天|晚上)/, timeW) : sceneMatch.bg) : (timeW ? `${timeW}的居家客廳裡` : '晚上的居家客廳裡');
+        // 時間推斷：以當前對話時間為準（18:00–05:59 = 晚上，其餘 = 白天）
+        const h = new Date().getHours();
+        const timeW = (h >= 18 || h < 6) ? '晚上' : '白天';
+        const bgText = sceneMatch ? sceneMatch.bg.replace(/^(白天|晚上)/, timeW) : (timeW + '的居家客廳裡');
         let prompt;
         if (APP_CONFIG.promptEditModal) {
             // 彈窗模式（羅哥規範模板）：參考原圖鎖臉，不置入特徵卡（省輸入 token）
