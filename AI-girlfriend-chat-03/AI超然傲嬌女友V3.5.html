@@ -2478,12 +2478,13 @@ async function callGeminiImage(prompt, model) {
         if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
     }
     const gKey = APP_CONFIG.geminiImageKey || APP_CONFIG.geminiKey || '';
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent' + '?key=' + encodeURIComponent(gKey);
     const body = {
         contents: [{ parts: parts }],
         generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: ImageService.nearestAspect(APP_CONFIG.imgWidth || 640, APP_CONFIG.imgHeight || 480) } }
     };
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent` + '?key=' + encodeURIComponent(gKey);
     let imgB64 = null;
+    let usageInfo = '';
     let attempt = 0;
     while (attempt < 2 && !imgB64) {
         attempt++;
@@ -2500,9 +2501,21 @@ async function callGeminiImage(prompt, model) {
                 continue;
             }
             if (resp.status === 429) throw new Error('Gemini 生圖 429 — 免費層無生圖額度，請在 Google Cloud 綁定計費');
-            throw new Error(`HTTP ${resp.status}: ${eb.substring(0, 250)}`);
+            throw new Error('HTTP ' + resp.status + ': ' + eb.substring(0, 250));
         }
         const data = await resp.json();
+        const um = data.usageMetadata || {};
+        const promptTok = um.promptTokenCount || um.prompt_token_count || 0;
+        const candTok = um.candidatesTokenCount || um.candidates_token_count || 0;
+        const details = um.candidatesTokensDetails || um.candidates_tokens_details || [];
+        let imgTok = 0;
+        for (const d of details) { if (String(d.modality).toUpperCase().indexOf('IMAGE') >= 0) imgTok = (d.tokenCount || d.token_count || 0); }
+        const txtTok = Math.max(0, candTok - imgTok);
+        const p = ImageService.imagePricing(model);
+        const inCost = promptTok / 1000000 * p.input;
+        const outCost = imgTok / 1000000 * p.outImage + txtTok / 1000000 * p.outText;
+        const total = inCost + outCost;
+        usageInfo = '📥 輸入 ' + promptTok + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + candTok + ' tok［圖像 ' + imgTok + ' + 文字 ' + txtTok + '］（$' + outCost.toFixed(5) + '）· 💰 預估 $' + total.toFixed(5) + '（≈NT$' + (total * 31.5).toFixed(1) + '）';
         for (const cand of (data.candidates || [])) {
             for (const part of (cand.content && cand.content.parts || [])) {
                 const inline = part.inline_data || part.inlineData;
@@ -2512,7 +2525,7 @@ async function callGeminiImage(prompt, model) {
         if (!imgB64) throw new Error('Gemini 回應中無圖片');
     }
     if (!imgB64) throw new Error('Gemini 生圖失敗（重試後仍失敗）');
-    return imgB64;
+    return { imgB64: imgB64, usageInfo: usageInfo };
 }
 
 // --- 介面事件綁定與控制器 ---
