@@ -2030,6 +2030,357 @@ const ImageService = {
     _lastRequestTime: 0,
     _count: 0,
 
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
+    resolveGeminiImageModel() {
+        const m = APP_CONFIG.geminiImageModel || '';
+        // gemini-2.5-flash-image 已淘汰（2026-10-02 停服）→ 自動遷移至 3.1 Flash Lite Image
+        return (m === 'gemini-2.5-flash-image' || !m) ? 'gemini-3.1-flash-lite-image' : m;
+    },
+
+    imagePricing(model) {
+        const P = {
+            'gemini-3.1-flash-image': { input: 0.50, outText: 3.00, outImage: 60.00 },
+            'gemini-3.1-flash-lite-image': { input: 0.25, outText: 1.50, outImage: 30.00 },
+            'gemini-3-pro-image': { input: 2.00, outText: 12.00, outImage: 120.00 }
+        };
+        return P[model] || P['gemini-3.1-flash-lite-image'];
+    },
+
+    formatCost(usage, model) {
+        const p = this.imagePricing(model);
+        const inCost = (usage.prompt || 0) / 1000000 * p.input;
+        const imgCost = (usage.imgOut || 0) / 1000000 * p.outImage;
+        const txtCost = (usage.txtOut || 0) / 1000000 * p.outText;
+        const total = inCost + imgCost + txtCost;
+        return {
+            usd: total,
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+        };
+    },
+
     base64ToBlobUrl(b64, mime) {
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
