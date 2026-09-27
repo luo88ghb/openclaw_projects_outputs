@@ -2195,8 +2195,9 @@ const ImageService = {
             // 測試模式：語音播完後，生圖前先彈窗讓使用者編輯提示詞，點擊才送 Gemini 生圖
             const statusEl = imgWrapper.querySelector('div');
             if (statusEl) statusEl.innerHTML = '<div style="padding:15px; text-align:center; color:#a855f7; font-size:0.8rem;">⏸️ 等待提示詞編輯確認（請在彈出視窗中操作）...</div>';
-            PromptEditModal.open(prompt, (imgB64, usedPrompt) => {
+            PromptEditModal.open(prompt, (imgB64, usedPrompt, usageInfo) => {
                 imgWrapper.dataset.prompt = usedPrompt;
+                if (usageInfo) imgWrapper.dataset.usage = usageInfo;
                 const gImg = new Image();
                 finishImg(gImg);
                 gImg.src = 'data:image/png;base64,' + imgB64;
@@ -2454,9 +2455,9 @@ const PromptEditModal = {
             cancelBtn.disabled = true;
             peStatus.innerText = `⏳ 正在呼叫 ${model} 生成中...`;
             try {
-                const imgB64 = await callGeminiImage(editedPrompt, model);
+                const result = await callGeminiImage(editedPrompt, model);
                 close();
-                onGenerate(imgB64, editedPrompt);
+                onGenerate(result.imgB64, editedPrompt, result.usageInfo);
             } catch (e) {
                 peStatus.innerText = '❌ ' + e.message;
                 genBtn.disabled = false;
