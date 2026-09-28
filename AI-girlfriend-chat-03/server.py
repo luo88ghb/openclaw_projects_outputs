@@ -144,6 +144,42 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(msg)
             print(f"[存檔] 圖片存檔失敗: {e}")
 
+    def do_GET(self):
+        if self.path.startswith("/api/pollinations-img"):
+            self.proxy_pollinations_img()
+        else:
+            super().do_GET()  # 靜態檔案
+
+    def proxy_pollinations_img(self):
+        """轉發 Pollinations 圖片生成請求（匿名，瀏覽器直連可能被來源限制 403）"""
+        try:
+            qs = urllib.parse.urlencode({k: v[0] for k, v in urllib.parse.parse_qs(self.path.split("?")[1]).items()})
+            target = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(self.path.split("?")[1].split("prompt=")[1].split("&")[0])
+            # 保留所有查詢參數
+            target += "?" + self.path.split("?")[1]
+            req = urllib.request.Request(target, method="GET")
+            req.add_header("User-Agent", "Mozilla/5.0")
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                data = resp.read()
+                self.send_response(resp.status)
+                self.send_header("Content-Type", resp.headers.get("Content-Type", "image/jpeg"))
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                print(f"[代理] Pollinations 圖片轉發成功 ({len(data)} bytes)")
+        except urllib.error.HTTPError as e:
+            self.send_response(e.code)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(str(e.code).encode())
+            print(f"[代理] Pollinations 錯誤 HTTP {e.code}")
+        except Exception as e:
+            self.send_response(502)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(str(e).encode())
+            print(f"[代理] Pollinations 轉發失敗: {e}")
+
     def do_POST(self):
         p = self.path.split("?")[0]
         if p == "/api/fish-tts":

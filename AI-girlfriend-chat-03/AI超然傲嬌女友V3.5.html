@@ -2822,9 +2822,10 @@ const PromptEditModal = {
 };
 
 async function callGeminiImage(prompt, model) {
-    // Pollinations 免費 flux：匿名直連文生圖（無法傳肖像原圖，忽略肖像）
+    // Pollinations 免費 flux：改走本地代理（瀏覽器直連可能被來源限制 403）
     if (model === 'pollinations-flux') {
-        const pUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=' + (APP_CONFIG.imgWidth || 640) + '&height=' + (APP_CONFIG.imgHeight || 480) + '&nologo=true&model=flux&seed=' + (Date.now() % 1000000);
+        const pPrompt = encodeURIComponent(prompt);
+        const pUrl = '/api/pollinations-img?prompt=' + pPrompt + '&width=' + (APP_CONFIG.imgWidth || 640) + '&height=' + (APP_CONFIG.imgHeight || 480) + '&nologo=true&model=flux&seed=' + (Date.now() % 1000000);
         const resp = await fetch(pUrl);
         if (!resp.ok) throw new Error('Pollinations HTTP ' + resp.status);
         const blob = await resp.blob();
