@@ -465,6 +465,15 @@
             white-space: pre-wrap;
         }
 
+        .gf-image-cost {
+            padding: 7px 12px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.35);
+            border-top: 1px dashed var(--glass-border);
+            word-break: break-all;
+        }
+
         .gf-image-prompt {
             padding: 9px 12px;
             font-size: 0.72rem;
@@ -1239,22 +1248,8 @@
                     </div>
                     </div>
                     <div class="field-group" id="gemini-image-config-box" style="display:none;">
-                        <div class="field-label">Gemini 生圖模型</div>
-                        <div class="field-input-wrap">
-                            <select id="gemini-image-model-select">
-                                <option value="gemini-3.1-flash-lite-image" selected>gemini-3.1-flash-lite-image (Nano Banana 2 Lite·預設)</option>
-                                <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2)</option>
-                                <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro·頂級)</option>
-                            </select>
-                        </div>
-                        <div class="field-label" style="margin-top:8px;">
-                            <span>Gemini 生圖 API Key (留空 = 沿用 LLM 分頁金鑰)</span>
-                        </div>
-                        <div class="field-input-wrap">
-                            <input type="password" id="gemini-image-key-input" placeholder="留空則使用 LLM 分頁的 Gemini API Key">
-                            <button type="button" class="input-toggle-btn" data-target="gemini-image-key-input">👁️</button>
-                        </div>
-                    </div>
+                        <div class="field-label">生圖模型說明</div>
+                        <div class="cors-tip-box">生圖模型請在生圖提示詞彈出視窗中的「模型」下拉選單選擇（Gemini 3 系列或 Pollinations flux）。</div>
 
 
                     <div class="field-group">
@@ -1504,8 +1499,6 @@ const ConfigManager = {
         document.getElementById('img-width-input').value = APP_CONFIG.imgWidth || 640;
         document.getElementById('img-height-input').value = APP_CONFIG.imgHeight || 480;
         document.getElementById('prompt-edit-checkbox').checked = APP_CONFIG.promptEditModal !== false;
-        document.getElementById('gemini-image-model-select').value = APP_CONFIG.geminiImageModel || 'gemini-3.1-flash-image';
-        document.getElementById('gemini-image-key-input').value = APP_CONFIG.geminiImageKey || '';
         this.refreshPortraitUI();
 
         this.updateVisibility();
@@ -1545,8 +1538,6 @@ const ConfigManager = {
         APP_CONFIG.imgWidth = parseInt(document.getElementById('img-width-input').value, 10) || 640;
         APP_CONFIG.imgHeight = parseInt(document.getElementById('img-height-input').value, 10) || 480;
         APP_CONFIG.promptEditModal = document.getElementById('prompt-edit-checkbox').checked;
-        APP_CONFIG.geminiImageModel = document.getElementById('gemini-image-model-select').value;
-        APP_CONFIG.geminiImageKey = document.getElementById('gemini-image-key-input').value.trim();
         APP_CONFIG.portraitFeatures = document.getElementById('portrait-features-input').value.trim();
 
         this.updateBadge();
@@ -2053,7 +2044,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2080,7 +2071,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2107,7 +2098,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2134,7 +2125,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2161,7 +2152,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2188,7 +2179,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2215,7 +2206,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2242,7 +2233,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2269,7 +2260,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2296,7 +2287,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2323,7 +2314,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2350,7 +2341,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2377,7 +2368,7 @@ const ImageService = {
         const total = inCost + imgCost + txtCost;
         return {
             usd: total,
-            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 31.5).toFixed(1) + '）'
+            text: '📥 輸入 ' + (usage.prompt || 0) + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + (usage.imgOut + usage.txtOut) + ' tok［圖像 ' + usage.imgOut + ' + 文字 ' + usage.txtOut + '］（$' + (imgCost + txtCost).toFixed(5) + '）· 💰 預估費用 $' + total.toFixed(5) + '（約 NT$' + (total * 32).toFixed(1) + '）'
         };
     },
 
@@ -2406,7 +2397,8 @@ const ImageService = {
         // 場景線索：優先萃取回覆中的括號動作/表情描述，無則取前 35 字
         // 表情/場景/動作映射（羅哥規範）：從回覆文字判斷，禁止小聲嘀咕/眼睛/嘆氣類細節描述
         const EMOTION_MAP = [
-            { re: /笑|開心|高興|愉快|喜/, phrase: '俏皮開心的表情和動作', deco: 'sparkles, hearts, and party popper emoji style floating icons' },
+            { re: /搗蛋|作怪|惡作劇/, phrase: '俏皮開心的表情和動作' },
+            { re: /笑|開心|高興|愉快|喜/, phrase: '開心的表情和動作', deco: 'sparkles, hearts, and party popper emoji style floating icons' },
             { re: /生氣|憤怒|瞪|火大|跺腳|惱/, phrase: '生氣跺腳的表情和動作', deco: 'flame and anger-vein emoji style floating icons' },
             { re: /睏|累|睡|打哈欠|想睡/, phrase: '睏倦想睡的表情和動作', deco: 'sleeping Zzz and sleepy face emoji style floating icons' },
             { re: /驚訝|嚇|震撼|瞠|瞪大/, phrase: '驚訝瞪大的表情和動作', deco: 'exclamation and star emoji style floating icons' },
@@ -2538,6 +2530,12 @@ const ImageService = {
                 btnCol.appendChild(dlBtn);
                 row.appendChild(btnCol);
                 imgWrapper.appendChild(row);
+                if (imgWrapper.dataset.usage) {
+                    const c = document.createElement('div');
+                    c.className = 'gf-image-cost';
+                    c.innerText = imgWrapper.dataset.usage;
+                    imgWrapper.appendChild(c);
+                }
                 console.log('[影像生成] 影像載入成功。');
                 const chatBox = document.getElementById('chat-box');
                 if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
@@ -2779,9 +2777,10 @@ const PromptEditModal = {
             <div class="pe-meta">
                 <span>模型：</span>
                             <select id="pe-model">
-                                <option value="gemini-3.1-flash-lite-image" selected>gemini-3.1-flash-lite-image (Nano Banana 2 Lite·預設)</option>
+                                <option value="gemini-3.1-flash-lite-image" selected>gemini-3.1-flash-lite-image (Nano Banana 2 Lite)</option>
                                 <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2)</option>
-                                <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro·頂級)</option>
+                                <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro)</option>
+                                <option value="pollinations-flux">Pollinations 免費 flux (匿名)</option>
                             </select>
             </div>
             <textarea id="pe-textarea" spellcheck="false"></textarea>
@@ -2866,7 +2865,7 @@ async function callGeminiImage(prompt, model) {
         const inCost = promptTok / 1000000 * p.input;
         const outCost = imgTok / 1000000 * p.outImage + txtTok / 1000000 * p.outText;
         const total = inCost + outCost;
-        usageInfo = '📥 輸入 ' + promptTok + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + candTok + ' tok［圖像 ' + imgTok + ' + 文字 ' + txtTok + '］（$' + outCost.toFixed(5) + '）· 💰 預估 $' + total.toFixed(5) + '（≈NT$' + (total * 31.5).toFixed(1) + '）';
+        usageInfo = '📥 輸入 ' + promptTok + ' tok（$' + inCost.toFixed(5) + '）· 📤 輸出 ' + candTok + ' tok［圖像 ' + imgTok + ' + 文字 ' + txtTok + '］（$' + outCost.toFixed(5) + '）· 💰 預估 $' + total.toFixed(5) + '（≈NT$' + (total * 32).toFixed(1) + '）';
         for (const cand of (data.candidates || [])) {
             for (const part of (cand.content && cand.content.parts || [])) {
                 const inline = part.inline_data || part.inlineData;
