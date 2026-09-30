@@ -1250,6 +1250,15 @@
                     <div class="field-group" id="gemini-image-config-box" style="display:none;">
                         <div class="field-label">生圖模型說明</div>
                         <div class="cors-tip-box">生圖模型請在生圖提示詞彈出視窗中的「模型」下拉選單選擇（Gemini 3 系列或 Pollinations flux）。</div>
+                        <div class="field-group">
+                            <div class="field-label">
+                                <span>Gemini 生圖 API Key (留空 = 沿用 LLM 分頁金鑰)</span>
+                            </div>
+                            <div class="field-input-wrap">
+                                <input type="password" id="gemini-image-key-input" placeholder="留空則使用 LLM 分頁的 Gemini API Key">
+                                <button type="button" class="input-toggle-btn" data-target="gemini-image-key-input">👁️</button>
+                            </div>
+                        </div>
 
 
                     <div class="field-group">
@@ -1265,7 +1274,7 @@
                         <textarea id="portrait-features-input" rows="4" placeholder="上傳肖像後自動分析生成；每次生圖以此鎖定五官特徵..."></textarea>
                         <button class="btn-inline" id="analyze-portrait-btn">🔍 重新分析特徵</button>
                     </div>
-                    <div class="field-group">
+                    <div class="field-group" id="pollinations-config-box" style="display:none;">
                         <div class="field-label">
                             <span>Pollinations API Token (Seed tier·選填)</span>
                             <a href="https://auth.pollinations.ai" target="_blank" style="color:var(--accent-pink); font-size:0.75rem; text-decoration:none;">取得 Token ↗</a>
@@ -1555,9 +1564,12 @@ const ConfigManager = {
         const voiceSrc = document.getElementById('fish-voice-source-select').value;
         document.getElementById('fish-ref-id-box').style.display = voiceSrc === 'custom-ref-id' ? 'block' : 'none';
         document.getElementById('fish-custom-upload-box').style.display = voiceSrc === 'custom-upload' ? 'block' : 'none';
-
         const imgEngine = document.getElementById('image-engine-select').value;
-        document.getElementById('gemini-image-config-box').style.display = imgEngine === 'gemini' ? 'block' : 'none';
+        const peBox = document.getElementById('pollinations-config-box');
+        if (peBox) peBox.style.display = imgEngine === 'pollinations' ? 'block' : 'none';
+        const giBox = document.getElementById('gemini-image-config-box');
+        if (giBox) giBox.style.display = imgEngine === 'gemini' ? 'block' : 'none';
+
     },
 
     refreshPortraitUI() {
