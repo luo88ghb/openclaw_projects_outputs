@@ -2536,7 +2536,7 @@ const PromptEditModal = {
                 <span>模型：</span>
                             <select id="pe-model">
                                 <option value="gemini-3.1-flash-image" selected>gemini-3.1-flash-image (Nano Banana 2·預設)</option>
-                                <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2)</option>
+                                <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (Nano Banana 2 Lite)</option>
                                 <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro)</option>
                                 <option value="pollinations-flux">Pollinations 免費 flux (匿名)</option>
                             </select>
@@ -2552,7 +2552,6 @@ const PromptEditModal = {
         const ta = card.querySelector('#pe-textarea');
         ta.value = defaultPrompt;
         const modelSel = card.querySelector('#pe-model');
-        modelSel.value = ImageService.resolveGeminiImageModel();
         const peStatus = card.querySelector('#pe-status');
         peStatus.innerText = APP_CONFIG.portraitImage ? '📷 含肖像原圖（圖生圖·保持五官）— 編輯 prompt 後點擊生成' : '📝 純文字生圖（未上傳肖像）— 編輯 prompt 後點擊生成';
         const genBtn = card.querySelector('#pe-generate');
