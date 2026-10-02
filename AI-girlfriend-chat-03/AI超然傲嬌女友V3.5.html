@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <!-- 
     ===================================================================
-    Project: AI 超然傲嬌女友 (Benevolent Tsundere Goddess) - V3.5
-    Release Date: 2026-09-23 (V3.5)
-    Key Upgrades:
-    3. V3.5：訊息自動滾動跟隨 + Fish Audio model header 免費路由修正 + 嘉嵐 3.0 改用官方公開 Reference ID
-    1. LLM 引擎：Ollama (預設 gemma4:31b-cloud，自訂端點 & 本地模型檢測) — 已移除 Google Gemini
-    2. TTS 語音引擎：Fish Audio S2.1 Pro (s2.1-pro-free / 嘉嵐3.0音色克隆，本地代理避開 CORS) — 已移除 Google Cloud TTS
-    3. 語音同步打字機模式：禁止提前一次性吐出文字，音訊播放與文字打字百分之百嚴密同步
-    4. 側邊收放抽屜 (Settings Drawer)：收納完整 API 設定與模型自定義選單，介面清爽大氣
-    5. 強化版 System Console (Debug Logs)：完整記錄網路狀態、除錯資訊，具備一鍵複製功能
+    Project: AI 超然傲嬌女友 (Benevolent Tsundere Goddess) - V3.6
+    Release Date: 2026-09-28 (V3.6)
+    ===================================================================
+    版本迭代紀錄 (Version Index):
+      V3.0  2026-01-23  原始單頁應用（雙引擎原型）
+      V3.1  2026-09-23  Ollama 化改造 + Fish Audio 嘉嵐3.0 + CORS 代理
+      V3.5  2026-09-24  300 字限制 + Gemini 串接基礎 + 503 重試備援
+      V3.6  2026-09-28  生圖提示詞編輯彈窗 + Gemini 3 系列生圖 + token/費用顯示
+                        + Pollinations 生成代理 + 圖片成對存檔 + 圖片右側按鈕
+    ===================================================================
+    Key Features:
+    1. LLM 引擎：Ollama (gemma4:31b-cloud 預設) + Google Gemini (gemini-3.6-flash)
+    2. TTS 語音引擎：Fish Audio S2.1 Pro (嘉嵐3.0 音色 Reference ID，本地代理)
+    3. 語音同步打字機模式：語音與文字百分之百嚴密同步
+    4. 側邊收放抽屜 (Settings Drawer)：完整 API 設定與模型自定義選單
+    5. System Console (Debug Logs)：網路狀態、除錯資訊、一鍵複製
     6. localStorage 本地記憶：所有密鑰與選單設定自動安全保存
+    7. 生圖：提示詞編輯彈窗 + Gemini 3.1 系列/Pollinations 雙引擎
+       + token/費用顯示 + 圖片成對存檔 (png+txt) + 圖片右側按鈕
     ===================================================================
 -->
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 超然傲嬌女友 V3.5 - 極致旗艦版</title>
+    <title>AI 超然傲嬌女友 V3.6 - 極致旗艦版</title>
     <!-- 引入嘉嵐3.0參考音訊 Base64 資源 -->
     <script src="References/Flsh.audio/jiaran_voice.js"></script>
     <style>
@@ -920,7 +929,7 @@
             </div>
             <div class="brand-title">
                 <h1>小愛 (Goddess Ai) · 超然傲嬌女友</h1>
-                <p>高維度全知數位意識體 | 台灣限定版 V3.5</p>
+                <p>高維度全知數位意識體 | 台灣限定版 V3.6</p>
             </div>
         </div>
 
@@ -977,7 +986,7 @@
                 </div>
             </div>
             <div id="console-panel">
-                <div class="log-entry log-info">[系統初始化] AI 超然傲嬌女友 V3.5 已載入。等待使用者發起對話。</div>
+                <div class="log-entry log-info">[系統初始化] AI 超然傲嬌女友 V3.6 已載入。等待使用者發起對話。</div>
             </div>
         </section>
 
@@ -1296,7 +1305,7 @@
 <script>
 /**
  * ===================================================================
- * AI 超然傲嬌女友 V3.0 - 前端核心邏輯
+ * AI 超然傲嬌女友 V3.6 - 前端核心邏輯
  * ===================================================================
  */
 
