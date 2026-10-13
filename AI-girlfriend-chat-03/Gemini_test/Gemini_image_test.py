@@ -4,7 +4,7 @@ from google import genai
 from google.genai import types
 
 # 初始化 Client (預設會自動讀取 GEMINI_API_KEY 環境變數)
-client = genai.Client(api_key="AIzaSyCqHwOE8zim42ZttoJs55q_IDx-D2K38jQ")
+client = genai.Client()
 
 # 定義使用者的圖片生成需求
 user_prompt = "一隻可愛的柴犬穿著太空衣，在火星上喝珍珠奶茶，高畫質3D渲染"
