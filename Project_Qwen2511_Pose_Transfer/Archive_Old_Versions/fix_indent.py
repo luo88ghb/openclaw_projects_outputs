@@ -25,7 +25,7 @@ content = content.replace(part3_old, part3_new)
 
 # Update the API key line as well to hardcode the new key
 api_key_old = '''    api_key = os.getenv("GEMINI_API_KEY")'''
-api_key_new = '''    api_key = os.getenv("GEMINI_API_KEY", "AIzaSyA_vh_HcPd0xE8KfatK9-RcJEf89RZ2K-k")'''
+api_key_new = '''    api_key = os.getenv("GEMINI_API_KEY", "")'''
 content = content.replace(api_key_old, api_key_new)
 
 with open(file_path, 'w', encoding='utf-8') as f:

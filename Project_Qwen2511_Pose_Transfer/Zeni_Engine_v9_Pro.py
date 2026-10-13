@@ -75,7 +75,7 @@ def create_padded_image_with_blur(image_bytes, target_size=(512, 512)):
 
 def analyze_image_features(image_bytes):
     import base64
-    api_key = os.getenv("GEMINI_API_KEY", "AIzaSyA_vh_HcPd0xE8KfatK9-RcJEf89RZ2K-k")
+    api_key = os.getenv("GEMINI_API_KEY", "")
     if not api_key:
          return "（系統提示：未偵測到 GEMINI_API_KEY，此為模擬特徵）圖1背景：這是一張具有強烈賽博龐克風格的城市街景，背景充滿著五顏六色的霓虹燈招牌，光線昏暗，帶有藍紫色調。人行道上有積水反射著霓虹燈光，整體氛圍充滿未來科技感。"
     
