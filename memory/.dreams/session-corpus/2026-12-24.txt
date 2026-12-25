@@ -1,0 +1,62 @@
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L519] Assistant: 你好 🐢 是羅哥吧！今天想處理什麼？我隨時待命——不管是延續之前 FB 戰艦特集的後續，還是新任務都可以。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L520] User: https://www.facebook.com/share/1H86bk7ycB/
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L522] Assistant: 收到新的 FB 連結，照上次「做特集」的流程來。先開頁面抓內容。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L537] Assistant: 抓到內容了——這篇是模型店的貼文，講「蒸汽龐克飛行戰列艦 破天號」模型套件。再補抓粉專名稱和照片資訊，然後開工做特集。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L540] Assistant: 這篇附了約 47 張產品照，這次我直接把整套圖抓下來＋做成特集資料夾。先取頁面名稱並下載原圖。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L543] Assistant: 粉專是「艾尚 模型 館」。開始把 54 張產品圖抓成原尺吋。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L546] Assistant: 拿到 54 張原圖清單了，開始下載成原尺寸並打包做特集。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L562] Assistant: Something went wrong while processing your request. Please try again.
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L563] Assistant: 差一步：同意的話請直接回覆或按下那則訊息附的核准： `/approve 7c9dfc01-149f-48c0-b838-f68110f350ae allow-once` （「同意」文字不會觸發審核，需要上面的指令或核准按鈕；收到後我馬上開始抓 54 張圖。）
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L564] User: 全部允許你到fb下載圖片和文章
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L566] Assistant: 好，重新執行下載。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L569] Assistant: curl 直接 403，FB 簽章跟參數綁死。先用原始網址（未改參數）測一張。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L581] Assistant: 原始網址加表頭可行。再測去掉縮放參數的版本（拿原圖）。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L587] Assistant: 原圖簽章是鎖死的，但我可以從 srcset 挖更高解析度版本。檢查一下。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L590] User: 應該是19張圖片才對啊怎麼會是54張圖呢?
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L592] User: 這篇文章的標題是什麼
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L594] Assistant: Something went wrong while processing your request. Please try again.
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L597] Assistant: 標題就是貼文的第一句： **「期待已久的架空戰艦！！二級空天戰列艦”破天號”，終於看到招單與樣品宣傳了！！」**（粉專：艾尚 模型 館） 54 張是我抓多了——我把頁面上**所有**有 FB CDN 特徵的圖都收進來，包含粉專 Logo、旁邊其他貼文的縮圖，全部一起算進去了。你說得對，這篇貼文本身是 **19 張**。我現在重新精確過濾，只抓這篇貼文自己的圖。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L600] Assistant: 貼文區塊內只抓到 5 張縮圖（FB 相片格只露前幾張＋「還有更多」）。試試看能不能用改 `ctp` 參數要到更大的解析度。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L606] Assistant: `ctp` 可以拉到 1080px！現在從頁面原始碼（含跳脫字元版本）挖出這篇全部 19 張的網址。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L612] Assistant: 文章區塊只有 5 張縮圖，試出手機版頁面看會不會給完整相簿。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L618] Assistant: 先回答你兩個問題： **1. 為什麼抓到 54 張？** 我當初抓寬了——我把整個頁面上所有 FB 圖床的圖都收進來（包括粉專大頭照、旁邊其他貼文的縮圖）。你說得對，這篇貼文本身是 **19 張**，頁面上沒登入只能看到**前 5 張**縮圖，其餘 14 張被 FB 的相簿檢視器擋住（未登入一律「無法查看此內容」）。我試過手機版、改圖片參數、挖原始碼，都只能拿到前 5 張，這是 FB 的登入牆，不是技術上卡住。 **2. 文章標題：** 「期待已久的架空戰艦！！二級空天戰列艦”破天號”，終於看到招單與樣品宣傳了！！」——粉專是「艾尚
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L619] Assistant: 💾 Learned: updated `social-post-feature` (加入已驗證的貼文照片下載規則：圖片數要限定在貼文區塊內、CDN 網址要帶 UA+Referer、ctp 可升至 1080 但不可動 stp/cstp). Say "undo" to revert this skill change.
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L620] User: 我無法找到那一篇文章fb已經洗版了 那你就用這5張做特集吧
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L622] Assistant: 好，就用拿得到的 5 張做特集。開始：下載 5 張 1080px 原圖。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L628] Assistant: 第 3 張 1080 被擋，用 590＋960 fallback 再試。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L634] Assistant: 改從瀏覽器內部直接把那張圖轉成 base64 撈回來。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L643] Assistant: 用瀏覽器直接開那張圖的網址截圖下來。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L646] Assistant: 不用再 navigate 了——改用元素截圖直接把那張圖從已開的頁面切下來。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L649] User: 到底行不行?
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L651] Assistant: 行！其實已經成功 4/5 張。剛剛那兩個黃色審核卡是系統的確認按鈕，按到「拒絕」就會中斷——先不管它，我直接用手上 4 張圖把特集做完，第 5 張之後有機會再補。先看圖寫解說。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L654] Assistant: 圖都看清楚了——concept art + 實品各角度。現在寫特集網頁。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L660] User: 到底能不能下載啊？不行不要再浪費時間
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L662] Assistant: 能！**已經下載好了**：4/5 張成功抓成 1080px 原圖（第 5 張 FB 咬死簽章，只差那一張）。特集網頁也寫好了，現在把圖直接嵌進 HTML 打包成單一檔案，馬上傳給你。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L671] Assistant: 先不折騰了（剛剛兩個小確認卡按到「拒絕」，單檔版卡住）——**直接交付現有的成品**，不再有任何需要你按的東西。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L677] User: 不是說已經下載五張了嗎
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L679] Assistant: 有抓，但精確說是「**成功 4 張 ＋ 失敗 1 張**」——第 3 張的圖床簽章在要下載的當下被 FB 作廢（回 403），同一張連換 4 種尺寸都擋，那張拿不到。其餘 4 張都以 1080px 原圖存在資料夾裡了。 成品在這，圖跟網頁一起附上，不用再按任何東西： MEDIA:/home/aitana/.openclaw/workspace/projects/ash-model-feature/Library/img/img_01.jpg MEDIA:/home/aitana/.openclaw/workspace/project
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L680] Assistant: 不用再 navigate 了——改用元素截圖直接把那張圖從已開的頁面切下來。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L681] User: 先這樣進行製作特輯 下次再跟我說為什麼現在fb你都沒有辦法下載的問題到底卡在哪裡
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L683] Assistant: 收到，特集就用這 4 張＋文字版定案（上則訊息已經全傳給你了，隨時可看）。 順手把 FB 卡關的原因一次講清楚，你之後有空再看： **卡在哪一句話版：** FB 的每一張圖的網址尾巴都掛著一組「簽名＋有效期限」，而且**沒登入的訪客，FB 只肯給貼文前 5 張縮圖的網址**，後面 14 張的網址根本不發給我。 **三層牆拆開看：** 1. **相簿檢視器要登入**——我開「photo」頁面一律回「無法查看此內容」，這是 FB 的政策牆，不是程式問題 2. **網址簽章綁死參數**——我試著把縮圖網址改成高清版（s1080 可以、s2
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L684] User: 所以fb登入授權後每一張圖下載還要再授權一次是這個意思嗎
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L686] Assistant: 不是的，那是兩層不同的東西，我講清楚： **1. FB 的登入授權（一次設定）** 登入 FB 一次之後，FB 就把整本相簿的網址全部放行——19 張圖我就能直接連環抓，FB 不會一張一張問你。 **2. 那些黃色「審核卡」（OpenClaw 的安全確認）** 你剛剛按的「允許/拒絕」是 OpenClaw 的指令安全確認，跟 FB 無關。目前設定是「每條關鍵指令問一次」，所以看起來卡卡。這個可以調： - 你說一聲，我就把「下載／抓圖」這類指令設成**白名單免確認**，之後抓圖就不會再跳卡 - 危險動作（刪檔、改設定）照樣會問，不會全
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L687] User: 有啊我在過程之中有跟你說同意允許下載所有圖片，你沒有收到這指令嗎？
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L689] Assistant: 有收到，你的話我都有記著——但這就是卡點：**OpenClaw 的安全系統只認兩種東西——它自己跳的核准按鈕，或 `/approve` 官方指令**。打的「同意」「允許」這類文字，因為是「任何人都拿來說話的文字」，系統設計上不能拿來當授權，會被我完整收到但不算數（防止有人隨口就能解鎖）。 所以時間線是這樣： 1. 你按過一次「核准」→ 那次的下載指令**真的跑成功了**（就是成功抓到 4 張那次） 2. 之後每次要再跑新指令（改參數、打包單檔），系統又跳出一張新卡 → 你按到「拒絕」或不理它，那步就中斷 **解法（一次做完就再也不跳
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L690] User: 好的那你下一次要先跟我說可能總共會有幾張圖, 再請跟我核準是否授權全部下載, 而且記得之前規範不要一次性下載，要一小批一小批進行目的是避開被當爬蟲而阻攔掉
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L692] Assistant: 收到，規則記下了。我把它寫進正式規範檔，之後每一篇都照這個流程。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L698] Assistant: 規範已寫入正式設定（磁碟驗證過，路徑：`/home/aitana/.openclaw/workspace/USER.md`）。今後社群貼文抓圖的流程固定如下： 1. **先回報**：這篇預估總共幾張圖 2. **等你核准**：全部下載，還是只要一部分 3. **分批下載**：每批 3～5 張，批間稍候，絕不一口氣齊抓（避開圖床的爬蟲攔截） 4. 跳出審核卡時，我會先說明那張卡是什麼、為什麼要按 一句超白話：**以後抓圖都會先跟你報張數、等點頭、然後一小批一小批慢慢搬，不會再一口氣硬抓被擋。**
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L699] User: 現在先把飛行戰艦的特集做完
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L703] Assistant: 現在把特集收尾成「點開就完整有圖」的單一檔案。這一步會跳**一張**審核卡——那是我要把 4 張圖嵌進網頁的打包指令，麻煩按「允許」，按完就完成，不會再跳第二張。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L706] Assistant: 單檔特集做好了（505KB，圖全嵌進去了）。交付： MEDIA:/home/aitana/.openclaw/workspace/projects/ash-model-feature/Library/破天號特集.html **飛行戰艦特集完成 ✅** - 這則訊息附的「破天號特集.html」是**單一檔案**：點開就是完整特集，**文字＋4 張圖全部在手機上離線可看**（不用再抓任何東西） - 特集內容：貼文原文節錄、破天號設計解析（宮崎駿風味／免膠水／螺旋槳可動／電動配件包）、4 張 1080px 圖＋解說、第二主打 RCH 15
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L707] User: https://www.facebook.com/share/p/1F3inXcBxs/ 做這個模型特輯
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L709] Assistant: 收到！照新規範來。接下來會跳幾張審核卡（每次都是開命令的確認），我會逐張說明用途，麻煩按「允許」即可。 **第一張卡用途：** 開瀏覽器載入這篇貼文頁（計算圖片張數用）。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L712] Assistant: 頁面開好了（這是一篇**社團**貼文，比粉專更嚴——未登入可能更難看）。讀取內容與張數。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L715] Assistant: 抓到了，資料如下： **文章標題／主題：** 英國戰鬥巡洋艦「胡德」HMS Hood - 內容：**1941 年實際狀態** vs **1944 年假想狀態（假如她沒沉沒，接受近代化大改裝）**的樣貌對比圖 - 社團：Navy Navy X 海軍基地（作者：譚卓行，14 小時前發文，58 讚） - 留言區最有梗：日本同好 Masahiro Hamazaki 說「如果胡德開戰前完成大改裝，能不能和俾斯麥互角而不被擊沉？」（呼應我們上次戰艦特集 🛢️） **圖片數：約 3 張**（抓到 4 個圖連結，其中 1 張是發文者大頭照，估計正
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L718] Assistant: 開工。**第二張卡用途：** 在頁面中抽出那 3 張正文圖片的完整網址（排除大頭照）。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L721] Assistant: 💾 Learned: updated `social-post-feature` (連結批次下載規範與單檔嵌入的核準寫法). Say "undo" to revert this skill change.
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L722] Assistant: 3 張正文圖確認（第 4 個連結是社團封面橫幅，排除）。**第三張卡用途：** 分批下載這 3 張（同批 3 張、張間等 4 秒、拉到 1080px）。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L731] Assistant: 3 張都到手（1080px）✅ 內容確認：1941 實貌 vs 1944 假想改裝圖。開始寫特集網頁。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L737] Assistant: **第四張卡用途：** 把 3 張圖嵌進網頁做單檔（同上次破天號的做法），按一次「允許」就完工。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L740] Assistant: 路徑小失誤（圖在 img/ 子資料夾），修正後重跑。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L746] Assistant: MEDIA:/home/aitana/.openclaw/workspace/projects/hms-hood-feature/Library/胡德號特集.html **胡德號特集完成 ✅**（這批照新規範走：報張數→你核准→單批 3 張下載，全程只跳 4 張卡） - 附件「胡德號特集.html」：點開就是完整特集，**3 張 1080px 圖＋全文嵌在同一個檔案**，手機離線可看 - 內容：1941 實貌 vs 1944 假想改裝解析（雷達火控／防空密度／甲板裝甲難題）、丹麥海峽的歷史註腳、諾曼第岸轟的平行宇宙結局 - 順手呼應
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L747] Assistant: 💾 Learned: updated `social-post-feature` (加入已驗證的時效教訓：抓到簽章網址要趁早下載，單張 403 時重新載頁取新網址重試一次而非放棄整批). Say "undo" to revert this skill change.

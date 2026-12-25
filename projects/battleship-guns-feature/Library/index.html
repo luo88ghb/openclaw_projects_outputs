@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特集｜二戰戰艦主砲：齊射總重與實戰戰力的真相</title>
+<style>
+  :root { --navy:#1b2a4a; --navy2:#24365e; --gold:#c9a227; --ink:#23272e; --paper:#f7f5f0; --sea:#7fa8c9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; background:var(--paper); color:var(--ink); line-height:1.9; }
+  header { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:56px 24px 40px; text-align:center; }
+  header .kicker { letter-spacing:.4em; font-size:.8rem; color:var(--gold); text-transform:uppercase; }
+  header h1 { margin:.4em 0 .2em; font-size:2rem; font-weight:800; }
+  header .sub { opacity:.85; font-size:.95rem; }
+  main { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+  section { background:#fff; border-radius:14px; padding:28px 26px; margin:26px 0; box-shadow:0 2px 10px rgba(27,42,74,.08); }
+  h2 { color:var(--navy); border-left:6px solid var(--gold); padding-left:.5em; margin-top:0; }
+  h3 { color:var(--navy2); margin-bottom:.3em; }
+  table { width:100%; border-collapse:collapse; margin:18px 0; font-size:.95rem; }
+  th { background:var(--navy); color:#fff; padding:10px 8px; }
+  td { border-bottom:1px solid #e3ddd2; padding:10px 8px; text-align:center; }
+  td:first-child { font-weight:700; color:var(--navy); }
+  tr.hit td { background:#fdf6e3; }
+  .callout { background:#fdf6e3; border-left:6px solid var(--gold); padding:14px 18px; border-radius:8px; margin:18px 0; }
+  .quote { color:#5a6070; font-size:.9rem; border-left:4px solid #d8d2c4; padding-left:1em; margin:14px 0; }
+  .stat-row { display:flex; flex-wrap:wrap; gap:14px; margin:18px 0; }
+  .stat { flex:1 1 160px; background:var(--navy); color:#fff; border-radius:12px; padding:16px; text-align:center; }
+  .stat .n { font-size:1.5rem; font-weight:800; color:var(--gold); display:block; }
+  .stat .t { font-size:.8rem; opacity:.9; }
+  footer { text-align:center; color:#8a8577; font-size:.8rem; padding:24px; }
+  .source { font-size:.85rem; color:#6b6f77; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">SPECIAL FEATURE · 傑尼特集</div>
+  <h1>二戰戰艦主砲：齊射總重與實戰戰力的真相</h1>
+  <div class="sub">從粉專「凱文輕鬆聊日本」貼文延伸 → 紙面數據 × 穿甲哲學 × 雷達火控 × 射速的全景解析</div>
+</header>
+<main>
+
+<section>
+  <h2>一、導讀：一張圖表掀起的爭論</h2>
+  <p>2026 年 12 月 19 日，粉專「凱文輕鬆聊日本」貼出一張比較表，比較二戰五大主力艦的「齊射總重」——一次全部開火時，砲彈砸出去的總公斤數。大和型以 13,140 kg 稱王，俾斯麥級以 6,400 kg 墊底。</p>
+  <p>但「齊射總重」只是紙面的第一印象。這份特集把它放回真實海戰的脈絡，看穿甲彈的設計哲學、雷達火控與實際射速如何翻轉排名。</p>
+  <div class="quote">貼文原始網址：facebook.com/61590925324647/posts/122144700693364177（凱文輕鬆聊日本，2026-12-19）</div>
+</section>
+
+<section>
+  <h2>二、五大戰艦主砲數據總表</h2>
+  <table>
+    <tr><th>艦級（國家）</th><th>主砲</th><th>門數</th><th>單發穿甲彈</th><th>齊射總重</th></tr>
+    <tr class="hit"><td>大和型（日本）</td><td>460mm/45 倍徑</td><td>9</td><td>1,460 kg（九一式徹甲彈）</td><td><b>13,140 kg</b> 🏆</td></tr>
+    <tr><td>愛荷華級（美國）</td><td>406mm/50 倍徑</td><td>9</td><td>1,225 kg（Mk 8 超重彈）</td><td>11,025 kg</td></tr>
+    <tr><td>納爾遜級（英國）</td><td>406mm/45 倍徑</td><td>9</td><td>929 kg（2,048 磅彈）</td><td>8,361 kg</td></tr>
+    <tr><td>利托里奧級（義大利）</td><td>381mm/50 倍徑</td><td>9</td><td>885 kg</td><td>7,965 kg</td></tr>
+    <tr><td>俾斯麥級（德國）</td><td>380mm/52 倍徑</td><td>8</td><td>800 kg</td><td>6,400 kg</td></tr>
+  </table>
+  <div class="callout"><b>一眼看懂：</b>大型的 460mm 沒有任何人不承認是世界第一大砲；但注意倍徑（/50 比 /45 砲管更長、存速更好）與彈種（超重彈 vs 輕彈）的差異，才是後面翻盤的伏筆。</div>
+</section>
+
+<section>
+  <h2>三、穿甲哲學：超重彈 vs 輕彈高初速</h2>
+  <h3>🇺🇸 美國「超重彈」路線</h3>
+  <p>Mk 8 超重彈重達 1,225 kg，以較低的初速發射，彈道墜落角度更陡。這在遠距離反而占便宜——砲彈以近乎垂直的角度落在敵艦的<b>水平裝甲</b>（甲板）上，是「過頂攻擊」的殺手。1945 年時，冶金與裝藥工藝到位，愛荷華級 406mm 的穿甲效能在中近距離已能與大和級 460mm 分庭抗禮。</p>
+  <h3>🇬🇧🇮🇹 英義「輕彈高初速」路線</h3>
+  <p>納爾遜級與利托里奧級追求高初速（義艦高達 850 m/s），彈道平直、近距離穿深漂亮、射程驚人。但代價是：<b>遠距離存速差</b>、散布大，且砲管磨損快（利托里奧級砲管壽命極短，實戰中常在「砲管報廢」陰影下作戰）。</p>
+</section>
+
+<section>
+  <h2>四、打得準比打得重重要：雷達火控革命</h2>
+  <div class="stat-row">
+    <div class="stat"><span class="n">1941</span><span class="t">丹麥海峽｜俾斯麥數輪齊射擊沉胡德號</span></div>
+    <div class="stat"><span class="n">Mk 8/13</span><span class="t">美軍火控雷達＋機械類比指揮儀</span></div>
+    <div class="stat"><span class="n">盲射</span><span class="t">夜間與濃霧中照樣精準命中</span></div>
+  </div>
+  <p>德國靠優異光學測距與射控紀律，在丹麥海峽展現「打得準」的價值；而美軍在太平洋戰爭後期把火控交給雷達——蘇里高海峽夜戰中美軍戰艦列以雷達盲射日艦，是戰列艦史上最經典的「看不見也打得中」示範。紙面的齊射噸位差距，在火控代差面前變得次要。</p>
+</section>
+
+<section>
+  <h2>五、射速翻盤：每分鐘投射量重新排名</h2>
+  <table>
+    <tr><th>艦級</th><th>穩定射速</th><th>每分鐘投射總重</th></tr>
+    <tr class="hit"><td>愛荷華級</td><td>約 2 發/分</td><td><b>約 22 噸/分</b> 🏆</td></tr>
+    <tr><td>大和級</td><td>約 1.5 發/分</td><td>約 19.7 噸/分</td></tr>
+    <tr><td>俾斯麥級</td><td>約 2 發/分（短時間更快）</td><td>約 12.8 噸/分</td></tr>
+  </table>
+  <p>大和級 460mm 砲彈重 1.5 噸，裝填機構龐大複雜，實戰穩定射速僅約 1.5 發/分。愛荷華級憑更快的裝填與自動化，把「每分鐘總投射量」反超——單發王者與持續火力之王，是兩種不同的冠軍。</p>
+</section>
+
+<section>
+  <h2>六、延伸觀點：戰艦時代的黃昏</h2>
+  <ul>
+    <li><b>大和的結局</b>：1945 年 4 月，大和號在沒有航空掩護下前往沖繩特攻，遭 300+ 架美軍艦載機圍攻沉沒——最大口徑的主砲連一架飛機都沒擊落幾架，宣告「鉅艦大砲時代」終結。</li>
+    <li><b>薩馬島的諷刺</b>：1944 年薩馬島海戰，大和等日軍主力艦的 13,140 kg 齊射未殲滅美軍護衛群；反倒見證驅逐艦魚雷與飛機的韌性。</li>
+    <li><b>華盛頓號之戰</b>：1942 年瓜達卡納爾，美軍華盛頓號（16 吋砲+雷達火控）夜戰擊沉日軍霧島號——雷達火控的實戰教科書。</li>
+    <li><b>戰艦的價值重估</b>：戰後戰艦轉任砲火支援與平台角色（愛荷華級一路服役到 1992 年波灣戰爭），「最後的戰艦」反而比任何一艘活得更久。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>七、結語</h2>
+  <div class="callout">齊射總重告訴你「誰的拳頭最重」，但真實海戰的答案是：砲彈設計哲學決定遠近距離的穿甲，雷達火控決定誰在夜裡先命中，射速決定一分鐘後誰的鋼鐵還在飛。大和贏在單發的浪漫，愛荷華贏在系統的工程——而兩者都輸給了天空。</div>
+</section>
+
+<footer>
+  <p class="source">資料基礎：凱文輕鬆聊日本貼文原始數據（2026-12-19）＋ 公開史實（丹麥海峽海戰、蘇里高海峽、薩馬島海戰等）<br>特集製作：傑尼（Zeni）×OpenClaw · 2026-12-21</p>
+</footer>
+</main>
+</body>
+</html>

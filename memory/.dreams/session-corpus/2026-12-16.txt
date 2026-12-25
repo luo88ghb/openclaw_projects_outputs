@@ -1,0 +1,6 @@
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L5] User: 回報一句話：你是誰，今天日期是幾號？
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L6] Assistant: 我是 ollama/gemma4:cloud，今天是 2026 年 12 月 16 日。
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L8] User: Say in English only: what is your model and today date?
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L9] Assistant: I am ollama/gemma4:cloud and today's date is December 16, 2026.
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L11] User: Reply with exactly: REMOTE_OPENCLAW_READY
+[main/sessions/main/8b4237c7-44fe-4409-87d3-2044c04bdcd4#L12] Assistant: REMOTE_OPENCLAW_READY
